@@ -651,6 +651,72 @@ ok(typeof expSearchCharacter === "function" && typeof expRoutineCompute === "fun
 expSearchNotice("테스트 안내", true);
 ok(document.getElementById("expSearchNote").textContent === "테스트 안내", "검색: 안내 문구 갱신");
 
+/* ---- 4-2b. 전역 캐릭터 바 · 멀티 탭 연동 ---- */
+var CHAR_PAIRS = [
+  ["fieldLevel", "fieldPct"], ["expoptLevel", "expoptPct"], ["mpLevel", "mpPct"], ["epicLevel", "epicPct"],
+  ["berryLevel", "berryPct"], ["couponLevel", "couponPct"], ["elixirLevel", "elixirPct"], ["afkLevel", "afkPct"]
+];
+ok(CHAR_TABS.length === 8 && CHAR_TABS.indexOf("berry") >= 0 && CHAR_TABS.indexOf("mp") >= 0 && CHAR_TABS.indexOf("exp") === -1,
+  "캐릭터 바: 레벨·경험치 탭 8곳에 표시(경험치 계산기는 자체 카드)", CHAR_TABS.join(","));
+var chNow = charLoad();
+ok(!!chNow && chNow.name === "쿠오재우모야" && chNow.level === 267 && near(chNow.pct, 12.34, 1e-9), "연동: 검색한 캐릭터를 기억", chNow && (chNow.name + " " + chNow.level));
+ok(String(store.get("mb_char")).indexOf("쿠오재우모야") >= 0, "연동: localStorage mb_char 저장");
+CHAR_PAIRS.forEach(function (p) {
+  var lvSel = document.getElementById(p[0]), pctIn = document.getElementById(p[1]);
+  ok(lvSel.value === "267" && pctIn.value === "12.34", "연동: " + p[0] + " 레벨·경험치 자동 입력", lvSel.value + " / " + pctIn.value);
+});
+ok(document.getElementById("charBarName").textContent === "쿠오재우모야", "바: 닉네임", document.getElementById("charBarName").textContent);
+ok(document.getElementById("charBarLv").textContent === "Lv.267" && document.getElementById("charBarPct").textContent === "12.34%",
+  "바: 레벨·경험치%", document.getElementById("charBarLv").textContent + " " + document.getElementById("charBarPct").textContent);
+ok(document.getElementById("charBarCard").hidden === false && document.getElementById("charBarBtns").hidden === false, "바: 캐릭터 배지·버튼 보임");
+ok(document.getElementById("charBarInput").placeholder.indexOf("다른 닉네임") >= 0, "바: 다른 닉네임으로 변경 안내", document.getElementById("charBarInput").placeholder);
+charBarSync("calc");
+ok(document.getElementById("charBar").hidden === true, "바: 수익 탭에서는 숨김");
+charBarSync("berry");
+ok(document.getElementById("charBar").hidden === false, "바: 딸기 농장 탭에서 보임");
+/* 페이지를 다시 열었을 때(init) 연동 복원 */
+setTab("berry", { scroll: false });
+charLoaded = false; charCur = null; charOver = {};
+charInit();
+ok(document.getElementById("charBar").hidden === false && document.getElementById("charBarName").textContent === "쿠오재우모야", "재방문: 딸기 농장 탭에 캐릭터 바 복원");
+ok(document.getElementById("berryLevel").value === "267" && document.getElementById("berryPct").value === "12.34", "재방문: 검색 없이 레벨·경험치 자동 입력", document.getElementById("berryLevel").value);
+
+/* 탭 하나만 직접 조정해도 그 탭은 유지, 적용 버튼으로 되돌림 */
+document.getElementById("berryLevel").value = "270";
+document.getElementById("berryPct").value = "5";
+charMarkManual("berry");
+ok(charOver.berry && charOver.berry.level === 270 && near(charOver.berry.pct, 5, 1e-9), "수동 조정: 딸기 농장 탭 값 기억", JSON.stringify(charOver.berry));
+charApplyAll(false);
+ok(document.getElementById("berryLevel").value === "270" && document.getElementById("berryPct").value === "5", "수동 조정: 다른 탭 값에 덮어쓰지 않음", document.getElementById("berryLevel").value);
+ok(document.getElementById("mpLevel").value === "267" && document.getElementById("afkPct").value === "12.34", "수동 조정: 나머지 탭은 캐릭터 유지");
+ok(String(store.get("mb_char_over")).indexOf("berry") >= 0, "수동 조정: localStorage mb_char_over 저장");
+/* 새로고침(페이지 다시 열기) 시뮬레이션 */
+charLoaded = false; charCur = null; charOver = {};
+charLoad();
+charApplyAll(false);
+ok(document.getElementById("berryLevel").value === "270" && document.getElementById("berryPct").value === "5", "새로고침: 캐릭터·수동 조정 값 유지", document.getElementById("berryLevel").value);
+ok(!!charCur && charCur.name === "쿠오재우모야", "새로고침: 연동 캐릭터 복원");
+/* 내 캐릭터 적용 */
+charApplyCurrent();
+ok(document.getElementById("berryLevel").value === "267" && document.getElementById("berryPct").value === "12.34", "내 캐릭터 적용: 수동 조정 되돌림", document.getElementById("berryLevel").value);
+ok(!charOver.berry && !store.get("mb_char_over"), "내 캐릭터 적용: 수동 표시 삭제");
+ok(document.getElementById("charBarNote").textContent.indexOf("267") >= 0, "바: 적용 안내 문구", document.getElementById("charBarNote").textContent);
+/* 레벨 select는 다시 그려도 고른 값을 덮어쓰지 않음 */
+var selKept = { options: [{ value: "200" }], value: "270", innerHTML: "", setAttribute: function () {}, getAttribute: function () { return null; } };
+fillLvSelect(selKept, 260);
+ok(selKept.value === "270", "레벨 선택: 다시 그려도 고른 레벨 유지", selKept.value);
+var selFresh = { options: [], value: "", innerHTML: "", setAttribute: function () {}, getAttribute: function () { return null; } };
+fillLvSelect(selFresh, 260);
+ok(selFresh.value === "260", "레벨 선택: 처음 그릴 때 기본 레벨", selFresh.value);
+/* 연동 해제 */
+charUnlink();
+ok(!store.get("mb_char") && !store.get("mb_char_over"), "연동 해제: 저장 삭제");
+ok(document.getElementById("mpLevel").value === "267", "연동 해제: 탭 값은 그대로 남김", document.getElementById("mpLevel").value);
+ok(document.getElementById("charBarCard").hidden === true && document.getElementById("charBarBtns").hidden === true, "바: 해제하면 배지 숨김");
+ok(document.getElementById("charBarInput").placeholder.indexOf("연동") >= 0, "바: 해제 후 다시 닉네임 안내", document.getElementById("charBarInput").placeholder);
+charLoaded = false; charCur = null;
+ok(charLoad() === null, "연동 해제: 다시 열어도 캐릭터 없음");
+
 /* ---- 4-3. MVP작 계산기 ---- */
 ok(mvpGradeOf(0) === null, "MVP등급: 15만 미만은 등급 없음");
 ok(mvpGradeOf(150000).key === "bronze", "MVP등급: 15만 = 브론즈");
@@ -755,6 +821,14 @@ def main() -> int:
         ("아직 넥슨 API 키 연결 전입니다", "페이지: API 키 미설정 안내 문구"),
         ("/api/nexon?action=character&name=", "페이지: 프록시 호출 경로"),
         ("mb_exp_routine", "페이지: 루틴 설정 저장 키"),
+        ('id="charBar"', "페이지: 전역 캐릭터 바"),
+        ('id="charBarCard"', "페이지: 캐릭터 배지"),
+        ('id="charBarInput"', "페이지: 바 안 닉네임 입력칸"),
+        ('id="charBarApply"', "페이지: 내 캐릭터 적용 버튼"),
+        ('id="charBarRefresh"', "페이지: 새로고침 버튼"),
+        ('"mb_char"', "페이지: 캐릭터 저장 키"),
+        ('"mb_char_over"', "페이지: 탭별 수동 조정 저장 키"),
+        ("position: sticky; top: 0; z-index: 45", "페이지: 캐릭터 바 상단 고정 스타일"),
     ):
         check(needle in html, name)
 
