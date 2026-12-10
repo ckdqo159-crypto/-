@@ -139,8 +139,8 @@
         },
         {
           "@type": "Question",
-          "name": "보스 패링 타이머는 어떤 페이즈를 지원하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "최초의 대적자 1페이즈와 3페이즈 본체 패턴을 지원합니다. 성률의 소나기, 그림자 떨구기, 거인 사냥 2타, 사지 가르기 3타, 무지개 베기, 힘의 순환 2분 18초 같은 프리셋이 있고 초 단위로 직접 고칠 수 있습니다. 2페이즈는 넣지 않았습니다." }
+          "name": "대적자 자동 패링은 어떻게 쓰나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PC에서 메이플 창을 화면 공유로 넘기고, 돌진·1검·2검 감지기마다 감시할 영역을 드래그해 두면 됩니다. 그 영역의 픽셀을 0.03초마다 읽어 화면 변화와 색을 판정하고, 기준을 넘으면 비프음·음성·화면 플래시·팝업으로 알려 줍니다. 민감도와 재감지 쿨다운, 감지 후 지연, 패링 카운트다운(기본 돌진 1.4초·1검 0.8초·2검 2.4초)을 직접 맞출 수 있고, 화면은 브라우저 메모리에서만 처리합니다. 버튼으로 직접 켜는 수동 타이머도 보조로 남아 있습니다." }
         }
       ]
     }
@@ -1036,6 +1036,7 @@
   .mini-table th { color: var(--ink-3); font-weight: 800; font-size: 11px; }
   .mini-table th:first-child, .mini-table td:first-child { text-align: left; }
   .mini-table tbody tr:last-child td { border-bottom: 0; }
+  .select.mini { padding: 2px 4px; font-size: 11px; height: auto; border-radius: 7px; }
   .mini-table tr.hot td { background: var(--accent-soft); }
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .badge-count {
@@ -1103,6 +1104,59 @@
   .bt-preset .go:hover { border-color: var(--line-strong); }
   .bt-preset.on .go { background: var(--accent); border-color: var(--accent); color: #fff; }
   .bt-group { font-size: 11.5px; font-weight: 800; color: var(--ink-3); margin: 11px 0 3px; }
+
+  /* ---------- 화면 공유 자동 패링 (대적자 돌진 · 1검 · 2검) ---------- */
+  .ab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (max-width: 900px) { .ab-grid { grid-template-columns: 1fr; } }
+  .ab-card { border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px 12px; background: var(--surface); transition: border-color .12s, box-shadow .12s; }
+  .ab-card.mute { opacity: .55; }
+  .ab-card.hit { border-color: var(--red); box-shadow: 0 0 0 3px rgba(194, 43, 43, .16); }
+  .ab-head { display: flex; align-items: center; gap: 6px; }
+  .ab-head .em { font-size: 15px; line-height: 1; }
+  .ab-head .nm { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 800; }
+  .ab-chip { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--ink-3); }
+  .ab-chip.on { background: var(--green-soft); color: var(--green); }
+  .ab-chip.hit { background: var(--red-soft); color: var(--red); }
+  .ab-bar { position: relative; height: 14px; border-radius: 7px; background: var(--surface-2); overflow: hidden; margin: 9px 0 5px; }
+  .ab-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 7px; background: linear-gradient(90deg, #2FA36B, #C9A227); transition: width .07s linear; }
+  .ab-bar b { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink-2); opacity: .7; }
+  .ab-bar.hot i { background: linear-gradient(90deg, #E0542B, #C22B2B); }
+  .ab-line { display: flex; justify-content: space-between; gap: 8px; }
+  .ab-val { font-family: var(--mono); font-size: 10.5px; font-weight: 800; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .ab-card.hit .ab-val { color: var(--red); }
+  .ab-roi-charge { border-color: #D9480F; background: rgba(217, 72, 15, .14); }
+  .ab-roi-charge span { background: #D9480F; }
+  .ab-roi-one { border-color: #2563EB; background: rgba(37, 99, 235, .14); }
+  .ab-roi-one span { background: #2563EB; }
+  .ab-roi-two { border-color: #A96C00; background: rgba(169, 108, 0, .16); }
+  .ab-roi-two span { background: #A96C00; }
+  .ab-banner {
+    position: fixed; left: 50%; top: 12px; z-index: 90; transform: translate(-50%, -160%);
+    display: flex; align-items: center; gap: 9px; padding: 11px 20px; border-radius: 14px;
+    font-size: 19px; font-weight: 900; letter-spacing: -.01em; color: #fff; background: #C22B2B;
+    box-shadow: 0 12px 34px -8px rgba(0, 0, 0, .38); pointer-events: none; white-space: nowrap;
+    transition: transform .12s ease-out;
+  }
+  .ab-banner.show { transform: translate(-50%, 0); }
+  .ab-banner .em { font-size: 22px; }
+  .ab-banner small { font-family: var(--mono); font-size: 12.5px; font-weight: 800; opacity: .92; }
+  .ab-banner.charge { background: #D9480F; }
+  .ab-banner.sword1 { background: #2563EB; }
+  .ab-banner.sword2 { background: #A96C00; }
+  .ab-banner.parry { background: #0F7A39; }
+  .ab-flash {
+    position: fixed; inset: 0; z-index: 89; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(194, 43, 43, .55), rgba(194, 43, 43, 0) 62%);
+    transition: opacity .3s ease-out;
+  }
+  .ab-flash.parry { background: radial-gradient(circle at 50% 42%, rgba(15, 122, 57, .5), rgba(15, 122, 57, 0) 62%); }
+  @media (prefers-reduced-motion: reduce) { .ab-banner { transition: none; } .ab-flash { transition: none; } }
+  .ab-sec { margin-top: 12px; }
+  .ab-details { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-soft); padding: 10px 12px; }
+  .ab-details > summary { cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--ink-2); list-style: none; }
+  .ab-details > summary::-webkit-details-marker { display: none; }
+  .ab-details > summary::before { content: "▸ "; color: var(--ink-3); }
+  .ab-details[open] > summary::before { content: "▾ "; }
   .kbd { font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 1px 5px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); }
 
   /* 탭이 8개: 데스크톱에서는 가운데 고정 대신 헤더 안에서 자연스럽게 */
@@ -1144,7 +1198,7 @@
       <button class="tab" type="button" role="tab" id="tab-weekly" aria-controls="panel-weekly" aria-selected="false" tabindex="-1" data-tab="weekly">🗓 주보캐 효율</button>
       <button class="tab" type="button" role="tab" id="tab-starforce" aria-controls="panel-starforce" aria-selected="false" tabindex="-1" data-tab="starforce">⭐ 스타포스</button>
       <button class="tab" type="button" role="tab" id="tab-huntlive" aria-controls="panel-huntlive" aria-selected="false" tabindex="-1" data-tab="huntlive">📺 실시간 측정</button>
-      <button class="tab" type="button" role="tab" id="tab-bosstimer" aria-controls="panel-bosstimer" aria-selected="false" tabindex="-1" data-tab="bosstimer">⏱️ 보스 타이머</button>
+      <button class="tab" type="button" role="tab" id="tab-bosstimer" aria-controls="panel-bosstimer" aria-selected="false" tabindex="-1" data-tab="bosstimer">⏱️ 자동 패링</button>
       <button class="tab" type="button" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" tabindex="-1" data-tab="guide">📖 가이드 &amp; FAQ</button>
     </div>
 
@@ -1915,7 +1969,7 @@
     <div class="price-head">
       <p class="eyebrow">주보캐 · 주간 결정석</p>
       <h2>주보캐 효율 계산기</h2>
-      <p class="lead">키울 주보캐가 잡을 보스를 고르면, 캐릭터당 <strong>주간 12마리</strong> 제한에 맞춰 수익이 큰 보스부터 12개를 자동으로 골라 줍니다. 투자 비용을 넣으면 <strong>본전까지 몇 주</strong> 걸리는지도 나옵니다.</p>
+      <p class="lead">키울 주보캐가 잡을 보스를 고르면, 캐릭터당 <strong>주간 12마리</strong> 제한에 맞춰 수익이 큰 보스부터 12개를 자동으로 골라 줍니다. <strong>이적자·노적자·노림·하적자</strong> 최신 프리셋은 보스마다 다른 파티 인원(익스우 2인, 하적자 3인 등)까지 기억합니다. 투자 비용을 넣으면 <strong>본전까지 몇 주</strong> 걸리는지도 나옵니다.</p>
     </div>
 
     <div class="tool-grid">
@@ -1923,12 +1977,14 @@
         <div class="card">
           <div class="card-title">① 보스 고르기 <span class="hint">가격표와 같은 2026-10-22 기준</span></div>
           <div class="preset-row" id="weeklyPresets" role="group" aria-label="주보캐 프리셋">
-            <button class="chip" type="button" data-weekly-preset="kabellum">카벨룸돌이</button>
-            <button class="chip" type="button" data-weekly-preset="sde">스데돌이</button>
-            <button class="chip" type="button" data-weekly-preset="irushi">이루시·노가엔돌이</button>
-            <button class="chip" type="button" data-weekly-preset="geommit">검밑솔</button>
+            <button class="chip" type="button" data-weekly-preset="jeokja" title="이지 대적자 1인 · 익스우 2인 · 노흉 2인">이적자돌이</button>
+            <button class="chip" type="button" data-weekly-preset="nojeokja" title="노멀 대적자 1인 · 익스우 2인 · 노흉 2인">노적자돌이</button>
+            <button class="chip" type="button" data-weekly-preset="norim" title="노멀 림보 1인 · 익스우 1인 · 노흉 1인">노림돌이</button>
+            <button class="chip" type="button" data-weekly-preset="hajeok" title="하드 대적자 3인 · 익스트림 세렌 3인">하적자·익세 3인돌이</button>
+            <button class="chip" type="button" data-weekly-preset="geommit" title="검은 마법사 · 익세렌 · 익칼로스">검밑솔</button>
             <button class="chip" type="button" data-weekly-preset="clear">전체 해제</button>
           </div>
+          <p class="note" id="weeklyPresetNote" style="margin-top:7px;">최신 메타 프리셋은 정해진 보스를 먼저 넣고, 나머지를 <b>실제 내 몫 수익 상위</b>로 채워 딱 12마리를 맞춥니다(자동 채우기는 하드·카오스 이하, 익스트림은 직접 지정한 경우만). 파티 인원은 보스마다 다르게(익스우 2인·하적자 3인 등) 저장됩니다.</p>
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:11px 0 9px;">
             <span class="party-label">파티 인원</span>
             <div class="party-bar" id="weeklyParty" style="margin:0;" role="group" aria-label="파티 인원">
@@ -2209,56 +2265,112 @@
   </section>
 
   <!-- ====================================================================
-       탭 7 · 보스 패링 음성 타이머
+       탭 7 · 화면 공유 자동 패링 (대적자 돌진 · 1검 · 2검)
        ==================================================================== -->
   <section class="tab-panel" id="panel-bosstimer" role="tabpanel" aria-labelledby="tab-bosstimer" tabindex="0" hidden>
     <div class="price-head">
-      <p class="eyebrow">최초의 대적자 · 1페이즈 / 3페이즈</p>
-      <h2>보스 패링 음성 타이머</h2>
-      <p class="lead">패턴이 시작되는 순간 버튼을 누르면 <strong>“3, 2, 1, 패링!”</strong>을 소리와 음성으로 세어 줍니다. 팝업창을 띄워 게임 화면 옆에 두고 쓰세요. 2페이즈는 넣지 않았습니다.</p>
+      <p class="eyebrow">PC 전용 · 화면 공유 자동 감지</p>
+      <h2>대적자 자동 패링 · 1검 · 2검</h2>
+      <p class="lead">메이플 창을 <strong>화면 공유</strong>해 두면, 지정한 자리의 화면 변화를 <strong>0.03초마다</strong> 읽어 <strong>⚡ 돌진 · ⚔️ 1검 · ⚔️ 2검</strong>을 알아서 잡아 소리·음성·팝업으로 알려 줍니다. 버튼을 누를 필요 없이 켜 두기만 하면 됩니다.</p>
     </div>
 
-    <div class="tool-grid">
-      <div>
-        <div class="card">
-          <div class="card-title">프리셋 <span class="hint">초는 직접 고칠 수 있습니다</span></div>
-          <div id="btPresetList"></div>
-          <div class="divider"></div>
-          <div class="field-grid">
-            <div class="field-col"><label for="btCustomName">커스텀 이름</label><input class="input" id="btCustomName" type="text" maxlength="24" placeholder="예: 바인드 쿨"></div>
-            <div class="field-col"><label for="btCustomSec">초</label><div class="input-suffix"><input class="input" id="btCustomSec" type="number" min="0.5" max="600" step="0.5" inputmode="decimal" value="30"><span>초</span></div></div>
-          </div>
-          <button class="btn small" type="button" id="btAddCustom" style="margin-top:8px;">+ 커스텀 타이머 추가</button>
-        </div>
+    <div class="card">
+      <div class="card-title">① 화면 공유 <span class="hint" id="abStatusBadge"><span class="hl-badge">대기</span></span></div>
+      <p class="note" id="abSupportNote" hidden>이 브라우저에서는 화면 공유(getDisplayMedia)를 지원하지 않습니다. PC의 Chrome·Edge·최신 Safari에서 사용해 주세요. 휴대폰에서는 이 탭만 사용할 수 없고, 다른 계산기는 그대로 쓸 수 있습니다.</p>
+      <div class="hl-preview" id="abPreviewWrap" hidden>
+        <canvas id="abPreview" width="640" height="360"></canvas>
+        <div class="hl-roi ab-roi-charge" id="abRoiCharge" hidden><span>⚡ 돌진</span></div>
+        <div class="hl-roi ab-roi-one" id="abRoiSword1" hidden><span>⚔️ 1검</span></div>
+        <div class="hl-roi ab-roi-two" id="abRoiSword2" hidden><span>⚔️ 2검</span></div>
+        <div class="hl-select" id="abSelect" hidden></div>
       </div>
-
-      <div>
-        <div class="card">
-          <div class="card-title" id="btName">타이머</div>
-          <div class="bt-big" id="btDisplay">00.0</div>
-          <div class="bt-sub" id="btSub">프리셋을 고르고 시작을 누르세요</div>
-          <div class="preset-row" style="justify-content:center;margin-top:12px;">
-            <button class="btn primary" type="button" id="btToggle">시작</button>
-            <button class="btn" type="button" id="btReset">리셋</button>
-            <button class="btn ghost" type="button" id="btPopup">팝업 열기</button>
-          </div>
-          <label class="switch" style="margin-top:10px;"><input type="checkbox" id="btRepeat"><span>끝나면 자동으로 다시 시작 (쿨타임 추적용)</span></label>
-          <label class="switch"><input type="checkbox" id="btSound" checked><span>비프음</span></label>
-          <label class="switch"><input type="checkbox" id="btVoice" checked><span>음성 안내 (3, 2, 1, 패링!)</span></label>
-          <div class="field-grid" style="margin-top:6px;">
-            <div class="field-col"><label for="btVolume">음량</label><input class="input" id="btVolume" type="range" min="0" max="100" step="5" value="70"></div>
-            <div class="field-col"><label for="btLead">카운트다운 시작</label><div class="input-suffix"><input class="input" id="btLead" type="number" min="1" max="10" step="1" value="3"><span>초 전</span></div></div>
-          </div>
-          <p class="note note-block">처음 시작할 때 브라우저가 소리를 허용하도록 한 번 눌러 주세요. 다른 탭을 보고 있어도 타이머는 계속 돌아가고 0초에 “패링!”을 외칩니다.</p>
-        </div>
-
-        <div class="card">
-          <div class="card-title">타이밍 메모</div>
-          <p class="note" id="btNote">1페이즈는 본체 패턴이 시작된 순간을 0초로 잡습니다. 3페이즈는 내 속성 공격만 게이지가 오르고, 무지개 베기는 속성과 상관없이 패링됩니다. 3연 돌진은 불 → 얼음 → 빛 순서가 고정입니다.</p>
-          <p class="note note-block">표시 값은 공개된 패턴 모션 지연(예: 2검 2타 1.02초, 3검 3타 1.80초, 거인 사냥 3타 3.14초)을 합산한 <b>시전 후 패링 시점</b>입니다. 렉과 모션 차이로 0.2초 안팎 달라질 수 있으니 한 번 쳐 보고 초를 미세 조정하세요. 기본 음성은 <span class="kbd">3, 2, 1, 패링!</span>입니다.</p>
-        </div>
+      <p class="note" id="abHelp" style="margin-top:10px;">‘화면 공유 시작’을 누르고 메이플 창을 고르세요. 그다음 감지기에서 <b>[영역 지정]</b>을 누르고 미리보기 위를 드래그하면 감시할 자리가 정해집니다.</p>
+      <div class="preset-row" style="margin-top:10px;">
+        <button class="btn primary" type="button" id="abShareBtn">화면 공유 시작</button>
+        <button class="btn" type="button" id="abRoiBtn">다음 영역 지정</button>
+        <button class="btn ghost" type="button" id="abStopBtn" disabled>중지</button>
+        <button class="btn ghost" type="button" id="abPopupBtn">팝업 열기</button>
       </div>
+      <video id="abVideo" playsinline muted style="display:none"></video>
     </div>
+
+    <div class="ab-grid" id="abDetCards"></div>
+
+    <div class="card ab-sec">
+      <div class="card-title">② 소리 · 팝업 <span class="hint">감지 순간 바로 울립니다</span></div>
+      <div class="field-grid">
+        <div class="field-col"><label for="abVolume">음량</label><input class="input" id="abVolume" type="range" min="0" max="100" step="5" value="70"></div>
+        <div class="field-col"><label>테스트 (게임 없이 확인)</label>
+          <div class="preset-row">
+            <button class="btn small" type="button" id="abTestCharge">⚡ 돌진</button>
+            <button class="btn small" type="button" id="abTestOne">⚔️ 1검</button>
+            <button class="btn small" type="button" id="abTestTwo">⚔️ 2검</button>
+          </div>
+        </div>
+      </div>
+      <label class="switch"><input type="checkbox" id="abSound" checked><span>비프음</span></label>
+      <label class="switch"><input type="checkbox" id="abVoice" checked><span>음성 안내 (돌진! · 1검! · 2검! · 패링!)</span></label>
+      <label class="switch"><input type="checkbox" id="abAutoPopup"><span>감시를 시작하면 팝업창도 같이 열기</span></label>
+      <p class="note note-block">브라우저 정책 때문에 소리는 <b>한 번은 직접 눌러</b> 허용해 주세요(위 테스트 버튼이 가장 빠릅니다). 그 뒤로는 감지가 알아서 울립니다.</p>
+    </div>
+
+    <div class="card ab-sec">
+      <div class="card-title">③ 이렇게 맞추면 잘 잡힙니다</div>
+      <ol class="note" style="padding-left:1.2em; display:grid; gap:5px;">
+        <li>게임을 <b>창 모드</b>로 두고, 사이트 창을 게임 옆에 나란히 둡니다.</li>
+        <li>감지기마다 <b>[영역 지정]</b> → 미리보기에서 그 패턴이 보이는 자리를 네모로 드래그합니다. 보스 몸·발밑 문양·검기가 지나가는 곳이 좋습니다.</li>
+        <li>게임에서 패턴을 한 번 써 보고 <b>실시간 게이지</b>가 기준선을 넘는지 봅니다. 안 넘으면 <b>민감도</b>를 올리고, 평소에 자꾸 넘으면 내립니다.</li>
+        <li><b>감지 후 지연</b>은 알림을 늦추는 값, <b>패링 카운트다운</b>은 알림 뒤 몇 초에 “패링!”을 외칠지 정하는 값입니다.</li>
+      </ol>
+      <p class="note note-block">화면 공유는 브라우저가 프레임을 받아 오는 데 <b>0.1~0.3초</b>가 걸릴 수 있습니다. 감지가 늘 조금 늦다면 패링 카운트다운을 그만큼 줄이면 맞습니다. 기본값은 공개된 모션 지연(돌진 1.4초 · 1검 0.84초 · 2검 2.4초)에서 출발한 값이니 실전에서 조금씩 조정하세요.</p>
+      <p class="note note-block"><b>주의</b> — 이 사이트 탭을 다른 탭 뒤로 가리면 브라우저가 감지를 1초에 한 번으로 늦춥니다. 게임과 같이 보이게 두세요. 화면은 브라우저 메모리에서만 처리하고 서버로 보내지 않습니다.</p>
+    </div>
+
+    <details id="btManual" class="ab-sec ab-details">
+      <summary>수동 타이머 (보조 · 버튼으로 직접 켜기)</summary>
+      <p class="note" style="margin-top:10px;">화면 감지가 안 맞거나, 감지 없이 정확한 초를 직접 재고 싶을 때만 쓰세요. 예전 프리셋과 커스텀 타이머는 그대로 남아 있습니다.</p>
+      <div class="tool-grid">
+        <div>
+          <div class="card">
+            <div class="card-title">프리셋 <span class="hint">초는 직접 고칠 수 있습니다</span></div>
+            <div id="btPresetList"></div>
+            <div class="divider"></div>
+            <div class="field-grid">
+              <div class="field-col"><label for="btCustomName">커스텀 이름</label><input class="input" id="btCustomName" type="text" maxlength="24" placeholder="예: 바인드 쿨"></div>
+              <div class="field-col"><label for="btCustomSec">초</label><div class="input-suffix"><input class="input" id="btCustomSec" type="number" min="0.5" max="600" step="0.5" inputmode="decimal" value="30"><span>초</span></div></div>
+            </div>
+            <button class="btn small" type="button" id="btAddCustom" style="margin-top:8px;">+ 커스텀 타이머 추가</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-title" id="btName">타이머</div>
+            <div class="bt-big" id="btDisplay">00.0</div>
+            <div class="bt-sub" id="btSub">프리셋을 고르고 시작을 누르세요</div>
+            <div class="preset-row" style="justify-content:center;margin-top:12px;">
+              <button class="btn primary" type="button" id="btToggle">시작</button>
+              <button class="btn" type="button" id="btReset">리셋</button>
+              <button class="btn ghost" type="button" id="btPopup">팝업 열기</button>
+            </div>
+            <label class="switch" style="margin-top:10px;"><input type="checkbox" id="btRepeat"><span>끝나면 자동으로 다시 시작 (쿨타임 추적용)</span></label>
+            <label class="switch"><input type="checkbox" id="btSound" checked><span>비프음</span></label>
+            <label class="switch"><input type="checkbox" id="btVoice" checked><span>음성 안내 (3, 2, 1, 패링!)</span></label>
+            <div class="field-grid" style="margin-top:6px;">
+              <div class="field-col"><label for="btVolume">음량</label><input class="input" id="btVolume" type="range" min="0" max="100" step="5" value="70"></div>
+              <div class="field-col"><label for="btLead">카운트다운 시작</label><div class="input-suffix"><input class="input" id="btLead" type="number" min="1" max="10" step="1" value="3"><span>초 전</span></div></div>
+            </div>
+            <p class="note note-block">다른 탭을 보고 있어도 타이머는 계속 돌아가고 0초에 “패링!”을 외칩니다.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">타이밍 메모</div>
+            <p class="note" id="btNote">1페이즈는 본체 패턴이 시작된 순간을 0초로 잡습니다. 3페이즈는 내 속성 공격만 게이지가 오르고, 무지개 베기는 속성과 상관없이 패링됩니다. 3연 돌진은 불 → 얼음 → 빛 순서가 고정입니다.</p>
+            <p class="note note-block">표시 값은 공개된 패턴 모션 지연(예: 2검 2타 1.02초, 3검 3타 1.80초, 거인 사냥 3타 3.14초)을 합산한 <b>시전 후 패링 시점</b>입니다. 렉과 모션 차이로 0.2초 안팎 달라질 수 있으니 한 번 쳐 보고 초를 미세 조정하세요.</p>
+          </div>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- ====================================================================
@@ -2322,7 +2434,7 @@
       <p>메획·아획은 장비·어빌리티·유니온·팬텀 등 모든 요소를 합친 값으로 넣으세요. 조각 개수는 아획을 반영하기 전 개수로 넣으면 아획 %가 자동으로 곱해집니다.</p>
 
       <h3>주보캐 효율 — 12마리 안에서 고르기</h3>
-      <p>결정석 가격표와 같은 2026-10-22 기준 가격으로, 고른 보스의 수익을 큰 순서로 정렬해 <b>캐릭터당 주간 12마리</b>까지만 합산합니다. 12개를 넘기면 제외된 보스가 표에서 흐리게 보입니다. 투자 비용을 넣으면 주간 수익으로 나눠 <b>본전까지 걸리는 주(週)</b>를 보여 줍니다. 카벨룸돌이·스데돌이·이루시·노가엔돌이·검밑솔 프리셋을 눌러 출발점으로 쓰세요.</p>
+      <p>결정석 가격표와 같은 2026-10-22 기준 가격으로, 고른 보스의 수익을 큰 순서로 정렬해 <b>캐릭터당 주간 12마리</b>까지만 합산합니다. 12개를 넘기면 제외된 보스가 표에서 흐리게 보입니다. 투자 비용을 넣으면 주간 수익으로 나눠 <b>본전까지 걸리는 주(週)</b>를 보여 줍니다. <b>이적자돌이 · 노적자돌이 · 노림돌이 · 하적자·익세 3인돌이 · 검밑솔</b> 프리셋은 지정 보스를 먼저 넣고 나머지를 내 몫 수익 상위로 채워 12마리를 맞춥니다. 파티 인원은 보스마다 따로(익스우 2인, 하적자 3인 등) 저장되고, 결과 표의 ‘파티’ 칸에서 바로 고칠 수 있습니다.</p>
 
       <h3>스타포스 기댓값 — 무엇을 가정했나요</h3>
       <p>2025년 3월 20일 개편 이후 KMS는 <b>실패해도 강화 단계가 내려가지 않고</b>, 15성부터 장비가 파괴됩니다. 0~14성은 실패 시 유지이며 파괴도 없습니다. 15~29성 확률은 개편 공시표를 쓰고, 2026년 7월 30일 스타캐치가 삭제되며 상시 적용된 <b>성공 확률 5% 상향</b>을 반영했습니다. 체크를 끄면 삭제 전 ‘스타캐치 없이’ 확률로 비교할 수 있습니다.</p>
@@ -2332,13 +2444,15 @@
       <h3>실시간 사냥 측정(베타)과 개인정보</h3>
       <p>브라우저 화면 공유로 메이플 창을 받아, 지정한 숫자 영역만 잘라 읽습니다. 화면·인식 결과는 <b>브라우저 메모리에서만</b> 처리하고 서버로 보내거나 저장하지 않으며, ‘중지’를 누르면 공유도 바로 끝납니다. 숫자 인식 라이브러리만 이 기능을 처음 켜 때 CDN에서 내려받습니다. PC의 Chrome·Edge에서 가장 잘 동작하고, 휴대폰처럼 화면 공유를 지원하지 않는 환경에서는 안내 문구가 보입니다.</p>
 
-      <h3>보스 패링 타이머 — 대적자 1·3페이즈</h3>
-      <p>패턴이 시작되는 순간 프리셋의 <b>▶</b> 또는 <span class="kbd">Space</span>를 누르면 남은 시간을 세고, 3·2·1을 음성으로 읽은 뒤 0초에 “패링!”을 의칩니다. <span class="kbd">R</span>은 리셋입니다. <b>힘의 순환은 2분 18초(138초)</b> 주기이고 순환 5초 전부터 패턴이 멈추므로, ‘힘의 순환’ 프리셋을 켜 두면 게이지 정산을 놓치지 않습니다.</p>
+      <h3>대적자 자동 패링 — 화면 공유로 돌진 · 1검 · 2검 잡기</h3>
+      <p>메이플 창을 화면 공유로 넘기고 감지기마다 감시할 영역을 드래그해 두면, 그 영역의 픽셀을 <b>0.03초마다</b> 읽어 모션·밝기·색 변화를 점수로 바꿉니다. 점수가 기준선을 넘으면 비프음과 음성(돌진! · 1검! · 2검!), 화면 플래시, 팝업 알림이 동시에 울립니다. OCR을 쓰지 않아 인식 라이브러리를 받지 않고, 화면은 브라우저 메모리에서만 처리합니다.</p>
       <ul>
-        <li><b>1페이즈</b> — 성률의 소나기 폭발(3.06+1.98초), 그림자 떨구기(0.36+2.28초), 거인 사냥 2타(0.84+0.54+1.02초), 사지 가르기 3타(0.90+0.42+0.48+1.80초), 기만 돌격(1.38초), 순보(1.26+0.39초)</li>
-        <li><b>3페이즈(본체)</b> — 무지개 베기 수직·거인 사냥 3타(약 6.3초), 무지개 베기 대각·사지 가르기 4타(약 6.6초), 3연 돌진 1타(불, 약 1.4초). 속성은 불→얼음→빛 순서가 고정입니다.</li>
+        <li><b>감지 방식</b> — 모션(화면 변화) / 밝기 급변 / 붉은 / 파란·하얀 / 노란·금색. 기본은 모션이고, 색이 뚜렷한 패턴은 색 방식이 더 잘 잡힙니다.</li>
+        <li><b>민감도</b> — 1~100. 높일수록 작은 변화에도 울립니다. 게이지가 평소에 기준선을 살짝 넘으면 조금 낮추세요.</li>
+        <li><b>재감지 쿨다운</b> — 돌진 1.5초, 1검·2검 5초 기본. 한 번 울린 뒤 같은 패턴이 연속으로 중복 알림하지 않게 합니다.</li>
+        <li><b>감지 후 지연 · 패링 카운트다운</b> — 지연은 알림을 미루고, 카운트다운은 알림 뒤 그 초가 지나면 “패링!”을 외칩니다. 기본값은 돌진 1.4초 · 1검 0.8초 · 2검 2.4초(공개 모션 지연 기준)입니다.</li>
       </ul>
-      <p>표시 값은 공개된 패턴 모션 지연을 합산한 <b>시전 후 패링 시점</b>이라 렉과 모션에 따라 0.2초 안팎 달라집니다. 화면의 숫자를 보며 초를 직접 미세 조정하고, 필요하면 커스텀 타이머를 추가하세요. 2페이즈는 넣지 않았습니다.</p>
+      <p>화면 공유는 브라우저가 프레임을 받는 데 0.1~0.3초 걸릴 수 있어 감지가 조금 늦을 수 있습니다. 늘 늦다면 패링 카운트다운을 그만큼 줄이면 맞습니다. 사이트 탭을 다른 탭 뒤로 가리면 브라우저가 감지를 늦추므로 게임과 같이 보이게 두세요. 버튼으로 직접 켜는 수동 타이머(3·2·1·패링!, 힘의 순환 138초)는 탭 맨 아래 ‘수동 타이머’에 그대로 남아 있습니다.</p>
 
       <h3>결정석 판매 제한 세 가지</h3>
       <ul>
@@ -2442,7 +2556,7 @@
           <li><a href="#weekly" data-tab-link="weekly">주보캐 효율</a></li>
           <li><a href="#starforce" data-tab-link="starforce">스타포스 기댓값</a></li>
           <li><a href="#huntlive" data-tab-link="huntlive">실시간 사냥 측정</a></li>
-          <li><a href="#bosstimer" data-tab-link="bosstimer">보스 패링 타이머</a></li>
+          <li><a href="#bosstimer" data-tab-link="bosstimer">대적자 자동 패링</a></li>
           <li><a href="#guide" data-tab-link="guide">이용 가이드 &amp; FAQ</a></li>
           <li><a href="#privacy" data-tab-link="guide">개인정보 처리방침</a></li>
         </ul>
@@ -2460,6 +2574,10 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 자동 패링 알림 (화면 전체 플래시 + 배너) -->
+<div class="ab-flash" id="abFlash" aria-hidden="true"></div>
+<div class="ab-banner" id="abBanner" role="status" aria-live="assertive"></div>
 
 <!-- ======================================================================
      수익 기록 시트
@@ -3745,12 +3863,69 @@ function renderHunt() {
 }
 
 /* ------------------------------------------------------------ 주보캐 효율 */
+/* 주보캐 프리셋 — 반드시 넣을 보스(must: 이름·난이도·파티 인원)를 먼저 넣고,
+   나머지는 그 파티 인원 기준 실제 내 몫(df.v ÷ 인원)이 큰 순서로 12마리를 채웁니다.
+   검은 마법사 같은 월간 보스는 12마리에서 빼고 주 단위로 환산해 더합니다. */
 const WEEKLY_PRESETS = {
-  kabellum: [["벨룸", "카오스"], ["자쿰", "카오스"], ["피에르", "카오스"], ["반반", "카오스"], ["블러디퀸", "카오스"], ["매그너스", "하드"], ["파풀라투스", "카오스"]],
-  sde: [["스우", "하드"], ["데미안", "하드"], ["루시드", "하드"], ["윌", "하드"], ["더스크", "카오스"], ["듄켈", "하드"], ["진 힐라", "하드"], ["가엔슬", "카오스"]],
-  irushi: [["루시드", "이지"], ["윌", "이지"], ["가엔슬", "노멀"], ["스우", "노멀"], ["데미안", "노멀"], ["파풀라투스", "카오스"], ["벨룸", "카오스"], ["자쿰", "카오스"]],
-  geommit: [["유피테르", "하드"], ["발드릭스", "하드"], ["림보", "하드"], ["찬란한 흉성", "하드"], ["벨로나", "하드"], ["카링", "하드"], ["최초의 대적자", "하드"], ["감시자 칼로스", "카오스"], ["선택받은 세렌", "익스트림"]]
+  jeokja: {
+    label: "이적자돌이", note: "이지 대적자 · 익스우 2인 · 노흉 2인", party: 1,
+    must: [["최초의 대적자", "이지", 1], ["스우", "익스트림", 2], ["찬란한 흉성", "노멀", 2]]
+  },
+  nojeokja: {
+    label: "노적자돌이", note: "노멀 대적자 · 익스우 2인 · 노흉 2인", party: 1,
+    must: [["최초의 대적자", "노멀", 1], ["스우", "익스트림", 2], ["찬란한 흉성", "노멀", 2]]
+  },
+  norim: {
+    label: "노림돌이", note: "노멀 림보 · 익스우 1인 · 노흉 1인", party: 1,
+    must: [["림보", "노멀", 1], ["스우", "익스트림", 1], ["찬란한 흉성", "노멀", 1]]
+  },
+  hajeok: {
+    label: "하적자·익세 3인돌이", note: "하드 대적자 3인 · 익스트림 세렌 3인", party: 3,
+    must: [["최초의 대적자", "하드", 3], ["선택받은 세렌", "익스트림", 3]]
+  },
+  geommit: {
+    label: "검밑솔", note: "검마 · 익세렌 · 익칼로스 (6인 기준)", party: 6,
+    must: [["검은 마법사", "익스트림", 6], ["선택받은 세렌", "익스트림", 6],
+      ["감시자 칼로스", "익스트림", 6], ["최초의 대적자", "익스트림", 3]]
+  },
+  clear: { label: "전체 해제", note: "", party: 1, must: [], empty: true }
 };
+function weeklyPresetList(key) {
+  const spec = WEEKLY_PRESETS[key];
+  if (!spec || spec.empty) return [];
+  const fill = clampNum(spec.party || 1, 1, 6);
+  const out = [];
+  const used = {};
+  let weekCount = 0;
+  (spec.must || []).forEach(function (m) {
+    const boss = BOSS_CRYSTALS.find(function (b) { return b.name === m[0]; });
+    if (!boss || used[boss.name]) return;
+    const df = boss.diffs.find(function (d) { return d.d === m[1]; });
+    if (!df) return;
+    used[boss.name] = true;
+    out.push({ n: boss.name, d: df.d, p: clampNum(m[2] || fill, 1, 6) });
+    if (!boss.monthly) weekCount++;
+  });
+  const pool = [];
+  BOSS_CRYSTALS.forEach(function (boss) {
+    if (used[boss.name] || boss.monthly) return;
+    boss.diffs.forEach(function (df) {
+      /* 자동 채우기는 하드·카오스 이하에서만 — 익스트림은 프리셋이 직접 지정한 경우에만 */
+      if (df.d === "익스트림") return;
+      const cap = Math.min(fill, df.max || 6);
+      pool.push({ n: boss.name, d: df.d, p: fill, mine: df.v / cap });
+    });
+  });
+  pool.sort(function (a, b) { return b.mine - a.mine; });
+  for (let i = 0; i < pool.length && weekCount < WEEKLY_LIMIT; i++) {
+    const c = pool[i];
+    if (used[c.n]) continue;
+    used[c.n] = true;
+    out.push({ n: c.n, d: c.d, p: c.p });
+    weekCount++;
+  }
+  return out;
+}
 const weeklyState = { sel: [], party: 1, invest: 30 };
 
 function loadWeeklyState() {
@@ -3759,14 +3934,17 @@ function loadWeeklyState() {
     if (raw) {
       const obj = JSON.parse(raw);
       if (obj && Array.isArray(obj.sel)) {
-        weeklyState.sel = obj.sel.filter(function (x) { return x && x.n && x.d; });
+        weeklyState.sel = obj.sel.filter(function (x) { return x && x.n && x.d; }).map(function (x) {
+          return { n: x.n, d: x.d, p: x.p ? clampNum(x.p, 1, 6) : 0 };
+        });
       }
       if (obj && obj.party) weeklyState.party = clampNum(obj.party, 1, 6);
       if (obj && obj.invest != null) weeklyState.invest = Math.max(0, Number(obj.invest) || 0);
       return;
     }
   } catch (e) {}
-  weeklyState.sel = WEEKLY_PRESETS.kabellum.map(function (x) { return { n: x[0], d: x[1] }; });
+  weeklyState.sel = weeklyPresetList("jeokja");
+  weeklyState.party = WEEKLY_PRESETS.jeokja.party;
 }
 function saveWeeklyState() {
   store.set("mb_week_pref", JSON.stringify(weeklyState));
@@ -3802,8 +3980,9 @@ function weeklyCompute(sel, party, investEok) {
     if (!boss) return;
     const df = boss.diffs.find(function (d) { return d.d === s.d; });
     if (!df) return;
-    const cap = Math.min(p, df.max || 6);
-    rows.push({ name: s.n, diff: s.d, full: df.v, party: cap, mine: df.v / cap, monthly: !!boss.monthly });
+    const ask = s.p ? clampNum(s.p, 1, 6) : p;
+    const cap = Math.min(ask, df.max || 6);
+    rows.push({ name: s.n, diff: s.d, full: df.v, party: cap, ask: ask, mine: df.v / cap, monthly: !!boss.monthly });
   });
   rows.sort(function (a, b2) { return b2.mine - a.mine; });
   const weeklies = rows.filter(function (r) { return !r.monthly; });
@@ -3864,10 +4043,15 @@ function renderWeekly() {
   r.counted.forEach(function (x) { countedSet[x.name + "|" + x.diff] = true; });
   r.rows.forEach(function (x) { if (x.monthly) countedSet[x.name + "|" + x.diff] = true; });
   body.innerHTML = r.rows.map(function (x) {
-    const key = x.name + "|" + x.diff;
-    const dim = countedSet[key] ? "" : ' style="opacity:.45;"';
-    return "<tr" + dim + "><td>" + escapeHtml(x.name) + " " + escapeHtml(x.diff) + (x.monthly ? ' <span class="note">월간</span>' : "") + "</td><td>" + x.party +
-      "인</td><td>" + fmtMeso(x.mine) + "</td></tr>";
+    const key = escapeHtml(x.name + "|" + x.diff);
+    const dim = countedSet[x.name + "|" + x.diff] ? "" : ' style="opacity:.45;"';
+    let opts = "";
+    for (let i = 1; i <= 6; i++) opts += '<option value="' + i + '"' + (i === x.ask ? " selected" : "") + ">" + i + "인</option>";
+    return "<tr" + dim + "><td>" + escapeHtml(x.name) + " " + escapeHtml(x.diff) +
+      (x.monthly ? ' <span class="note">월간</span>' : "") + '</td><td><select class="select mini" data-wparty="' + key +
+      '" aria-label="' + escapeHtml(x.name) + ' 파티 인원">' + opts + "</select>" +
+      (x.party !== x.ask ? ' <span class="note">' + x.party + "인 적용</span>" : "") +
+      "</td><td>" + fmtMeso(x.mine) + "</td></tr>";
   }).join("");
 }
 
@@ -4396,6 +4580,828 @@ function hlBind() {
 }
 
 /* ============================================================================
+   화면 공유 자동 패링 — 최초의 대적자(돌진 · 1검 · 2검)
+   OCR 없이 지정 영역의 픽셀만 0.03초마다 읽어 변화량·색 비율로 판정합니다.
+   화면은 브라우저 메모리에서만 처리합니다. 서버 전송·저장 없음.
+   ========================================================================== */
+const AB_MODES = [
+  { id: "motion", name: "모션 (화면 변화)", hint: "이펙트가 터지거나 화면이 크게 움직일 때" },
+  { id: "flash", name: "밝기 급변 (플래시)", hint: "확 밝아지거나 어두워질 때" },
+  { id: "red", name: "붉은 계열", hint: "붉은 돌진·경고 이펙트" },
+  { id: "cyan", name: "파란·하얀 계열", hint: "푸른 검기·청백색 섬광" },
+  { id: "gold", name: "노란·금색 계열", hint: "금빛 문양·노란 전조" }
+];
+const AB_DETECTORS = [
+  { id: "charge", emoji: "⚡", name: "돌진 패링", voice: "돌진!", mode: "motion", sens: 62,
+    cooldown: 1.5, delay: 0, parry: 1.4, tip: "보스가 돌진을 준비하는 몸·발밑 문양이 보이는 곳" },
+  { id: "sword1", emoji: "⚔️", name: "1검", voice: "1검!", mode: "motion", sens: 55,
+    cooldown: 5, delay: 0, parry: 0.8, tip: "1검 전조나 검이 지나가는 위치" },
+  { id: "sword2", emoji: "⚔️", name: "2검", voice: "2검!", mode: "motion", sens: 55,
+    cooldown: 5, delay: 0, parry: 2.4, tip: "2검 전조나 두 번째 검이 지나가는 위치" }
+];
+const AB_ROI_ID = { charge: "abRoiCharge", sword1: "abRoiSword1", sword2: "abRoiSword2" };
+
+function abMeta(id) {
+  for (let i = 0; i < AB_DETECTORS.length; i++) if (AB_DETECTORS[i].id === id) return AB_DETECTORS[i];
+  return null;
+}
+function abModeName(id) {
+  for (let i = 0; i < AB_MODES.length; i++) if (AB_MODES[i].id === id) return AB_MODES[i].name;
+  return AB_MODES[0].name;
+}
+/* 민감도 1~100 → 기준선 99.1~10 (민감도가 높을수록 낮은 변화에도 울림) */
+function abThreshold(sens) {
+  const s = clampNum(sens, 1, 100);
+  return Math.round((100 - s * 0.9) * 10) / 10;
+}
+const abState = {
+  stream: null, video: null, preview: null, pctx: null, canvas: null, ctx: null,
+  running: false, raf: 0, timer: null, lastTick: 0, lastUi: 0, previewAt: 0,
+  pick: null, pointerStart: null, ticks: 0,
+  det: {}, sound: true, voice: true, volume: 70, autoPopup: false,
+  banner: null, flashUntil: 0, flashKind: "", popups: [], audio: null
+};
+AB_DETECTORS.forEach(function (m) {
+  abState.det[m.id] = {
+    id: m.id, on: true, roi: null, mode: m.mode, sens: m.sens,
+    cooldown: m.cooldown, delay: m.delay, parry: m.parry,
+    score: 0, thr: abThreshold(m.sens), prev: null, prevLuma: null,
+    cdUntil: 0, pending: null, fired: 0, hitUntil: 0, parryEnd: 0
+  };
+});
+function abD(id) { return abState.det[id] || null; }
+
+function abSupported() {
+  return !!(navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === "function");
+}
+function abSetBadge(text, on) {
+  const el = $("abStatusBadge");
+  if (!el) return;
+  el.innerHTML = '<span class="hl-badge' + (on ? " on" : "") + '">' + escapeHtml(text) + "</span>";
+}
+
+/* ---------------------------------------------------------- 픽셀 판정 (순수 함수) */
+function abAnalyzePixels(data, prev) {
+  const out = { n: 0, luma: 0, bright: 0, dark: 0, red: 0, cyan: 0, gold: 0, motion: 0, lumaArr: [] };
+  const n = data && data.length ? Math.floor(data.length / 4) : 0;
+  if (!n) return out;
+  const prevOk = !!(prev && prev.length === n);
+  let sl = 0, sb = 0, sd = 0, sr = 0, sc = 0, sg = 0, sm = 0;
+  const arr = [];
+  for (let i = 0; i < n; i++) {
+    const r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2];
+    const l = 0.299 * r + 0.587 * g + 0.114 * b;
+    arr.push(l);
+    sl += l;
+    if (l >= 205) sb++;
+    if (l <= 42) sd++;
+    if (r >= 105 && r >= g * 1.32 && r >= b * 1.32) sr++;
+    else if (b >= 100 && g >= 80 && b >= r * 1.2) sc++;
+    if (r >= 135 && g >= 95 && b <= g * 0.78 && r >= g * 0.85) sg++;
+    if (prevOk) sm += Math.abs(l - prev[i]);
+  }
+  out.n = n;
+  out.lumaArr = arr;
+  out.luma = sl / n;
+  out.bright = sb / n;
+  out.dark = sd / n;
+  out.red = sr / n;
+  out.cyan = sc / n;
+  out.gold = sg / n;
+  out.motion = prevOk ? sm / n / 255 : 0;
+  return out;
+}
+/* 감지 방식별 0~100 점수. 기준선(abThreshold)을 넘으면 트리거 */
+function abScore(mode, st, prevLuma) {
+  if (!st || !st.n) return 0;
+  let v = 0;
+  if (mode === "flash") {
+    const p = prevLuma == null ? st.luma : prevLuma;
+    v = Math.abs(st.luma - p) / 30;
+  } else if (mode === "red") {
+    v = st.red / 0.13;
+  } else if (mode === "cyan") {
+    v = st.cyan / 0.13;
+  } else if (mode === "gold") {
+    v = st.gold / 0.13;
+  } else {
+    v = st.motion / 0.14;
+  }
+  const pct = Math.round(v * 100);
+  return pct < 0 ? 0 : (pct > 100 ? 100 : pct);
+}
+function abShouldFire(d, score, now) {
+  if (!d || !d.on || !d.roi) return false;
+  if (now < d.cdUntil) return false;
+  return score >= abThreshold(d.sens);
+}
+function abRoiRect(roi, vw, vh) {
+  const W = Math.max(1, Math.round(Number(vw) || 1));
+  const H = Math.max(1, Math.round(Number(vh) || 1));
+  const cl = function (v) { return Math.max(0, Math.min(1, Number(v) || 0)); };
+  if (!roi) return { x: 0, y: 0, w: W, h: H };
+  const x = Math.round(cl(roi.x) * W);
+  const y = Math.round(cl(roi.y) * H);
+  const w = Math.min(Math.max(1, W - x), Math.max(1, Math.round(cl(roi.w) * W)));
+  const h = Math.min(Math.max(1, H - y), Math.max(1, Math.round(cl(roi.h) * H)));
+  return { x: x, y: y, w: w, h: h };
+}
+
+/* ------------------------------------------------------------------ 소리 */
+function abBeep(freq, dur, gainScale) {
+  if (!abState.sound) return;
+  try {
+    if (!abState.audio) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      abState.audio = new AC();
+    }
+    const a = abState.audio;
+    if (a.state === "suspended" && a.resume) a.resume();
+    const osc = a.createOscillator();
+    const g = a.createGain();
+    osc.type = "square";
+    osc.frequency.value = freq || 1100;
+    g.gain.value = Math.max(0.0002, (abState.volume / 100) * 0.25 * (gainScale || 1));
+    osc.connect(g);
+    g.connect(a.destination);
+    const t = a.currentTime || 0;
+    osc.start(t);
+    if (g.gain.exponentialRampToValueAtTime) g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.14));
+    osc.stop(t + (dur || 0.14) + 0.02);
+  } catch (e) {}
+}
+function abSpeak(text) {
+  if (!abState.voice || !("speechSynthesis" in window)) return;
+  try {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "ko-KR";
+    u.rate = 1.25;
+    u.pitch = 1;
+    u.volume = Math.max(0, Math.min(1, abState.volume / 100));
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* --------------------------------------------------------------- 알림 흐름 */
+function abFlash(kind) {
+  abState.flashUntil = performance.now() + 260;
+  abState.flashKind = kind || "";
+  const el = $("abFlash");
+  if (!el) return;
+  el.className = "ab-flash" + (kind === "parry" ? " parry" : "");
+  el.style.opacity = "0.95";
+  setTimeout(function () { if (el) el.style.opacity = "0"; }, 240);
+}
+function abAlert(meta, d) {
+  const now = performance.now();
+  abState.banner = { kind: meta.id, emoji: meta.emoji, text: meta.name, until: now + 1300 };
+  d.hitUntil = now + 1400;
+  d.parryEnd = (Number(d.parry) || 0) > 0.05 ? now + Number(d.parry) * 1000 : 0;
+  abBeep(meta.id === "charge" ? 1180 : 1320, 0.15, 1);
+  abSpeak(meta.voice);
+  abFlash(meta.id);
+  abRender(true);
+}
+function abParry(meta) {
+  const now = performance.now();
+  abState.banner = { kind: "parry", emoji: "🗡", text: "패링!", until: now + 950 };
+  abBeep(900, 0.24, 1.1);
+  abSpeak("패링!");
+  abFlash("parry");
+  abRender(true);
+}
+function abCountdown(now) {
+  let best = null;
+  AB_DETECTORS.forEach(function (m) {
+    const d = abState.det[m.id];
+    if (!d || !d.parryEnd) return;
+    const rem = (d.parryEnd - now) / 1000;
+    if (rem > 0 && (best == null || rem < best)) best = rem;
+  });
+  if (best == null) return "";
+  return best < 0.06 ? "지금!" : best.toFixed(1) + "초 뒤 패링";
+}
+function abParryCheck(now) {
+  AB_DETECTORS.forEach(function (m) {
+    const d = abState.det[m.id];
+    if (!d || !d.parryEnd) return;
+    if (now >= d.parryEnd) {
+      d.parryEnd = 0;
+      abParry(m);
+    }
+  });
+}
+function abFire(d, now) {
+  const meta = abMeta(d.id);
+  if (!meta) return false;
+  d.cdUntil = now + Math.max(0, Number(d.cooldown) || 0) * 1000;
+  d.fired++;
+  const delay = Math.max(0, Number(d.delay) || 0);
+  if (delay > 0.02) d.pending = setTimeout(function () { d.pending = null; abAlert(meta, d); }, delay * 1000);
+  else abAlert(meta, d);
+  return true;
+}
+
+/* ------------------------------------------------------------ 화면 읽기 */
+function abReadRoi(d, vw, vh) {
+  const v = abState.video;
+  if (!v || !v.videoWidth || !d.roi) return null;
+  if (!abState.canvas) abState.canvas = document.createElement("canvas");
+  const cv = abState.canvas;
+  const r = abRoiRect(d.roi, vw, vh);
+  let w = r.w, h = r.h;
+  if (w > 96) { h = Math.max(6, Math.round(h * 96 / w)); w = 96; }
+  if (h > 72) { w = Math.max(6, Math.round(w * 72 / h)); h = 72; }
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  if (!abState.ctx) abState.ctx = cv.getContext("2d", { willReadFrequently: true });
+  try {
+    abState.ctx.imageSmoothingEnabled = true;
+    abState.ctx.drawImage(v, r.x, r.y, r.w, r.h, 0, 0, w, h);
+    const img = abState.ctx.getImageData(0, 0, w, h);
+    const st = abAnalyzePixels(img && img.data ? img.data : null, d.prev);
+    if (st.n) d.prev = st.lumaArr;
+    return st;
+  } catch (e) {
+    return null;
+  }
+}
+function abTick(now) {
+  abState.lastTick = now;
+  abState.ticks++;
+  abParryCheck(now);
+  const v = abState.video;
+  if (v && v.videoWidth) {
+    AB_DETECTORS.forEach(function (m) {
+      const d = abState.det[m.id];
+      if (!d) return;
+      if (!d.on || !d.roi) { d.score = 0; return; }
+      const st = abReadRoi(d, v.videoWidth, v.videoHeight);
+      if (!st || !st.n) return;
+      const score = abScore(d.mode, st, d.prevLuma);
+      d.prevLuma = st.luma;
+      d.score = score;
+      if (abShouldFire(d, score, now)) abFire(d, now);
+    });
+  }
+  abRender(false);
+}
+function abWatchStep() {
+  if (!abState.running) return;
+  const now = performance.now();
+  if (now - abState.lastTick >= 30) abTick(now);
+  abState.raf = requestAnimationFrame(abWatchStep);
+}
+function abWatchdog() {
+  if (!abState.running) return;
+  const now = performance.now();
+  if (now - abState.lastTick >= 140) abTick(now);
+  if (now - abState.previewAt >= 500) abDrawPreview();
+}
+function abStartWatch() {
+  if (abState.running) return;
+  abState.running = true;
+  abState.lastTick = 0;
+  if (abState.timer) clearInterval(abState.timer);
+  abState.timer = setInterval(abWatchdog, 250);
+  abState.raf = requestAnimationFrame(abWatchStep);
+  abSetBadge("감시 중", true);
+  abRender(true);
+}
+function abStopWatch() {
+  abState.running = false;
+  if (abState.timer) { clearInterval(abState.timer); abState.timer = null; }
+  if (abState.raf && typeof cancelAnimationFrame === "function") { try { cancelAnimationFrame(abState.raf); } catch (e) {} }
+  abState.raf = 0;
+  AB_DETECTORS.forEach(function (m) {
+    const d = abState.det[m.id];
+    if (!d) return;
+    d.parryEnd = 0;
+    d.score = 0;
+    if (d.pending) { clearTimeout(d.pending); d.pending = null; }
+  });
+  abState.banner = null;
+}
+
+/* ------------------------------------------------------------- 미리보기 */
+function abDrawPreview() {
+  const v = abState.video, cv = abState.preview;
+  if (!v || !cv || !abState.stream || !v.videoWidth) return;
+  abState.previewAt = performance.now();
+  const maxW = 960;
+  const w = Math.min(maxW, v.videoWidth);
+  const h = Math.max(1, Math.round(w * v.videoHeight / v.videoWidth));
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  try { abState.pctx.drawImage(v, 0, 0, w, h); } catch (e) {}
+}
+function abRoiBox(roi) {
+  const id = AB_ROI_ID[abState.pick];
+  const el = id ? $(id) : null;
+  if (!el) return;
+  if (!roi) { el.hidden = true; return; }
+  el.hidden = false;
+  el.style.left = (roi.x * 100) + "%";
+  el.style.top = (roi.y * 100) + "%";
+  el.style.width = (roi.w * 100) + "%";
+  el.style.height = (roi.h * 100) + "%";
+}
+function abDrawRoiBoxes() {
+  AB_DETECTORS.forEach(function (m) {
+    const el = $(AB_ROI_ID[m.id]);
+    const d = abState.det[m.id];
+    if (!el) return;
+    if (!d || !d.roi) { el.hidden = true; return; }
+    el.hidden = false;
+    el.style.left = (d.roi.x * 100) + "%";
+    el.style.top = (d.roi.y * 100) + "%";
+    el.style.width = (d.roi.w * 100) + "%";
+    el.style.height = (d.roi.h * 100) + "%";
+  });
+}
+function abSetSelectBox(x1, y1, x2, y2) {
+  const box = $("abSelect");
+  if (!box) return;
+  box.style.left = (Math.min(x1, x2) * 100) + "%";
+  box.style.top = (Math.min(y1, y2) * 100) + "%";
+  box.style.width = (Math.abs(x2 - x1) * 100) + "%";
+  box.style.height = (Math.abs(y2 - y1) * 100) + "%";
+}
+
+/* ----------------------------------------------------------- 화면 공유 */
+async function abStartShare() {
+  if (!abSupported()) { abSetBadge("지원 안 함", false); return; }
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({
+      video: { frameRate: { ideal: 30, max: 60 }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    });
+    abState.stream = stream;
+    const v = $("abVideo");
+    abState.video = v;
+    v.srcObject = stream;
+    try { await v.play(); } catch (e) {}
+    abState.preview = $("abPreview");
+    abState.pctx = abState.preview.getContext("2d", { willReadFrequently: true });
+    const wrap = $("abPreviewWrap");
+    if (wrap) wrap.hidden = false;
+    const b1 = $("abShareBtn"), b2 = $("abStopBtn");
+    if (b1) b1.disabled = true;
+    if (b2) b2.disabled = false;
+    abSetBadge("감시 중", true);
+    const help = $("abHelp");
+    if (help) help.innerHTML = "공유된 화면입니다. 감지기에서 <b>[영역 지정]</b>을 눌러 감시할 자리를 드래그하세요.";
+    try { stream.getVideoTracks()[0].addEventListener("ended", abStopAll); } catch (e) {}
+    AB_DETECTORS.forEach(function (m) {
+      const d = abState.det[m.id];
+      if (d && !d.roi) d.on = true;
+    });
+    abDrawPreview();
+    abDrawRoiBoxes();
+    abStartWatch();
+    if (abState.autoPopup) abOpenPopup();
+  } catch (e) {
+    abSetBadge("공유 취소됨", false);
+    const help = $("abHelp");
+    if (help) help.textContent = "화면 공유가 취소되었거나 권한이 거부되었습니다. 다시 시도해 주세요.";
+  }
+}
+function abStopAll() {
+  abStopWatch();
+  if (abState.stream) {
+    try { abState.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+  }
+  abState.stream = null;
+  abState.video = null;
+  abState.pick = null;
+  abState.pointerStart = null;
+  const wrap = $("abPreviewWrap");
+  if (wrap) wrap.hidden = true;
+  const sel = $("abSelect");
+  if (sel) sel.hidden = true;
+  const b1 = $("abShareBtn"), b2 = $("abStopBtn");
+  if (b1) b1.disabled = false;
+  if (b2) b2.disabled = true;
+  abSetBadge("대기", false);
+  abDrawRoiBoxes();
+  abRender(true);
+}
+function abPick(id) {
+  if (!abState.stream) { showToast("먼저 화면 공유를 시작해 주세요"); return; }
+  if (!abD(id)) return;
+  abState.pick = id;
+  const meta = abMeta(id);
+  const help = $("abHelp");
+  if (help) help.innerHTML = "<b>" + escapeHtml(meta ? meta.name : "감시") + "</b> 영역을 미리보기 위에서 드래그하세요.";
+  abSetBadge("영역 지정", true);
+  abDrawRoiBoxes();
+  abRoiBox(null);
+}
+function abPickNext() {
+  if (!abState.stream) { showToast("먼저 화면 공유를 시작해 주세요"); return; }
+  for (let i = 0; i < AB_DETECTORS.length; i++) {
+    const d = abD(AB_DETECTORS[i].id);
+    if (d && !d.roi) { abPick(d.id); return; }
+  }
+  const d0 = abD(AB_DETECTORS[0].id);
+  abPick(d0 ? d0.id : "charge");
+}
+
+/* ---------------------------------------------------------------- 렌더 */
+function abCardHtml(m) {
+  const d = abD(m.id);
+  let opts = "";
+  AB_MODES.forEach(function (o) {
+    opts += '<option value="' + o.id + '"' + (d.mode === o.id ? " selected" : "") + ">" + escapeHtml(o.name) + "</option>";
+  });
+  const thr = abThreshold(d.sens);
+  return '<div class="ab-card" id="abCard-' + m.id + '">' +
+    '<div class="ab-head"><span class="em">' + m.emoji + '</span><span class="nm">' + escapeHtml(m.name) + '</span>' +
+    '<span class="ab-chip" id="abChip-' + m.id + '">대기</span></div>' +
+    '<div class="ab-bar" id="abBar-' + m.id + '"><i id="abFill-' + m.id + '"></i><b id="abMark-' + m.id + '" style="left:' + thr + '%"></b></div>' +
+    '<div class="ab-line"><span class="ab-val" id="abVal-' + m.id + '">0 / 기준 ' + thr + '</span>' +
+    '<span class="ab-val" id="abRoiTxt-' + m.id + '">영역 없음</span></div>' +
+    '<div class="preset-row" style="margin-top:7px;">' +
+    '<button class="btn small" type="button" data-ab-roi="' + m.id + '">영역 지정</button>' +
+    '<button class="btn ghost small" type="button" data-ab-clear="' + m.id + '">지우기</button>' +
+    '<button class="btn ghost small" type="button" data-ab-test="' + m.id + '">테스트</button>' +
+    '</div>' +
+    '<div class="field-grid" style="margin-top:8px;">' +
+    '<div class="field-col"><label for="abMode-' + m.id + '">감지 방식</label>' +
+    '<select class="select" id="abMode-' + m.id + '" data-ab-mode="' + m.id + '">' + opts + '</select></div>' +
+    '<div class="field-col"><label for="abSens-' + m.id + '">민감도 <b id="abSensTxt-' + m.id + '">' + d.sens + '</b></label>' +
+    '<input class="input" id="abSens-' + m.id + '" type="range" min="1" max="100" step="1" value="' + d.sens + '" data-ab-sens="' + m.id + '"></div>' +
+    '<div class="field-col"><label for="abCd-' + m.id + '">재감지 쿨다운</label>' +
+    '<div class="input-suffix"><input class="input" id="abCd-' + m.id + '" type="number" min="0" max="60" step="0.5" inputmode="decimal" value="' + d.cooldown + '" data-ab-cd="' + m.id + '"><span>초</span></div></div>' +
+    '<div class="field-col"><label for="abDelay-' + m.id + '">감지 후 지연</label>' +
+    '<div class="input-suffix"><input class="input" id="abDelay-' + m.id + '" type="number" min="0" max="5" step="0.1" inputmode="decimal" value="' + d.delay + '" data-ab-delay="' + m.id + '"><span>초</span></div></div>' +
+    '<div class="field-col"><label for="abParry-' + m.id + '">패링 카운트다운</label>' +
+    '<div class="input-suffix"><input class="input" id="abParry-' + m.id + '" type="number" min="0" max="5" step="0.1" inputmode="decimal" value="' + d.parry + '" data-ab-parry="' + m.id + '"><span>초</span></div></div>' +
+    '</div>' +
+    '<label class="switch" style="margin-top:6px;"><input type="checkbox" id="abOn-' + m.id + '" data-ab-on="' + m.id + '"' + (d.on ? " checked" : "") + '><span>이 감지기 켜기</span></label>' +
+    '<p class="note" style="margin-top:6px;">' + escapeHtml(m.tip) + '</p>' +
+    '</div>';
+}
+function abBuildCards() {
+  const box = $("abDetCards");
+  if (!box) return;
+  let html = "";
+  AB_DETECTORS.forEach(function (m) { html += abCardHtml(m); });
+  box.innerHTML = html;
+}
+function abSyncPrefs() {
+  if ($("abSound")) $("abSound").checked = abState.sound;
+  if ($("abVoice")) $("abVoice").checked = abState.voice;
+  if ($("abVolume")) $("abVolume").value = abState.volume;
+  if ($("abAutoPopup")) $("abAutoPopup").checked = abState.autoPopup;
+}
+function abRenderBanner(now) {
+  const el = $("abBanner");
+  if (!el) return;
+  const b = abState.banner;
+  const cd = abCountdown(now);
+  if (b && now < b.until) {
+    el.className = "ab-banner show " + b.kind;
+    el.innerHTML = '<span class="em">' + b.emoji + "</span>" + escapeHtml(b.text) +
+      (cd ? " <small>" + escapeHtml(cd) + "</small>" : "");
+  } else if (cd) {
+    el.className = "ab-banner show parry";
+    el.innerHTML = '<span class="em">🗡</span>패링 준비 <small>' + escapeHtml(cd) + "</small>";
+  } else {
+    el.className = "ab-banner";
+  }
+}
+function abRenderPopups(now) {
+  if (!abState.popups.length) return;
+  const b = abState.banner;
+  const showB = !!(b && now < b.until);
+  const cd = abCountdown(now);
+  const flash = now < abState.flashUntil;
+  abState.popups.slice().forEach(function (p) {
+    try {
+      const doc = p.doc;
+      const stt = doc.getElementById("st");
+      const big = doc.getElementById("big");
+      const sub = doc.getElementById("cd");
+      const fl = doc.getElementById("fl");
+      if (stt) stt.textContent = abState.running ? "감시 중" : (abState.stream ? "공유 중" : "대기");
+      if (big) {
+        big.textContent = showB ? b.text : (abState.running ? "감시 중" : "대기");
+        big.className = "big" + (showB ? " " + b.kind : "");
+      }
+      if (sub) sub.textContent = cd ? cd : (showB ? b.emoji : (abState.running ? "화면을 살피는 중" : "화면 공유를 시작하세요"));
+      if (fl) {
+        fl.style.opacity = flash ? "0.95" : "0";
+        fl.className = "fl" + (abState.flashKind === "parry" ? " parry" : "");
+      }
+      AB_DETECTORS.forEach(function (m, i) {
+        const d = abD(m.id);
+        const bar = doc.getElementById("b" + i);
+        const val = doc.getElementById("v" + i);
+        const mk = doc.getElementById("m" + i);
+        if (bar && d) bar.style.width = Math.max(0, Math.min(100, d.score)) + "%";
+        if (val && d) val.textContent = String(Math.round(d.score));
+        if (mk && d) mk.style.left = abThreshold(d.sens) + "%";
+      });
+    } catch (e) {}
+  });
+}
+function abRender(force) {
+  const now = performance.now();
+  if (!force && now - abState.lastUi < 70) return;
+  abState.lastUi = now;
+  const badge = $("abStatusBadge");
+  if (badge) {
+    const txt = abState.running ? "감시 중" : (abState.stream ? "공유 중" : "대기");
+    badge.innerHTML = '<span class="hl-badge' + (abState.stream ? " on" : "") + '">' + txt + "</span>";
+  }
+  AB_DETECTORS.forEach(function (m) {
+    const d = abD(m.id);
+    if (!d) return;
+    const thr = abThreshold(d.sens);
+    d.thr = thr;
+    const hot = !!d.roi && d.on && d.score >= thr;
+    const hit = now < d.hitUntil;
+    const fill = $("abFill-" + m.id);
+    if (fill) fill.style.width = Math.max(0, Math.min(100, d.score)) + "%";
+    const bar = $("abBar-" + m.id);
+    if (bar && bar.classList) bar.classList.toggle("hot", hot);
+    const card = $("abCard-" + m.id);
+    if (card) card.className = "ab-card" + (d.on ? "" : " mute") + (hit ? " hit" : "");
+    const chip = $("abChip-" + m.id);
+    if (chip) {
+      chip.className = "ab-chip" + (hit ? " hit" : (d.on && d.roi ? " on" : ""));
+      chip.textContent = hit ? "감지!" : (!d.on ? "꺼짐" : (d.roi ? (abState.running ? "감시 중" : "대기") : "영역 없음"));
+    }
+    const val = $("abVal-" + m.id);
+    if (val) val.textContent = Math.round(d.score) + " / 기준 " + thr;
+    const rt = $("abRoiTxt-" + m.id);
+    if (rt) rt.textContent = d.roi ? ("영역 " + Math.round(d.roi.w * 100) + "%×" + Math.round(d.roi.h * 100) + "%") : "영역 없음";
+    const st = $("abSensTxt-" + m.id);
+    if (st) st.textContent = d.sens;
+  });
+  abRenderBanner(now);
+  abRenderPopups(now);
+}
+
+/* ---------------------------------------------------------------- 팝업 */
+function abPopupCss() {
+  return 'html,body{margin:0;height:100%;background:#151311;color:#F4F1EB;overflow:hidden;' +
+    'font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}' +
+    '.w{position:relative;display:flex;flex-direction:column;height:100%;padding:9px 10px;box-sizing:border-box;gap:6px;overflow:hidden}' +
+    '.h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#B3ADA1}' +
+    '.dot{width:8px;height:8px;border-radius:50%;background:#3FA66F}' +
+    '.big{font-size:40px;font-weight:900;text-align:center;line-height:1.05;letter-spacing:-.03em;' +
+    'flex:1;display:flex;align-items:center;justify-content:center;color:#F4F1EB}' +
+    '.big.charge{color:#FF8038}.big.sword1{color:#7FB2FF}.big.sword2{color:#FFC65C}.big.parry{color:#5CE08C}' +
+    '.sub{text-align:center;font-size:11.5px;font-weight:800;color:#B3ADA1;min-height:15px}' +
+    '.rows{display:grid;gap:4px}' +
+    '.r{display:flex;align-items:center;gap:6px}' +
+    '.r .lb{width:16px;font-size:11px;text-align:center}' +
+    '.tr{position:relative;flex:1;height:9px;border-radius:5px;background:#2A2722;overflow:hidden}' +
+    '.tr i{position:absolute;left:0;top:0;bottom:0;width:0;background:#3FA66F}' +
+    '.tr b{position:absolute;top:0;bottom:0;width:2px;background:#F4F1EB;opacity:.55}' +
+    '.r .vv{width:26px;text-align:right;font-family:ui-monospace,monospace;font-size:10px;color:#877F73;font-weight:800}' +
+    '.fl{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;' +
+    'background:radial-gradient(circle at 50% 45%,rgba(217,72,15,.65),rgba(217,72,15,0) 70%)}' +
+    '.fl.parry{background:radial-gradient(circle at 50% 45%,rgba(15,122,57,.6),rgba(15,122,57,0) 70%)}';
+}
+function abPopupBody() {
+  return '<div class="w"><div class="h"><span class="dot" id="dt"></span><span id="st">대기</span></div>' +
+    '<div class="big" id="big">대기</div><div class="sub" id="cd">화면 공유를 시작하세요</div>' +
+    '<div class="rows">' +
+    '<div class="r"><span class="lb">⚡</span><div class="tr"><i id="b0"></i><b id="m0"></b></div><span class="vv" id="v0">0</span></div>' +
+    '<div class="r"><span class="lb">⚔</span><div class="tr"><i id="b1"></i><b id="m1"></b></div><span class="vv" id="v1">0</span></div>' +
+    '<div class="r"><span class="lb">⚔</span><div class="tr"><i id="b2"></i><b id="m2"></b></div><span class="vv" id="v2">0</span></div>' +
+    '</div><div class="fl" id="fl"></div></div>';
+}
+function abWirePopup(win, doc) {
+  const entry = { win: win, doc: doc };
+  abState.popups.push(entry);
+  try {
+    win.addEventListener("pagehide", function () {
+      const i = abState.popups.indexOf(entry);
+      if (i >= 0) abState.popups.splice(i, 1);
+    });
+  } catch (e) {}
+  abRender(true);
+}
+async function abOpenPopup() {
+  if (window.documentPictureInPicture && typeof window.documentPictureInPicture.requestWindow === "function") {
+    try {
+      const win = await window.documentPictureInPicture.requestWindow({ width: 330, height: 300 });
+      const doc = win.document;
+      const st = doc.createElement("style");
+      st.textContent = abPopupCss();
+      doc.head.appendChild(st);
+      doc.body.innerHTML = abPopupBody();
+      abWirePopup(win, doc);
+      return;
+    } catch (e) {}
+  }
+  let win = null;
+  try { win = window.open("", "mbAutoParry", "width=330,height=300,menubar=no,toolbar=no,location=no,status=no,resizable=yes"); } catch (e) { win = null; }
+  if (!win) { showToast("팝업이 차단되었습니다. 주소창의 팝업 허용을 켜 주세요"); return; }
+  try {
+    win.document.open();
+    win.document.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>자동 패링</title><style>' +
+      abPopupCss() + "</style></head><body>" + abPopupBody() + "</body></html>");
+    win.document.close();
+  } catch (e) {}
+  abWirePopup(win, win.document);
+}
+
+/* ---------------------------------------------------------------- 저장 */
+function abSavePrefs() {
+  const det = {};
+  AB_DETECTORS.forEach(function (m) {
+    const d = abD(m.id);
+    if (!d) return;
+    det[m.id] = {
+      roi: d.roi, mode: d.mode, sens: d.sens, cooldown: d.cooldown,
+      delay: d.delay, parry: d.parry, on: d.on
+    };
+  });
+  store.set("mb_ab_pref", JSON.stringify({
+    det: det, sound: abState.sound, voice: abState.voice,
+    volume: abState.volume, autoPopup: abState.autoPopup
+  }));
+}
+function abLoadPrefs() {
+  try {
+    const raw = store.get("mb_ab_pref");
+    if (!raw) return;
+    const p = JSON.parse(raw);
+    if (!p) return;
+    if (p.det) {
+      AB_DETECTORS.forEach(function (m) {
+        const s = p.det[m.id];
+        const d = abD(m.id);
+        if (!s || !d) return;
+        if (s.roi && isFinite(s.roi.x) && isFinite(s.roi.y) && isFinite(s.roi.w) && isFinite(s.roi.h)) {
+          d.roi = { x: +s.roi.x, y: +s.roi.y, w: +s.roi.w, h: +s.roi.h };
+        }
+        if (s.mode && abModeName(s.mode)) d.mode = String(s.mode);
+        if (s.on != null) d.on = !!s.on;
+        if (isFinite(s.sens)) d.sens = clampNum(s.sens, 1, 100);
+        if (isFinite(s.cooldown)) d.cooldown = clampNum(s.cooldown, 0, 60);
+        if (isFinite(s.delay)) d.delay = clampNum(s.delay, 0, 5);
+        if (isFinite(s.parry)) d.parry = clampNum(s.parry, 0, 5);
+      });
+    }
+    if (typeof p.sound === "boolean") abState.sound = p.sound;
+    if (typeof p.voice === "boolean") abState.voice = p.voice;
+    if (typeof p.autoPopup === "boolean") abState.autoPopup = p.autoPopup;
+    if (p.volume != null) abState.volume = clampNum(p.volume, 0, 100);
+  } catch (e) {}
+}
+
+/* ---------------------------------------------------------------- 연결 */
+function abTest(id) {
+  const meta = abMeta(id);
+  const d = abD(id);
+  if (!meta || !d) return;
+  abAlert(meta, d);
+}
+function abOnCardsClick(e) {
+  const t = e && e.target;
+  if (!t || !t.closest) return;
+  const roiBtn = t.closest("[data-ab-roi]");
+  if (roiBtn) { abPick(roiBtn.getAttribute("data-ab-roi")); return; }
+  const clr = t.closest("[data-ab-clear]");
+  if (clr) {
+    const d = abD(clr.getAttribute("data-ab-clear"));
+    if (d) { d.roi = null; d.prev = null; d.prevLuma = null; abSavePrefs(); abDrawRoiBoxes(); abRender(true); }
+    return;
+  }
+  const tb = t.closest("[data-ab-test]");
+  if (tb) { abTest(tb.getAttribute("data-ab-test")); }
+}
+function abOnCardsInput(e) {
+  const t = e && e.target;
+  if (!t || !t.getAttribute) return;
+  const id = t.getAttribute("data-ab-sens");
+  if (!id) return;
+  const d = abD(id);
+  if (!d) return;
+  d.sens = clampNum(t.value, 1, 100);
+  abSavePrefs();
+  abRender(true);
+}
+function abOnCardsChange(e) {
+  const t = e && e.target;
+  if (!t || !t.getAttribute) return;
+  let id = t.getAttribute("data-ab-mode");
+  if (id) { const d = abD(id); if (d) { d.mode = String(t.value); d.prevLuma = null; d.prev = null; abSavePrefs(); abRender(true); } return; }
+  id = t.getAttribute("data-ab-cd");
+  if (id) { const d = abD(id); if (d) { d.cooldown = clampNum(t.value, 0, 60); abSavePrefs(); abRender(true); } return; }
+  id = t.getAttribute("data-ab-delay");
+  if (id) { const d = abD(id); if (d) { d.delay = clampNum(t.value, 0, 5); abSavePrefs(); abRender(true); } return; }
+  id = t.getAttribute("data-ab-parry");
+  if (id) { const d = abD(id); if (d) { d.parry = clampNum(t.value, 0, 5); abSavePrefs(); abRender(true); } return; }
+  id = t.getAttribute("data-ab-on");
+  if (id) {
+    const d = abD(id);
+    if (d) {
+      d.on = !!t.checked;
+      if (!d.on) { d.score = 0; d.parryEnd = 0; }
+      abSavePrefs();
+      abRender(true);
+    }
+  }
+}
+function abBind() {
+  if (!$("abDetCards")) return;
+  abLoadPrefs();
+  abBuildCards();
+  abSyncPrefs();
+  if (!abSupported()) {
+    const note = $("abSupportNote");
+    if (note) note.hidden = false;
+    const b = $("abShareBtn");
+    if (b) b.disabled = true;
+    abSetBadge("지원 안 함", false);
+  }
+  if ($("abShareBtn")) $("abShareBtn").addEventListener("click", abStartShare);
+  if ($("abStopBtn")) $("abStopBtn").addEventListener("click", abStopAll);
+  if ($("abRoiBtn")) $("abRoiBtn").addEventListener("click", abPickNext);
+  if ($("abPopupBtn")) $("abPopupBtn").addEventListener("click", abOpenPopup);
+  if ($("abTestCharge")) $("abTestCharge").addEventListener("click", function () { abTest("charge"); });
+  if ($("abTestOne")) $("abTestOne").addEventListener("click", function () { abTest("sword1"); });
+  if ($("abTestTwo")) $("abTestTwo").addEventListener("click", function () { abTest("sword2"); });
+  if ($("abSound")) $("abSound").addEventListener("change", function () { abState.sound = !!this.checked; abSavePrefs(); });
+  if ($("abVoice")) $("abVoice").addEventListener("change", function () { abState.voice = !!this.checked; abSavePrefs(); });
+  if ($("abAutoPopup")) $("abAutoPopup").addEventListener("change", function () { abState.autoPopup = !!this.checked; abSavePrefs(); });
+  if ($("abVolume")) $("abVolume").addEventListener("input", function () { abState.volume = clampNum(this.value, 0, 100); abSavePrefs(); });
+  const cards = $("abDetCards");
+  if (cards) {
+    cards.addEventListener("click", abOnCardsClick);
+    cards.addEventListener("input", abOnCardsInput);
+    cards.addEventListener("change", abOnCardsChange);
+  }
+  const wrap = $("abPreviewWrap");
+  if (wrap) {
+    const rel = function (e) {
+      const r = wrap.getBoundingClientRect();
+      return {
+        x: Math.min(1, Math.max(0, (e.clientX - r.left) / (r.width || 1))),
+        y: Math.min(1, Math.max(0, (e.clientY - r.top) / (r.height || 1)))
+      };
+    };
+    wrap.addEventListener("pointerdown", function (e) {
+      if (!abState.pick) return;
+      e.preventDefault();
+      const p = rel(e);
+      abState.pointerStart = p;
+      const sel = $("abSelect");
+      if (sel) sel.hidden = false;
+      abSetSelectBox(p.x, p.y, p.x, p.y);
+      try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    wrap.addEventListener("pointermove", function (e) {
+      if (!abState.pointerStart) return;
+      const p = rel(e);
+      abSetSelectBox(abState.pointerStart.x, abState.pointerStart.y, p.x, p.y);
+    });
+    const finish = function (e) {
+      if (!abState.pointerStart) return;
+      const s = abState.pointerStart;
+      abState.pointerStart = null;
+      const p = rel(e);
+      const sel = $("abSelect");
+      if (sel) sel.hidden = true;
+      const roi = {
+        x: Math.min(s.x, p.x), y: Math.min(s.y, p.y),
+        w: Math.abs(p.x - s.x), h: Math.abs(p.y - s.y)
+      };
+      if (roi.w < 0.012 || roi.h < 0.008) { showToast("영역이 너무 작습니다. 조금 크게 잡아 주세요"); return; }
+      const d = abD(abState.pick);
+      if (d) {
+        d.roi = roi;
+        d.prev = null;
+        d.prevLuma = null;
+        d.score = 0;
+        d.cdUntil = 0;
+        abSavePrefs();
+        showToast((abMeta(d.id) ? abMeta(d.id).name : "감시") + " 영역을 잡았습니다");
+      }
+      abState.pick = null;
+      abSetBadge(abState.running ? "감시 중" : "공유 중", true);
+      abDrawRoiBoxes();
+      abRender(true);
+    };
+    wrap.addEventListener("pointerup", finish);
+    wrap.addEventListener("pointercancel", function () {
+      abState.pointerStart = null;
+      const sel = $("abSelect");
+      if (sel) sel.hidden = true;
+    });
+  }
+  abDrawRoiBoxes();
+  abRender(true);
+}
+
+/* ============================================================================
    보스 패링 음성 타이머
    1페이즈·3페이즈(본체) 패턴 프리셋 + 커스텀, 음성/비프, 팝업창
    ========================================================================== */
@@ -4672,6 +5678,7 @@ async function btOpenPopup() {
 }
 function bossTimerBlur() {
   /* 탭을 벗어나도 타이머는 계속 돕니다. 음성만 중지해 겹치지 않게 합니다. */
+  if (abState && abState.running) return; /* 자동 감지 중에는 알림 음성을 끊지 않습니다 */
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
 }
 function btBind() {
@@ -4736,6 +5743,8 @@ function btBind() {
   document.addEventListener("keydown", function (e) {
     const panel = $("panel-bosstimer");
     if (!panel || panel.hidden) return;
+    const manual = $("btManual");
+    if (manual && manual.open === false) return;
     const t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
     if (e.code === "Space" || e.key === " ") { e.preventDefault(); btToggle(); }
@@ -4802,8 +5811,9 @@ function bindToolEvents() {
   Array.prototype.slice.call(document.querySelectorAll("#weeklyPresets [data-weekly-preset]")).forEach(function (btn) {
     btn.addEventListener("click", function () {
       const key = btn.getAttribute("data-weekly-preset");
-      const list = WEEKLY_PRESETS[key];
-      weeklyState.sel = list ? list.map(function (x) { return { n: x[0], d: x[1] }; }) : [];
+      const list = weeklyPresetList(key);
+      weeklyState.sel = list.map(function (x) { return { n: x.n, d: x.d, p: x.p }; });
+      if (WEEKLY_PRESETS[key]) weeklyState.party = WEEKLY_PRESETS[key].party;
       saveWeeklyState();
       Array.prototype.slice.call(document.querySelectorAll("#weeklyPresets .chip")).forEach(function (c) {
         c.classList.toggle("active", c === btn && key !== "clear");
@@ -4825,6 +5835,22 @@ function bindToolEvents() {
       const btn = e.target && e.target.closest ? e.target.closest("[data-weekly-party]") : null;
       if (!btn) return;
       weeklyState.party = clampNum(btn.getAttribute("data-weekly-party"), 1, 6);
+      weeklyState.sel.forEach(function (s) { s.p = weeklyState.party; });
+      saveWeeklyState();
+      renderWeekly();
+    });
+  }
+  const wbody = $("weeklyTableBody");
+  if (wbody) {
+    wbody.addEventListener("change", function (e) {
+      const el = e.target;
+      if (!el || !el.getAttribute) return;
+      const key = el.getAttribute("data-wparty");
+      if (!key) return;
+      const parts = String(key).split("|");
+      const item = weeklyState.sel.find(function (s) { return s.n === parts[0] && s.d === parts[1]; });
+      if (!item) return;
+      item.p = clampNum(el.value, 1, 6);
       saveWeeklyState();
       renderWeekly();
     });
@@ -4859,6 +5885,7 @@ function bindToolEvents() {
 
   hlBind();
   btBind();
+  if (typeof abBind === "function") abBind();
 }
 
 
