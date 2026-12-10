@@ -1155,13 +1155,17 @@
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     padding: 8px 10px; border-radius: 16px;
     border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--surface) 90%, var(--accent-soft) 10%);
+    background: color-mix(in srgb, var(--surface) 96%, var(--accent-soft) 4%);
     -webkit-backdrop-filter: saturate(140%) blur(12px);
     backdrop-filter: saturate(140%) blur(12px);
     box-shadow: 0 16px 32px -28px rgba(0, 0, 0, .65);
   }
-  .char-bar-card { display: flex; align-items: center; gap: 9px; flex: 1 1 280px; min-width: 0; }
-  .char-bar-img { width: 42px; height: 42px; flex: 0 0 auto; object-fit: contain; border-radius: 11px; background: var(--surface-2); }
+  .char-bar-card { display: flex; align-items: center; gap: 9px; flex: 1 1 300px; min-width: 0; }
+  .char-bar-thumb {
+    width: 44px; height: 44px; flex: 0 0 auto; border-radius: 12px; overflow: hidden;
+    background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .char-bar-thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.8); transform-origin: 50% 36%; }
   .char-bar-info { flex: 1 1 auto; min-width: 0; }
   .char-bar-name { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; line-height: 1.2; }
   .char-bar-name strong { font-size: 13.5px; font-weight: 900; letter-spacing: -.01em; }
@@ -1171,13 +1175,13 @@
   .char-bar-lv { flex: 0 0 auto; text-align: right; line-height: 1.15; }
   .char-bar-lv b { display: block; font-family: var(--mono); font-size: 11.5px; font-weight: 900; color: var(--ink-2); }
   .char-bar-lv span { font-size: 12.5px; font-weight: 900; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
-  .char-bar-search { display: flex; align-items: center; gap: 6px; flex: 0 1 232px; min-width: 170px; }
+  .char-bar-search { display: flex; align-items: center; gap: 6px; flex: 0 1 220px; min-width: 168px; }
   .char-bar-search .input { height: 34px; font-size: 12.5px; padding: 0 10px; }
   .char-bar-search .btn { height: 34px; padding: 0 11px; font-size: 12px; flex: 0 0 auto; }
   .char-bar-btns { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
   .char-bar-btns .btn { height: 34px; padding: 0 11px; font-size: 12px; }
   .char-bar-btns .icon-btn { width: 34px; height: 34px; border-radius: 10px; font-size: 14px; }
-  .char-bar-note { margin: 6px 3px 0; }
+  .char-bar-note { flex: 1 1 100%; margin: 0 2px; }
   .char-bar-note.warn { color: var(--red); }
   @media (max-width: 760px) {
     .char-bar-in { padding: 8px; gap: 7px; }
@@ -1496,12 +1500,11 @@
   <div class="char-bar" id="charBar" hidden>
     <div class="char-bar-in">
       <div class="char-bar-card" id="charBarCard" hidden>
-        <img class="char-bar-img" id="charBarImg" alt="캐릭터 초상화" width="42" height="42" loading="lazy">
+        <span class="char-bar-thumb"><img id="charBarImg" alt="캐릭터 초상화" loading="lazy"></span>
         <div class="char-bar-info">
           <div class="char-bar-name">
             <strong id="charBarName">-</strong>
             <span class="char-bar-tag" id="charBarWorld" hidden></span>
-            <span class="char-bar-job" id="charBarJob"></span>
           </div>
           <div class="char-bar-sub" id="charBarSub">-</div>
         </div>
@@ -1516,8 +1519,8 @@
         <button class="icon-btn" type="button" id="charBarRefresh" aria-label="캐릭터 정보 새로고침" title="넥슨에서 최신 레벨·경험치를 다시 불러옵니다">↻</button>
         <button class="icon-btn" type="button" id="charBarClear" aria-label="캐릭터 연동 해제" title="연동 해제">✕</button>
       </div>
+      <p class="note char-bar-note" id="charBarNote" hidden></p>
     </div>
-    <p class="note char-bar-note" id="charBarNote" hidden></p>
   </div>
 
   <!-- ====================================================================
@@ -6941,6 +6944,7 @@ function charAgeText(savedAt) {
 function charSubText(c) {
   if (!c) return "";
   const parts = [];
+  if (c.job) parts.push(c.job);
   if (c.combatPower > 0) parts.push("전투력 " + Number(c.combatPower).toLocaleString("ko-KR"));
   else if (c.guild) parts.push("길드 " + c.guild);
   const age = charAgeText(c.savedAt);
@@ -6976,7 +6980,6 @@ function charRenderBar() {
       $("charBarWorld").textContent = c.world;
       $("charBarWorld").hidden = !c.world;
     }
-    if ($("charBarJob")) $("charBarJob").textContent = c.job;
     if ($("charBarLv")) $("charBarLv").textContent = "Lv." + c.level;
     if ($("charBarPct")) $("charBarPct").textContent = charPctText(c);
     if ($("charBarSub")) $("charBarSub").textContent = charSubText(c);
