@@ -742,6 +742,22 @@ ok(m3.totals.paid === 0 && m3.outlay === m3.needPaid, "MVP작: 아이템이 없�
 renderMvp();
 ok(document.getElementById("mvpBenefitBody").innerHTML.indexOf("실버") >= 0, "MVP작: 등급 혜택 표 렌더");
 
+/* ③ 캐시템 표 빠른 추가 버튼 — 원더베리 · 부티크 */
+mvpRows = [];
+mvpAddBerry();
+ok(mvpRows.length === 1 && mvpRows[0].name === "위습의 원더베리" && mvpRows[0].cash === 5400 && mvpRows[0].qty === 1,
+  "빠른추가: 원더베리 5,400 C 1개", JSON.stringify(mvpRows[0]));
+mvpAddBoutique();
+ok(mvpRows.length === 2 && mvpRows[1].name === "부티크 기프트" && mvpRows[1].cash === 3300 && mvpRows[1].qty === 1,
+  "빠른추가: 부티크 3,300 C 1개", JSON.stringify(mvpRows[1]));
+mvpAddBerry();
+ok(mvpRows.length === 3 && mvpRows[2].cash === 5400, "빠른추가: 같은 상품도 누를 때마다 한 행씩", mvpRows.length);
+ok(JSON.parse(store.get("mb_mvp_rows")).length === 3, "빠른추가: localStorage에 저장");
+var qa = mvpCompute({ spent: 0, target: "silver", chargeRate: 93, mesoRate: 1600, fee: 5, marketRate: 2300 });
+ok(qa.totals.cash === 5400 + 3300 + 5400 && near(qa.totals.paid, 14100 * 0.93, 1e-9),
+  "빠른추가: 종합 결과에 합산", qa.totals.cash);
+mvpRows = [];
+
 /* ---- 4-3b. 원더베리 · 부티크 (가챠형 캐시템) ---- */
 ok(GACHA_PRODUCTS.berry.packs[0].cash === 5400 && GACHA_PRODUCTS.berry.packs[0].qty === 1,
   "원더베리: 단품 5,400 캐시");
@@ -927,6 +943,13 @@ def main() -> int:
         ('"mb_char"', "페이지: 캐릭터 저장 키"),
         ('"mb_char_over"', "페이지: 탭별 수동 조정 저장 키"),
         ("position: sticky; top: 0; z-index: 45", "페이지: 캐릭터 바 상단 고정 스타일"),
+        ('id="mvpAddRoyal"', "페이지: ③ 캐시템 빠른 추가 — 로얄스타일"),
+        ('id="mvpAddBerry"', "페이지: ③ 캐시템 빠른 추가 — 원더베리"),
+        ('id="mvpAddBoutique"', "페이지: ③ 캐시템 빠른 추가 — 부티크"),
+        ("+ 원더베리 (5,400 C)", "페이지: 원더베리 버튼 문구"),
+        ("+ 부티크 (3,300 C)", "페이지: 부티크 버튼 문구"),
+        (".mvp-table { table-layout: fixed; }", "페이지: ③ 캐시템 표 열 폭 고정"),
+        (".mvp-table th:nth-child(2), .mvp-table td:nth-child(2) { width: 57px; }", "페이지: 캐시 칸 폭 57px"),
     ):
         check(needle in html, name)
 

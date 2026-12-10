@@ -1303,7 +1303,20 @@
   .exp-groups details[open] summary { color: var(--accent-ink); }
   .exp-groups .wrap { padding: 0 12px 10px; }
   .row-del { border: 1px solid var(--line); background: var(--surface); color: var(--red); border-radius: 8px; padding: 3px 7px; font-size: 11px; font-weight: 900; cursor: pointer; font-family: inherit; }
-  .mvp-row-input { width: 100%; }
+  .mvp-row-input { width: 100%; padding: 6px 5px; font-size: 12px; }
+  /* 모바일에서도 캐시 4~5자리(3300·5400)가 잘리지 않도록 열 폭을 고정합니다 */
+  .mvp-table { table-layout: fixed; }
+  .mvp-table th, .mvp-table td { padding: 6px 3px; }
+  .mvp-table th:nth-child(2), .mvp-table td:nth-child(2) { width: 57px; }
+  .mvp-table th:nth-child(3), .mvp-table td:nth-child(3) { width: 37px; }
+  .mvp-table th:nth-child(4), .mvp-table td:nth-child(4) { width: 58px; }
+  .mvp-table th:nth-child(5), .mvp-table td:nth-child(5) { width: 45px; }
+  .mvp-table th:nth-child(6), .mvp-table td:nth-child(6) { width: 34px; }
+  .mvp-table td:first-child .mvp-row-input { padding-left: 4px; padding-right: 4px; }
+  @media (max-width: 420px) {
+    .mvp-table { font-size: 11px; }
+    .mvp-row-input { padding: 6px 4px; font-size: 11.5px; }
+  }
   @media (max-width: 760px) {
     .tabs { justify-content: flex-start; }
     .tab { flex: 0 0 auto; padding: 8px 9px; font-size: 12.2px; }
@@ -2887,11 +2900,13 @@
           <div class="preset-row" style="margin-bottom:8px;">
             <button class="btn small" type="button" id="mvpAddRow">+ 아이템 추가</button>
             <button class="btn small ghost" type="button" id="mvpAddRoyal">+ 로얄스타일 (3,300 C)</button>
+            <button class="btn small ghost" type="button" id="mvpAddBerry">+ 원더베리 (5,400 C)</button>
+            <button class="btn small ghost" type="button" id="mvpAddBoutique">+ 부티크 (3,300 C)</button>
             <button class="btn small ghost" type="button" id="mvpSortRow">회수율 순 정렬</button>
             <button class="btn small ghost" type="button" id="mvpClearRows">목록 비우기</button>
           </div>
           <div class="table-scroll">
-            <table class="mini-table">
+            <table class="mini-table mvp-table">
               <thead><tr><th scope="col">아이템</th><th scope="col">캐시</th><th scope="col">수량</th><th scope="col">판매가(억)</th><th scope="col">회수율</th><th scope="col"></th></tr></thead>
               <tbody id="mvpRows"></tbody>
             </table>
@@ -7363,6 +7378,13 @@ function mvpLoadRows() {
 function mvpSaveRows() {
   try { store.set("mb_mvp_rows", JSON.stringify(mvpRows || [])); } catch (e) {}
 }
+/* ③ 캐시템 표 빠른 추가 — 버튼 한 번에 이름·캐시·수량 1 행이 붙습니다 */
+function mvpQuickAdd(name, cash) {
+  mvpLoadRows().push({ name: String(name || ""), cash: Math.max(0, Number(cash) || 0), qty: 1, price: 0 });
+  mvpSaveRows(); renderMvp();
+}
+function mvpAddBerry() { mvpQuickAdd("위습의 원더베리", 5400); }
+function mvpAddBoutique() { mvpQuickAdd("부티크 기프트", 3300); }
 function mvpInputs() {
   return {
     spent: toolNum($("mvpSpent")), target: ($("mvpTarget") || {}).value || "dia",
@@ -10307,10 +10329,9 @@ function bindToolEvents() {
     mvpLoadRows().push({ name: "", cash: 0, qty: 1, price: 0 });
     mvpSaveRows(); renderMvp();
   });
-  if ($("mvpAddRoyal")) $("mvpAddRoyal").addEventListener("click", function () {
-    mvpLoadRows().push({ name: "로얄스타일", cash: 3300, qty: 1, price: 0 });
-    mvpSaveRows(); renderMvp();
-  });
+  if ($("mvpAddRoyal")) $("mvpAddRoyal").addEventListener("click", function () { mvpQuickAdd("로얄스타일", 3300); });
+  if ($("mvpAddBerry")) $("mvpAddBerry").addEventListener("click", function () { mvpQuickAdd("위습의 원더베리", 5400); });
+  if ($("mvpAddBoutique")) $("mvpAddBoutique").addEventListener("click", function () { mvpQuickAdd("부티크 기프트", 3300); });
   if ($("mvpSortRow")) $("mvpSortRow").addEventListener("click", function () {
     const r = mvpCompute(mvpInputs());
     const order = r.rows.map(function (x, i) { return { i: i, rate: x.paid > 0 && x.price > 0 ? x.rate : -1 }; });
