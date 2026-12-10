@@ -4402,7 +4402,7 @@ function hlBind() {
 const BT_PRESETS = [
   { id: "p1-sona", group: "대적자 1페이즈", name: "성률의 소나기 · 폭발 패링", sec: 5.0, note: "검 꽂힘 3.06초 + 폭발 1.98초" },
   { id: "p1-shadow", group: "대적자 1페이즈", name: "그림자 떨구기 · 본체 패링", sec: 2.6, note: "착지 0.36초 + 2.28초 후 전역 공격" },
-  { id: "p1-2sword", group: "대적자 1페이즈", name: "거인 사냥(2검) · 2타 패링", sec: 2.4, note: "1타 0.84 + 후달 0.54 + 2타 1.02" },
+  { id: "p1-2sword", group: "대적자 1페이즈", name: "거인 사냥(2검) · 2타 패링", sec: 2.4, note: "1타 0.84 + 후딜레이 0.54 + 2타 1.02" },
   { id: "p1-3sword", group: "대적자 1페이즈", name: "사지 가르기(3검) · 3타 패링", sec: 3.6, note: "0.90 + 0.42 + 0.48 + 1.80" },
   { id: "p1-charge", group: "대적자 1페이즈", name: "기만 돌격 · 돌진 패링", sec: 1.4, note: "단검 기 모은 뒤 1.38초" },
   { id: "p1-tele", group: "대적자 1페이즈", name: "순보 · 내려치기", sec: 1.7, note: "텔레포트 1.26 + 0.39초" },
@@ -4747,7 +4747,7 @@ function btBind() {
 /* ------------------------------------------------------------ 공통 렌더 */
 function syncRateFields() {
   const r = getRate();
-  ["rateInput", "huntRate", "weeklyRate", "sfRate"].forEach(function (id) {
+  ["rateInput", "huntRate", "weeklyRate", "sfRate", "hlRate"].forEach(function (id) {
     const el = $(id);
     if (!el || el === document.activeElement) return;
     if (String(el.value) !== String(r)) el.value = r;
