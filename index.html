@@ -17,6 +17,8 @@
   (function () {
     try {
       var t = localStorage.getItem("mb_theme");
+      /* 이 버전부터 기본은 다크: 한 번도 직접 고르지 않은 사용자는 다크로 시작합니다 */
+      if (localStorage.getItem("mb_theme_set") !== "1") { t = "dark"; }
       if (t !== "dark" && t !== "light") { t = "dark"; }
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}
@@ -4522,7 +4524,7 @@ function buildSubNav(group, active) {
   if (subNavKey !== key) {
     subNavKey = key;
     box.innerHTML = group.tabs.map(function (t) {
-      return '<button class="sub-tab" type="button" role="tab" data-tab-link="' + t[0] + '" aria-selected="' +
+      return '<button class="sub-tab" type="button" role="tab" id="tab-' + t[0] + '" data-tab-link="' + t[0] + '" aria-selected="' +
         (t[0] === active ? "true" : "false") + '" data-tab="' + t[0] + '">' + t[1] + "</button>";
     }).join("");
   }
@@ -5160,6 +5162,7 @@ function toggleTheme() {
   const cur = document.documentElement.getAttribute("data-theme");
   const next = cur === "dark" ? "light" : "dark";
   store.set("mb_theme", next);
+  store.set("mb_theme_set", "1");
   applyTheme(next);
 }
 
