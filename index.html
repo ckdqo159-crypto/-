@@ -1307,15 +1307,16 @@
   /* 모바일에서도 캐시 4~5자리(3300·5400)가 잘리지 않도록 열 폭을 고정합니다 */
   .mvp-table { table-layout: fixed; }
   .mvp-table th, .mvp-table td { padding: 6px 3px; }
-  .mvp-table th:nth-child(2), .mvp-table td:nth-child(2) { width: 57px; }
-  .mvp-table th:nth-child(3), .mvp-table td:nth-child(3) { width: 37px; }
-  .mvp-table th:nth-child(4), .mvp-table td:nth-child(4) { width: 58px; }
-  .mvp-table th:nth-child(5), .mvp-table td:nth-child(5) { width: 45px; }
-  .mvp-table th:nth-child(6), .mvp-table td:nth-child(6) { width: 34px; }
+  .mvp-table th:nth-child(2), .mvp-table td:nth-child(2) { width: 59px; }
+  .mvp-table th:nth-child(3), .mvp-table td:nth-child(3) { width: 36px; }
+  .mvp-table th:nth-child(4), .mvp-table td:nth-child(4) { width: 57px; }
+  .mvp-table th:nth-child(5), .mvp-table td:nth-child(5) { width: 44px; }
+  .mvp-table th:nth-child(6), .mvp-table td:nth-child(6) { width: 33px; }
   .mvp-table td:first-child .mvp-row-input { padding-left: 4px; padding-right: 4px; }
   @media (max-width: 420px) {
     .mvp-table { font-size: 11px; }
-    .mvp-row-input { padding: 6px 4px; font-size: 11.5px; }
+    .mvp-table th, .mvp-table td { padding: 6px 2px; }
+    .mvp-row-input { padding: 6px 3px; font-size: 11.5px; }
   }
   @media (max-width: 760px) {
     .tabs { justify-content: flex-start; }

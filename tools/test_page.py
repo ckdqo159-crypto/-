@@ -949,7 +949,7 @@ def main() -> int:
         ("+ 원더베리 (5,400 C)", "페이지: 원더베리 버튼 문구"),
         ("+ 부티크 (3,300 C)", "페이지: 부티크 버튼 문구"),
         (".mvp-table { table-layout: fixed; }", "페이지: ③ 캐시템 표 열 폭 고정"),
-        (".mvp-table th:nth-child(2), .mvp-table td:nth-child(2) { width: 57px; }", "페이지: 캐시 칸 폭 57px"),
+        (".mvp-table th:nth-child(2), .mvp-table td:nth-child(2) { width: 59px; }", "페이지: 캐시 칸 폭 59px"),
     ):
         check(needle in html, name)
 
