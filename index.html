@@ -4797,6 +4797,7 @@ function bindToolEvents() {
   }
 
   /* 주보캐 */
+  loadWeeklyState();
   buildWeeklyList();
   Array.prototype.slice.call(document.querySelectorAll("#weeklyPresets [data-weekly-preset]")).forEach(function (btn) {
     btn.addEventListener("click", function () {
