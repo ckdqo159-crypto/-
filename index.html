@@ -5783,7 +5783,7 @@ function sfInputs() {
     pc: $("sfPc") ? $("sfPc").checked : false,
     event: sfEventKey,
     autoRestore: $("sfAutoRestore") ? $("sfAutoRestore").checked : true,
-    restore: sfRestorePick,
+    restore: ($("sfAutoRestore") ? $("sfAutoRestore").checked : true) ? null : sfRestorePick,
     rate: getRate()
   };
 }
@@ -5792,12 +5792,13 @@ function renderSf() {
   sfBuildUI();
   const o = sfInputs();
   const r = sfCompute(o);
+  const best = Math.min(r.costMeso, r.baseCost);
   const label = r.start + " → " + r.target + "성 기대 비용";
   $("sfCostLabel").textContent = label;
-  $("sfCostEok").textContent = fmtMeso(r.baseCost / TOOL_EOK);
-  $("sfCostWon").textContent = fmtWon(r.baseCost / TOOL_EOK * r.rate);
-  if ($("sfOptCostK")) $("sfOptCostK").textContent = r.optimized ? "흔적 복구 최적화" : "흔적 복구 없음";
-  $("sfOptCost").textContent = r.optimized ? fmtMeso(r.costMeso / TOOL_EOK) + (r.costWon ? "" : "") : "—";
+  $("sfCostEok").textContent = fmtMeso(best / TOOL_EOK);
+  $("sfCostWon").textContent = fmtWon(best / TOOL_EOK * r.rate);
+  if ($("sfOptCostK")) $("sfOptCostK").textContent = r.optimized ? "흔적 복구 안 할 때" : "흔적 복구";
+  $("sfOptCost").textContent = r.optimized ? fmtMeso(r.baseCost / TOOL_EOK) : "사용 안 함";
   $("sfAttempts").textContent = r.attempts.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "회";
   $("sfBooms").textContent = r.booms.toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "회";
   $("sfNoBoom").textContent = (r.noBoom * 100).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "%";
@@ -5812,7 +5813,7 @@ function renderSf() {
         const on = r.restore && r.restore[row.star];
         return "<tr" + (on ? ' class="hot"' : "") + "><td>" + row.star + "성</td><td>" +
           fmtMeso(row.noRestore / TOOL_EOK) + "</td><td>" + fmtMeso(row.restore / TOOL_EOK) +
-          "</td><td>" + (on ? "적용" : (row.pick ? "자동" : "-")) + "</td></tr>";
+          "</td><td>" + (on ? "✔ 적용" : "-") + "</td></tr>";
       }).join("");
     }
   }
@@ -5825,8 +5826,7 @@ function renderSf() {
   }).join("");
   if ($("sfNote")) {
     $("sfNote").textContent = r.optimized
-      ? "기본(" + fmtMeso(r.baseCost / TOOL_EOK) + ")보다 흔적 복구 최적화(" + fmtMeso(r.costMeso / TOOL_EOK) + ")가 " +
-        fmtMeso((r.baseCost - r.costMeso) / TOOL_EOK) + " 저렴합니다. 확률·비용식은 메수라이브와 같은 KMS 공시 기준입니다."
+      ? "복구 구간을 자동으로 골라 " + fmtMeso((r.baseCost - best) / TOOL_EOK) + " 아꼈습니다. 확률·비용식은 메수라이브와 같은 KMS 공시 기준입니다."
       : "파괴 시 흔적 복구를 하지 않고 스페어 1개를 쓰고 12성부터 다시 오르는 기준입니다. 확률·비용식은 KMS 공시 기준입니다.";
   }
 }
