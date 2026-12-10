@@ -3000,7 +3000,7 @@
             </div>
             <div class="kv-list">
               <div class="kv"><span class="k">하루 경험치</span><span class="v" id="fieldDay">-</span></div>
-              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="fieldPct">-</span></div>
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="fieldPctOut">-</span></div>
               <div class="kv"><span class="k">다음 레벨까지</span><span class="v" id="fieldEta">-</span></div>
             </div>
           </div>
@@ -3123,7 +3123,7 @@
               <span class="value" id="mpGain">-</span>
             </div>
             <div class="kv-list">
-              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="mpPct">-</span></div>
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="mpPctOut">-</span></div>
               <div class="kv"><span class="k">도달 레벨</span><span class="v" id="mpReach">-</span></div>
               <div class="kv"><span class="k">주간 14회 기준</span><span class="v" id="mpWeek">-</span></div>
             </div>
@@ -3183,7 +3183,7 @@
               <span class="value" id="epicGain">-</span>
             </div>
             <div class="kv-list">
-              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="epicPct">-</span></div>
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="epicPctOut">-</span></div>
               <div class="kv"><span class="k">도달 레벨</span><span class="v" id="epicReach">-</span></div>
               <div class="kv"><span class="k">주간 7회 기준</span><span class="v" id="epicWeek">-</span></div>
             </div>
@@ -3235,7 +3235,7 @@
               <span class="value" id="berryGain">-</span>
             </div>
             <div class="kv-list">
-              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="berryPct">-</span></div>
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="berryPctOut">-</span></div>
               <div class="kv"><span class="k">도달 레벨</span><span class="v" id="berryReach">-</span></div>
               <div class="kv"><span class="k">1회 기준</span><span class="v" id="berryOne">-</span></div>
             </div>
@@ -3287,7 +3287,7 @@
               <span class="value" id="couponGain">-</span>
             </div>
             <div class="kv-list">
-              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="couponPct">-</span></div>
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="couponPctOut">-</span></div>
               <div class="kv"><span class="k">도달 레벨</span><span class="v" id="couponReach">-</span></div>
               <div class="kv"><span class="k">1개당</span><span class="v" id="couponOne">-</span></div>
             </div>
@@ -3339,7 +3339,7 @@
               <span class="value" id="elixirGain">-</span>
             </div>
             <div class="kv-list">
-              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="elixirPct">-</span></div>
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="elixirPctOut">-</span></div>
               <div class="kv"><span class="k">도달 레벨</span><span class="v" id="elixirReach">-</span></div>
               <div class="kv"><span class="k">1개당</span><span class="v" id="elixirOne">-</span></div>
             </div>
@@ -3391,7 +3391,7 @@
               <span class="value" id="afkGain">-</span>
             </div>
             <div class="kv-list">
-              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="afkPct">-</span></div>
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="afkPctOut">-</span></div>
               <div class="kv"><span class="k">도달 레벨</span><span class="v" id="afkReach">-</span></div>
               <div class="kv"><span class="k">시간당</span><span class="v" id="afkHour">-</span></div>
             </div>
@@ -8112,14 +8112,22 @@ function renderMp() {
   if (!$("mpRegion")) return;
   fillLvSelect($("mpLevel"), 260);
   fillSelect($("mpRegion"), MP_REGIONS.map(function (r) { return { key: r.key, name: r.name + " (" + r.min + "레벨~)" }; }));
-  if (!$("mpRegion").value) $("mpRegion").value = "cernium";
   const level = toolLv("mpLevel"), pct = toolVal("mpPct");
+  {
+    const cur = $("mpRegion").value;
+    const okCur = MP_REGIONS.some(function (r) { return r.key === cur && level >= r.min; });
+    if (!okCur) {
+      let pick = MP_REGIONS[MP_REGIONS.length - 1];
+      MP_REGIONS.forEach(function (r) { if (level >= r.min) pick = r; });
+      $("mpRegion").value = pick.key;
+    }
+  }
   const region = $("mpRegion").value, kind = $("mpKind").value, count = Math.max(0, Math.round(toolVal("mpCount", 1)));
   const unit = mpExpFor(region, kind) || 0;
   const gain = unit * count;
   setMain("mpGain", fmtEok(gain));
   const r = expApply(level, pct, gain);
-  $("mpPct").textContent = r.pct.toFixed(2) + "%";
+  $("mpPctOut").textContent = r.pct.toFixed(2) + "%";
   $("mpReach").textContent = expReachText(r, gain);
   $("mpWeek").textContent = fmtEok(unit * 14);
   const body = $("mpTableBody");
@@ -8152,7 +8160,7 @@ function renderEpic() {
   const gain = info.exp * mult;
   setMain("epicGain", fmtEok(gain));
   const r = expApply(level, pct, gain);
-  $("epicPct").textContent = r.pct.toFixed(2) + "%";
+  $("epicPctOut").textContent = r.pct.toFixed(2) + "%";
   $("epicReach").textContent = expReachText(r, gain);
   $("epicWeek").textContent = fmtEok(gain * 7);
   if ($("epicNote")) {
@@ -8175,14 +8183,21 @@ function renderBerry() {
   fillSelect($("berryFarm"), BERRY_FARMS.map(function (f) {
     return { key: f.key, name: f.name, note: "(" + f.min + "~" + f.max + "레벨)" };
   }));
-  if (!$("berryFarm").value) $("berryFarm").value = "blue";
   const level = toolLv("berryLevel"), pct = toolVal("berryPct");
+  {
+    const cur = $("berryFarm").value;
+    const f0 = BERRY_FARMS.filter(function (f) { return f.key === cur; })[0];
+    if (!f0 || level < f0.min || level > f0.max) {
+      const pick = BERRY_FARMS.filter(function (f) { return level >= f.min && level <= f.max; })[0];
+      if (pick) $("berryFarm").value = pick.key;
+    }
+  }
   const key = $("berryFarm").value, count = Math.max(0, Math.round(toolVal("berryCount", 1)));
   const unit = berryExpFor(key, level);
   const gain = unit * count;
   setMain("berryGain", fmtEok(gain));
   const r = expApply(level, pct, gain);
-  $("berryPct").textContent = r.pct.toFixed(2) + "%";
+  $("berryPctOut").textContent = r.pct.toFixed(2) + "%";
   $("berryReach").textContent = expReachText(r, gain);
   $("berryOne").textContent = unit ? fmtExp(unit) : "사용 불가";
   if ($("berryNote")) {
@@ -8201,14 +8216,21 @@ function renderCoupon() {
   if (!$("couponType")) return;
   fillLvSelect($("couponLevel"), 260);
   fillSelect($("couponType"), COUPON_TYPES.map(function (t) { return { key: t.key, name: t.name + " (" + t.min + "레벨~)" }; }));
-  if (!$("couponType").value) $("couponType").value = "upper_exp";
   const level = toolLv("couponLevel"), pct = toolVal("couponPct");
+  {
+    const cur = $("couponType").value;
+    const t0 = COUPON_TYPES.filter(function (t) { return t.key === cur; })[0];
+    if (!t0 || level < t0.min) {
+      const pick = COUPON_TYPES.filter(function (t) { return level >= t.min; })[0];
+      if (pick) $("couponType").value = pick.key;
+    }
+  }
   const key = $("couponType").value, count = Math.max(0, Math.round(toolVal("couponCount", 1)));
   const unit = couponExpFor(key, level);
   const gain = unit * count;
   setMain("couponGain", fmtEok(gain));
   const r = expApply(level, pct, gain);
-  $("couponPct").textContent = r.pct.toFixed(2) + "%";
+  $("couponPctOut").textContent = r.pct.toFixed(2) + "%";
   $("couponReach").textContent = expReachText(r, gain);
   $("couponOne").textContent = unit ? fmtExp(unit) : "사용 불가";
   if ($("couponNote")) {
@@ -8235,7 +8257,7 @@ function renderElixir() {
   const gain = unit * count;
   setMain("elixirGain", fmtEok(gain));
   const r = expApply(level, pct, gain);
-  $("elixirPct").textContent = r.pct.toFixed(2) + "%";
+  $("elixirPctOut").textContent = r.pct.toFixed(2) + "%";
   $("elixirReach").textContent = expReachText(r, gain);
   $("elixirOne").textContent = fmtExp(unit);
   if ($("elixirNote")) $("elixirNote").textContent = "1개 " + fmtExp(unit) + " × " + count + "개 = " + fmtExp(gain);
@@ -8254,7 +8276,7 @@ function renderAfk() {
   const gain = unit * hours;
   setMain("afkGain", fmtEok(gain));
   const r = expApply(level, pct, gain);
-  $("afkPct").textContent = r.pct.toFixed(2) + "%";
+  $("afkPctOut").textContent = r.pct.toFixed(2) + "%";
   $("afkReach").textContent = expReachText(r, gain);
   $("afkHour").textContent = fmtExp(unit) + " /시간";
   if ($("afkNote")) $("afkNote").textContent = map.name + " 시간당 " + fmtExp(unit) + " × " + hours + "시간";
@@ -8274,7 +8296,7 @@ function renderField() {
   setMain("fieldGain", fmtExp(hourly));
   $("fieldDay").textContent = fmtExp(day);
   const r = expApply(level, pct, day);
-  $("fieldPct").textContent = r.pct.toFixed(2) + "%";
+  $("fieldPctOut").textContent = r.pct.toFixed(2) + "%";
   const remain = expNeed(level) * (1 - pct / 100);
   if (hourly > 0) {
     const h = remain / hourly;
