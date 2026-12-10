@@ -2415,7 +2415,7 @@
               <tbody id="sfTableBody"><tr><td colspan="6" class="note">값을 바꾸면 표가 갱신됩니다.</td></tr></tbody>
             </table>
           </div>
-          <p class="note note-block">누적은 그 구간까지의 강화 비용·복구 비용 기대값 합계입니다. 파괴되면 설정에 따라 흔적 복구 또는 12성부터 다시 올립니다.</p>
+          <p class="note note-block">누적은 그 구간까지 1회 비용·복구 비용을 단순 합산한 값입니다(파괴 후 12성부터 다시 오르는 비용은 합계에 포함되지 않습니다). 전체 기대값은 위 카드의 값을 보세요.</p>
         </div>
       </div>
     </div>
@@ -5588,7 +5588,7 @@ function sfAttemptCost(o, star, base, guarded, guaranteed) {
 }
 /* 기대값: 파괴 시 12성(또는 흔적 복구 성)으로 되돌아가는 재귀를 닫힌 형태로 정확히 풉니다.
    E[12]를 미지수 x로 두고 각 성의 기대값을 a + b·x 로 표현한 뒤 x를 구합니다. */
-function sfPolicy(o, restore) {
+function sfPolicy(o, restore, zeroRecovery) {
   const level = o.level, start = o.start, target = o.target;
   if (!o.flags) o = { level: o.level, start: o.start, target: o.target, spare: o.spare, starCatch: o.starCatch, guard: o.guard, mvp: o.mvp, pc: o.pc, flags: sfFlags(o.event) };
   const base = sfBaseCosts(level);
@@ -5617,7 +5617,7 @@ function sfPolicy(o, restore) {
     if (p <= 0) { A[i] = Infinity; B[i] = 0; A2[i] = Infinity; B2[i] = 0; A3[i] = Infinity; B3[i] = 0; continue; }
     const useRestore = !!(restoreOn && restoreOn[i] && r.restore != null);
     if (r.d > 0) {
-      const recCost = useRestore ? r.restore : spareMeso;
+      const recCost = zeroRecovery ? 0 : (useRestore ? r.restore : spareMeso);
       /* 흔적 복구: 파괴되어도 같은 성으로 돌아오므로 1-m-d = p
          복구 안 함: 파괴되면 12성으로 가므로 1-m = p+d */
       const den = useRestore ? p : (p + r.d);
@@ -5698,9 +5698,8 @@ function sfCompute(o) {
   const restore = o.restore || (opt ? opt.restore : null);
   const main = sfPolicy(cfg, restore);
   const base = opt ? opt.base : main;
-  /* 복구 몫: 복구·스페어 비용을 0으로 두고 다시 풀어 차이를 구함 */
-  const pureCfg = { level: level, start: start, target: target, spare: 0, starCatch: cfg.starCatch, guard: cfg.guard, mvp: cfg.mvp, pc: cfg.pc, flags: flags };
-  const pure = sfPolicy(pureCfg, null);
+  /* 복구 몫: 같은 복구 설정에서 복구·스페어 비용만 0으로 두고 풀어 차이를 구함 */
+  const pure = sfPolicy(cfg, restore, true);
   const recovery = Math.max(0, main.cost - pure.cost);
   let noBoom = 1;
   for (let s = start; s < target; s++) {
