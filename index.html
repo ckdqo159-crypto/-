@@ -5087,6 +5087,7 @@ function abRenderBanner(now) {
     el.innerHTML = '<span class="em">🗡</span>패링 준비 <small>' + escapeHtml(cd) + "</small>";
   } else {
     el.className = "ab-banner";
+    if (el.innerHTML) el.innerHTML = "";
   }
 }
 function abRenderPopups(now) {
