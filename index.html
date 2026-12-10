@@ -1226,9 +1226,10 @@
   .nb { white-space: nowrap; }
   .kbd { font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 1px 5px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); }
 
-  /* 탭이 8개: 데스크톱에서는 가운데 고정 대신 헤더 안에서 자연스럽게 */
+  /* 탭이 10개: 데스크톱에서는 한 줄에 두고 탭 영역만 가로로 스크롤 */
   @media (min-width: 761px) {
-    .tabs { position: static; left: auto; top: auto; transform: none; flex: 1 1 auto; min-width: 0; margin: 0 6px; }
+    .head-inner { flex-wrap: nowrap; }
+    .tabs { position: static; left: auto; top: auto; transform: none; flex: 1 1 0; min-width: 0; margin: 0 6px; }
     .tab { padding: 8px 10px; font-size: 13px; }
     .head-tools { margin-left: 0; }
   }
@@ -4873,7 +4874,10 @@ function renderSfSim(cfg) {
     const exp = sfCompute({ level: o.level, start: sfSim.start, target: sfSim.target, spare: o.spare, starCatch: o.starCatch,
       guard15: sfSim.start <= 15 && o.guard15, guard16: sfSim.start <= 16 && o.guard16, guard17: sfSim.start <= 17 && o.guard17,
       mvp: o.mvp, pc: o.pc, discount30: o.discount30, event100: o.event100, shining: o.shining, rate: o.rate });
-    if (exp.costMeso > 0) vs = Math.round(sfSim.cost / exp.costMeso * 100) + "% (" + fmtMeso(exp.costMeso / TOOL_EOK) + ")";
+    if (exp.costMeso > 0 && sfSim.tries > 0) {
+      const pct = sfSim.cost / exp.costMeso * 100;
+      vs = (pct < 1 ? "1% 미만" : Math.round(pct) + "%") + " (" + fmtMeso(exp.costMeso / TOOL_EOK) + ")";
+    } else if (exp.costMeso > 0) vs = "기대값 " + fmtMeso(exp.costMeso / TOOL_EOK);
   } catch (e) {}
   if ($("sfSimVs")) $("sfSimVs").textContent = vs;
   const box = $("sfSimLog");
@@ -4883,7 +4887,7 @@ function renderSfSim(cfg) {
       const tag = l.kind === "up" ? "성공 " + l.star + "→" + (l.star + 1) + "성" : l.kind === "boom" ? "파괴 " + l.star + "성" : "실패 " + l.star + "성";
       return '<div class="sim-line ' + (l.kind === "up" ? "up" : l.kind === "boom" ? "boom" : "down") + '">' +
         '<span class="tag">' + tag + (l.ev100 ? " · 100%" : "") + (l.guarded ? " · 방지" : "") + "</span>" +
-        '<span class="amt">-" + l.cost + "</span></div>';
+        '<span class="amt">-' + l.cost + '</span></div>';
     }).join("");
   }
 }
@@ -5105,9 +5109,11 @@ function mvpCompute(o) {
     };
   });
   const totals = rows.reduce(function (a, r) {
-    a.cash += r.cash; a.paid += r.paid; a.meso += r.meso; a.back += r.back; return a;
-  }, { cash: 0, paid: 0, meso: 0, back: 0 });
-  totals.rate = totals.paid > 0 ? totals.back / totals.paid : 0;
+    a.cash += r.cash; a.paid += r.paid; a.meso += r.meso; a.back += r.back;
+    if (r.price > 0 && r.paid > 0) { a.pricedPaid += r.paid; a.pricedBack += r.back; a.priced += 1; }
+    return a;
+  }, { cash: 0, paid: 0, meso: 0, back: 0, pricedPaid: 0, pricedBack: 0, priced: 0 });
+  totals.rate = totals.pricedPaid > 0 ? totals.pricedBack / totals.pricedPaid : 0;
   const cur = mvpGradeOf(o.spent);
   const tgt = mvpGradeByKey(o.target);
   const needCash = Math.max(0, tgt.need - Math.max(0, Number(o.spent) || 0));
@@ -5167,16 +5173,16 @@ function mvpPaint() {
   if ($("mvpNeedLabel")) $("mvpNeedLabel").textContent = r.target.name + "까지 " + (r.needCash > 0 ? "필요한 캐시" : "이미 달성");
   if ($("mvpNeedCash")) $("mvpNeedCash").textContent = r.needCash > 0 ? r.needCash.toLocaleString("ko-KR") + " C" : "-";
   if ($("mvpNeedWon")) $("mvpNeedWon").textContent = r.needCash > 0 ? "투입 " + fmtWon(r.needPaid) : "";
-  if ($("mvpNeedRecover")) $("mvpNeedRecover").textContent = r.needCash > 0 && r.totals.paid > 0 ? fmtWon(r.needBack) : "-";
-  if ($("mvpNeedOutlay")) $("mvpNeedOutlay").textContent = r.needCash > 0 && r.totals.paid > 0 ? fmtWon(r.outlay) + " (" + Math.round((1 - r.totals.rate) * 100) + "% 손실)" : "-";
+  if ($("mvpNeedRecover")) $("mvpNeedRecover").textContent = r.needCash > 0 && r.totals.rate > 0 ? fmtWon(r.needBack) : "-";
+  if ($("mvpNeedOutlay")) $("mvpNeedOutlay").textContent = r.needCash > 0 && r.totals.rate > 0 ? fmtWon(r.outlay) + " (" + Math.round((1 - r.totals.rate) * 100) + "% 손실)" : "-";
   const t = r.totals;
-  if ($("mvpRecovery")) $("mvpRecovery").textContent = t.paid > 0 ? (Math.round(t.rate * 1000) / 10) + "%" : "-";
-  if ($("mvpRecoveryNote")) $("mvpRecoveryNote").textContent = t.paid > 0 ? (t.rate >= 1 ? "본전 이상" : "실지출 " + fmtWon(t.paid - t.back)) : "";
+  if ($("mvpRecovery")) $("mvpRecovery").textContent = t.rate > 0 ? (Math.round(t.rate * 1000) / 10) + "%" : "-";
+  if ($("mvpRecoveryNote")) $("mvpRecoveryNote").textContent = t.rate > 0 ? (t.rate >= 1 ? "본전 이상" : "실지출 " + fmtWon(t.paid - t.back)) : (t.paid > 0 ? "판매가를 넣으면 계산됩니다" : "");
   if ($("mvpTotalCash")) $("mvpTotalCash").textContent = t.cash > 0 ? t.cash.toLocaleString("ko-KR") + " C" : "-";
   if ($("mvpTotalPaid")) $("mvpTotalPaid").textContent = t.paid > 0 ? fmtWon(t.paid) : "-";
   if ($("mvpTotalMeso")) $("mvpTotalMeso").textContent = t.meso > 0 ? fmtMeso(t.meso) : "-";
   if ($("mvpTotalBack")) $("mvpTotalBack").textContent = t.back > 0 ? fmtWon(t.back) : "-";
-  if ($("mvpTotalLoss")) $("mvpTotalLoss").textContent = t.paid > 0 ? fmtWon(t.paid - t.back) : "-";
+  if ($("mvpTotalLoss")) $("mvpTotalLoss").textContent = t.rate > 0 ? fmtWon(t.paid - t.back) : "-";
   const mr = r.marketRate;
   if ($("mvpBucket")) $("mvpBucket").textContent = r.rate > 0 ? "1억 = " + r.rate.toLocaleString("ko-KR") + "원" : "-";
   if ($("mvpMarket")) $("mvpMarket").textContent = mr > 0 ? "1억 = " + mr.toLocaleString("ko-KR") + "메포" : "-";
