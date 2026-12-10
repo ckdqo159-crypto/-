@@ -5153,9 +5153,9 @@ function applyTheme(t) {
 }
 function initTheme() {
   let t = store.get("mb_theme");
-  if (t !== "dark" && t !== "light") {
-    t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-  }
+  /* 기본은 다크: 직접 고른 적이 없는 사용자는 다크로 시작합니다 */
+  if (store.get("mb_theme_set") !== "1") t = "dark";
+  if (t !== "dark" && t !== "light") t = "dark";
   applyTheme(t);
 }
 function toggleTheme() {
