@@ -8098,7 +8098,12 @@ function expReachText(r, gain) {
   if (r.level > r.start) return r.level + "레벨 (" + r.pct.toFixed(2) + "%)";
   return r.level + "레벨 " + r.pct.toFixed(2) + "%";
 }
-function fmtEok(n) { return fmtExp(n) + " (" + (Math.round(n / TOOL_EOK * 10) / 10).toLocaleString("ko-KR") + "억)"; }
+function fmtEok(n) {
+  const v = Number(n) || 0;
+  const eok = Math.round(v / TOOL_EOK * 10) / 10;
+  if (v >= 1e12) return fmtExp(v) + " (" + eok.toLocaleString("ko-KR") + "억)";
+  return fmtExp(v);
+}
 function setMain(id, text) { if ($(id)) $(id).textContent = text; }
 
 /* ---------- 몬스터파크 ---------- */
@@ -8118,7 +8123,7 @@ function renderMp() {
     const okCur = MP_REGIONS.some(function (r) { return r.key === cur && level >= r.min; });
     if (!okCur) {
       let pick = MP_REGIONS[MP_REGIONS.length - 1];
-      MP_REGIONS.forEach(function (r) { if (level >= r.min) pick = r; });
+      MP_REGIONS.forEach(function (r) { if (level >= r.min && (pick == null || r.min > pick.min)) pick = r; });
       $("mpRegion").value = pick.key;
     }
   }
