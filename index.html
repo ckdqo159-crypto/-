@@ -1226,12 +1226,12 @@
   .nb { white-space: nowrap; }
   .kbd { font-family: var(--mono); font-size: 11px; font-weight: 800; padding: 1px 5px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 5px; background: var(--surface); }
 
-  /* 탭이 10개: 데스크톱에서는 한 줄에 두고 탭 영역만 가로로 스크롤 */
+  /* 탭이 10개: 데스크톱은 1행에 로고·테마, 2행에 탭 전체 폭 */
   @media (min-width: 761px) {
-    .head-inner { flex-wrap: nowrap; }
-    .tabs { position: static; left: auto; top: auto; transform: none; flex: 1 1 0; min-width: 0; margin: 0 6px; }
-    .tab { padding: 8px 10px; font-size: 13px; }
-    .head-tools { margin-left: 0; }
+    .head-inner { flex-wrap: wrap; row-gap: 8px; }
+    .tabs { order: 3; position: static; left: auto; top: auto; transform: none; flex: 1 1 100%; min-width: 0; margin: 0; justify-content: center; }
+    .tab { padding: 8px 11px; font-size: 13px; }
+    .head-tools { margin-left: auto; }
   }
 </style>
 </head>
