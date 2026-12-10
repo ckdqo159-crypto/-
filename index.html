@@ -4620,7 +4620,7 @@ const abState = {
   running: false, raf: 0, timer: null, lastTick: 0, lastUi: 0, previewAt: 0,
   pick: null, pointerStart: null, ticks: 0,
   det: {}, sound: true, voice: true, volume: 70, autoPopup: false,
-  banner: null, flashUntil: 0, flashKind: "", popups: [], audio: null
+  banner: null, flashUntil: 0, flashKind: "", popups: [], audio: null, kick: null
 };
 AB_DETECTORS.forEach(function (m) {
   abState.det[m.id] = {
@@ -4764,6 +4764,7 @@ function abAlert(meta, d) {
   abSpeak(meta.voice);
   abFlash(meta.id);
   abRender(true);
+  abKickRender();
 }
 function abParry(meta) {
   const now = performance.now();
@@ -4772,6 +4773,22 @@ function abParry(meta) {
   abSpeak("패링!");
   abFlash("parry");
   abRender(true);
+  abKickRender();
+}
+/* 감시 중이 아니어도 배너·카운트다운·팝업이 저절로 사라지게 짧게 다시 그립니다 */
+function abKickRender() {
+  if (abState.kick) return;
+  abState.kick = setInterval(function () {
+    const now = performance.now();
+    abParryCheck(now);
+    abRender(true);
+    const b = abState.banner;
+    if ((!b || now >= b.until) && !abCountdown(now)) {
+      clearInterval(abState.kick);
+      abState.kick = null;
+      abRender(true);
+    }
+  }, 90);
 }
 function abCountdown(now) {
   let best = null;
