@@ -1970,7 +1970,7 @@
     <div class="price-head">
       <p class="eyebrow">주보캐 · 주간 결정석</p>
       <h2>주보캐 효율 계산기</h2>
-      <p class="lead">키울 주보캐가 잡을 보스를 고르면, 캐릭터당 <strong>주간 12마리</strong> 제한에 맞춰 수익이 큰 보스부터 12개를 자동으로 골라 줍니다. <strong>이적자·노적자·노림·하적자</strong> 최신 프리셋은 보스마다 다른 파티 인원(익스우 2인, 하적자 3인 등)까지 기억합니다. 투자 비용을 넣으면 <strong>본전까지 몇 주</strong> 걸리는지도 나옵니다.</p>
+      <p class="lead">키울 주보캐가 잡을 보스를 고르면, 캐릭터당 <strong>주간 12마리</strong> 제한에 맞춰 수익이 큰 보스부터 12개를 골라 줍니다. <strong>이적자·노적자·노림·하적자·검밑솔</strong> 프리셋은 그 체급에서 실제로 도는 <strong>12마리 라인업</strong>이 그대로 들어가고, 보스마다 다른 파티 인원(익스우 2·하적자 3인 등)까지 기억합니다. 투자 비용을 넣으면 <strong>본전까지 몇 주</strong> 걸리는지도 나옵니다.</p>
     </div>
 
     <div class="tool-grid">
@@ -1979,13 +1979,13 @@
           <div class="card-title">① 보스 고르기 <span class="hint">가격표와 같은 2026-10-22 기준</span></div>
           <div class="preset-row" id="weeklyPresets" role="group" aria-label="주보캐 프리셋">
             <button class="chip" type="button" data-weekly-preset="jeokja" title="이지 대적자 1인 · 익스우 2인 · 노흉 2인">이적자돌이</button>
-            <button class="chip" type="button" data-weekly-preset="nojeokja" title="노멀 대적자 1인 · 익스우 2인 · 노흉 2인">노적자돌이</button>
-            <button class="chip" type="button" data-weekly-preset="norim" title="노멀 림보 1인 · 익스우 1인 · 노흉 1인">노림돌이</button>
-            <button class="chip" type="button" data-weekly-preset="hajeok" title="하드 대적자 3인 · 익스트림 세렌 3인">하적자·익세 3인돌이</button>
-            <button class="chip" type="button" data-weekly-preset="geommit" title="검은 마법사 · 익세렌 · 익칼로스">검밑솔</button>
+            <button class="chip" type="button" data-weekly-preset="nojeokja" title="노멀 대적자 1인 · 익스우 2인 · 노흉 2인 · 이지 벨로나 · 노멀 칼로스">노적자돌이</button>
+            <button class="chip" type="button" data-weekly-preset="norim" title="노멀 림보 · 익스우 1인 · 노흉 1인 · 카오스 칼로스">노림돌이</button>
+            <button class="chip" type="button" data-weekly-preset="hajeok" title="하드 대적자 · 익스트림 세렌, 전부 3인 파티">하적자·익세 3인돌이</button>
+            <button class="chip" type="button" data-weekly-preset="geommit" title="검은 마법사 아래 보스 솔플 12마리 (그란디스 제외)">검밑솔</button>
             <button class="chip" type="button" data-weekly-preset="clear">전체 해제</button>
           </div>
-          <p class="note" id="weeklyPresetNote" style="margin-top:7px;">최신 메타 프리셋은 정해진 보스를 먼저 넣고, 나머지를 <b>실제 내 몫 수익 상위</b>로 채워 딱 12마리를 맞춥니다(자동 채우기는 하드·카오스 이하, 익스트림은 직접 지정한 경우만). 파티 인원은 보스마다 다르게(익스우 2인·하적자 3인 등) 저장됩니다.</p>
+          <p class="note" id="weeklyPresetNote" style="margin-top:7px;">프리셋은 체급별로 <b>12마리 라인업</b>을 미리 정해 둔 것입니다. 프리셋을 누르면 그 체급에서 실제로 도는 보스만 들어가고, 아래 목록에서 직접 더하거나 뺄 수 있습니다. 파티 인원은 보스마다 다르게(익스우 2인·하적자 3인 등) 저장됩니다.</p>
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:11px 0 9px;">
             <span class="party-label">파티 인원</span>
             <div class="party-bar" id="weeklyParty" style="margin:0;" role="group" aria-label="파티 인원">
@@ -2435,7 +2435,7 @@
       <p>메획·아획은 장비·어빌리티·유니온·팬텀 등 모든 요소를 합친 값으로 넣으세요. 조각 개수는 아획을 반영하기 전 개수로 넣으면 아획 %가 자동으로 곱해집니다.</p>
 
       <h3>주보캐 효율 — 12마리 안에서 고르기</h3>
-      <p>결정석 가격표와 같은 2026-10-22 기준 가격으로, 고른 보스의 수익을 큰 순서로 정렬해 <b>캐릭터당 주간 12마리</b>까지만 합산합니다. 12개를 넘기면 제외된 보스가 표에서 흐리게 보입니다. 투자 비용을 넣으면 주간 수익으로 나눠 <b>본전까지 걸리는 주(週)</b>를 보여 줍니다. <b>이적자돌이 · 노적자돌이 · 노림돌이 · 하적자·익세 3인돌이 · 검밑솔</b> 프리셋은 지정 보스를 먼저 넣고 나머지를 내 몫 수익 상위로 채워 12마리를 맞춥니다. 파티 인원은 보스마다 따로(익스우 2인, 하적자 3인 등) 저장되고, 결과 표의 ‘파티’ 칸에서 바로 고칠 수 있습니다.</p>
+      <p>결정석 가격표와 같은 2026-10-22 기준 가격으로, 고른 보스의 수익을 큰 순서로 정렬해 <b>캐릭터당 주간 12마리</b>까지만 합산합니다. 12개를 넘기면 제외된 보스가 표에서 흐리게 보입니다. 투자 비용을 넣으면 주간 수익으로 나눠 <b>본전까지 걸리는 주(週)</b>를 보여 줍니다. <b>이적자돌이 · 노적자돌이 · 노림돌이 · 하적자·익세 3인돌이 · 검밑솔</b> 프리셋은 그 체급에서 실제로 도는 12마리 라인업이 그대로 들어가고, 거기서 보스를 더하거나 뺄 수 있습니다. 파티 인원은 보스마다 따로(익스우 2인, 하적자 3인 등) 저장되고, 결과 표의 ‘파티’ 칸에서 바로 고칠 수 있습니다.</p>
 
       <h3>스타포스 기댓값 — 무엇을 가정했나요</h3>
       <p>2025년 3월 20일 개편 이후 KMS는 <b>실패해도 강화 단계가 내려가지 않고</b>, 15성부터 장비가 파괴됩니다. 0~14성은 실패 시 유지이며 파괴도 없습니다. 15~29성 확률은 개편 공시표를 쓰고, 2026년 7월 30일 스타캐치가 삭제되며 상시 적용된 <b>성공 확률 5% 상향</b>을 반영했습니다. 체크를 끄면 삭제 전 ‘스타캐치 없이’ 확률로 비교할 수 있습니다.</p>
@@ -3864,67 +3864,77 @@ function renderHunt() {
 }
 
 /* ------------------------------------------------------------ 주보캐 효율 */
-/* 주보캐 프리셋 — 반드시 넣을 보스(must: 이름·난이도·파티 인원)를 먼저 넣고,
-   나머지는 그 파티 인원 기준 실제 내 몫(df.v ÷ 인원)이 큰 순서로 12마리를 채웁니다.
+/* 주보캐 프리셋 — 체급별로 그 체급에서 실제로 도는 12마리를 그대로 적습니다.
+   list: [보스 이름, 난이도, 파티 인원] 12개. 가격순 자동 채우기는 하지 않습니다.
+   (예전에는 남은 자리를 상위 가격으로 채워, 못 도는 유피테르·발드릭스·림보·벨로나·카링·칼로스가 섞였습니다.)
    검은 마법사 같은 월간 보스는 12마리에서 빼고 주 단위로 환산해 더합니다. */
 const WEEKLY_PRESETS = {
   jeokja: {
     label: "이적자돌이", note: "이지 대적자 · 익스우 2인 · 노흉 2인", party: 1,
-    must: [["최초의 대적자", "이지", 1], ["스우", "익스트림", 2], ["찬란한 흉성", "노멀", 2]]
+    list: [
+      ["최초의 대적자", "이지", 1], ["스우", "익스트림", 2], ["찬란한 흉성", "노멀", 2],
+      ["카링", "이지", 1], ["감시자 칼로스", "이지", 1], ["선택받은 세렌", "하드", 1],
+      ["진 힐라", "하드", 1], ["듄켈", "하드", 1], ["더스크", "카오스", 1],
+      ["루시드", "하드", 1], ["윌", "하드", 1], ["가엔슬", "카오스", 1]
+    ]
   },
   nojeokja: {
-    label: "노적자돌이", note: "노멀 대적자 · 익스우 2인 · 노흉 2인", party: 1,
-    must: [["최초의 대적자", "노멀", 1], ["스우", "익스트림", 2], ["찬란한 흉성", "노멀", 2]]
+    label: "노적자돌이", note: "노멀 대적자 · 익스우 2인 · 노흉 2인 · 이지 벨로나 · 노멀 칼로스", party: 1,
+    list: [
+      ["최초의 대적자", "노멀", 1], ["스우", "익스트림", 2], ["찬란한 흉성", "노멀", 2],
+      ["벨로나", "이지", 1], ["카링", "이지", 1], ["감시자 칼로스", "노멀", 1],
+      ["선택받은 세렌", "하드", 1], ["진 힐라", "하드", 1], ["듄켈", "하드", 1],
+      ["더스크", "카오스", 1], ["루시드", "하드", 1], ["윌", "하드", 1]
+    ]
   },
   norim: {
-    label: "노림돌이", note: "노멀 림보 · 익스우 1인 · 노흉 1인", party: 1,
-    must: [["림보", "노멀", 1], ["스우", "익스트림", 1], ["찬란한 흉성", "노멀", 1]]
+    label: "노림돌이", note: "노멀 림보 · 익스우 1인 · 노흉 1인 · 카오스 칼로스", party: 1,
+    list: [
+      ["림보", "노멀", 1], ["스우", "익스트림", 1], ["찬란한 흉성", "노멀", 1],
+      ["벨로나", "노멀", 1], ["카링", "노멀", 1], ["최초의 대적자", "노멀", 1],
+      ["감시자 칼로스", "카오스", 1], ["선택받은 세렌", "하드", 1], ["진 힐라", "하드", 1],
+      ["듄켈", "하드", 1], ["더스크", "카오스", 1], ["루시드", "하드", 1]
+    ]
   },
   hajeok: {
-    label: "하적자·익세 3인돌이", note: "하드 대적자 3인 · 익스트림 세렌 3인", party: 3,
-    must: [["최초의 대적자", "하드", 3], ["선택받은 세렌", "익스트림", 3]]
+    label: "하적자·익세 3인돌이", note: "하드 대적자 · 익스트림 세렌, 전부 3인 파티 기준 상위 12마리", party: 3,
+    list: [
+      ["최초의 대적자", "하드", 3], ["선택받은 세렌", "익스트림", 3], ["유피테르", "노멀", 3],
+      ["발드릭스", "노멀", 3], ["림보", "하드", 3], ["찬란한 흉성", "노멀", 3],
+      ["벨로나", "노멀", 3], ["카링", "하드", 3], ["감시자 칼로스", "카오스", 3],
+      ["진 힐라", "하드", 3], ["듄켈", "하드", 3], ["더스크", "카오스", 3]
+    ]
   },
   geommit: {
-    label: "검밑솔", note: "검마 · 익세렌 · 익칼로스 (6인 기준)", party: 6,
-    must: [["검은 마법사", "익스트림", 6], ["선택받은 세렌", "익스트림", 6],
-      ["감시자 칼로스", "익스트림", 6], ["최초의 대적자", "익스트림", 3]]
+    label: "검밑솔", note: "검은 마법사 아래 보스 솔플 12마리 (그란디스 제외)", party: 1,
+    list: [
+      ["진 힐라", "하드", 1], ["듄켈", "하드", 1], ["더스크", "카오스", 1],
+      ["루시드", "하드", 1], ["윌", "하드", 1], ["가엔슬", "카오스", 1],
+      ["스우", "하드", 1], ["데미안", "하드", 1], ["파풀라투스", "카오스", 1],
+      ["벨룸", "카오스", 1], ["자쿰", "카오스", 1], ["매그너스", "하드", 1]
+    ]
   },
-  clear: { label: "전체 해제", note: "", party: 1, must: [], empty: true }
+  clear: { label: "전체 해제", note: "", party: 1, list: [], empty: true }
 };
+const WEEKLY_NOTE_DEFAULT = "프리셋은 체급별로 <b>12마리 라인업</b>을 미리 정해 둔 것입니다. 프리셋을 누르면 그 체급에서 실제로 도는 보스만 들어가고, 아래 목록에서 직접 더하거나 뺄 수 있습니다. 파티 인원은 보스마다 다르게(익스우 2인·하적자 3인 등) 저장됩니다.";
+const WEEKLY_STATE_VERSION = 2;
+function weeklyFindBoss(name) {
+  return BOSS_CRYSTALS.find(function (b) { return b.name === name || b.full === name; }) || null;
+}
 function weeklyPresetList(key) {
   const spec = WEEKLY_PRESETS[key];
   if (!spec || spec.empty) return [];
   const fill = clampNum(spec.party || 1, 1, 6);
   const out = [];
   const used = {};
-  let weekCount = 0;
-  (spec.must || []).forEach(function (m) {
-    const boss = BOSS_CRYSTALS.find(function (b) { return b.name === m[0]; });
+  (spec.list || []).forEach(function (m) {
+    const boss = weeklyFindBoss(m[0]);
     if (!boss || used[boss.name]) return;
     const df = boss.diffs.find(function (d) { return d.d === m[1]; });
     if (!df) return;
     used[boss.name] = true;
     out.push({ n: boss.name, d: df.d, p: clampNum(m[2] || fill, 1, 6) });
-    if (!boss.monthly) weekCount++;
   });
-  const pool = [];
-  BOSS_CRYSTALS.forEach(function (boss) {
-    if (used[boss.name] || boss.monthly) return;
-    boss.diffs.forEach(function (df) {
-      /* 자동 채우기는 하드·카오스 이하에서만 — 익스트림은 프리셋이 직접 지정한 경우에만 */
-      if (df.d === "익스트림") return;
-      const cap = Math.min(fill, df.max || 6);
-      pool.push({ n: boss.name, d: df.d, p: fill, mine: df.v / cap });
-    });
-  });
-  pool.sort(function (a, b) { return b.mine - a.mine; });
-  for (let i = 0; i < pool.length && weekCount < WEEKLY_LIMIT; i++) {
-    const c = pool[i];
-    if (used[c.n]) continue;
-    used[c.n] = true;
-    out.push({ n: c.n, d: c.d, p: c.p });
-    weekCount++;
-  }
   return out;
 }
 const weeklyState = { sel: [], party: 1, invest: 30 };
@@ -3934,21 +3944,26 @@ function loadWeeklyState() {
     const raw = store.get("mb_week_pref");
     if (raw) {
       const obj = JSON.parse(raw);
-      if (obj && Array.isArray(obj.sel)) {
-        weeklyState.sel = obj.sel.filter(function (x) { return x && x.n && x.d; }).map(function (x) {
-          return { n: x.n, d: x.d, p: x.p ? clampNum(x.p, 1, 6) : 0 };
-        });
-      }
-      if (obj && obj.party) weeklyState.party = clampNum(obj.party, 1, 6);
       if (obj && obj.invest != null) weeklyState.invest = Math.max(0, Number(obj.invest) || 0);
-      return;
+      /* 프리셋 라인업이 바뀌기 전에 저장된 선택(pv 없음)은 자동 채우기 결과가 섮여 있어 그대로 쓰지 않고
+         기본 프리셋으로 한 번 되돌립니다. */
+      if (obj && obj.pv === WEEKLY_STATE_VERSION) {
+        if (Array.isArray(obj.sel)) {
+          weeklyState.sel = obj.sel.filter(function (x) { return x && x.n && x.d; }).map(function (x) {
+            return { n: x.n, d: x.d, p: x.p ? clampNum(x.p, 1, 6) : 0 };
+          });
+        }
+        if (obj.party) weeklyState.party = clampNum(obj.party, 1, 6);
+        return;
+      }
+      if (!obj) return;
     }
   } catch (e) {}
   weeklyState.sel = weeklyPresetList("jeokja");
   weeklyState.party = WEEKLY_PRESETS.jeokja.party;
 }
 function saveWeeklyState() {
-  store.set("mb_week_pref", JSON.stringify(weeklyState));
+  store.set("mb_week_pref", JSON.stringify({ sel: weeklyState.sel, party: weeklyState.party, invest: weeklyState.invest, pv: WEEKLY_STATE_VERSION }));
 }
 function weeklySelected(name, diff) {
   return weeklyState.sel.some(function (s) { return s.n === name && s.d === diff; });
@@ -4013,6 +4028,23 @@ function renderWeekly() {
   Array.prototype.slice.call(document.querySelectorAll("#weeklyParty [data-weekly-party]")).forEach(function (b) {
     b.classList.toggle("active", Number(b.getAttribute("data-weekly-party")) === weeklyState.party);
   });
+  /* 지금 목록과 똑같은 라인업의 프리셋 칩을 켜고, 그 프리셋 설명을 보여 줍니다. */
+  const selKey = weeklyState.sel.map(function (x) { return x.n + "|" + x.d + "|" + (x.p || 0); }).sort().join(",");
+  let activeKey = "";
+  Array.prototype.slice.call(document.querySelectorAll("#weeklyPresets [data-weekly-preset]")).forEach(function (chip) {
+    const key = chip.getAttribute("data-weekly-preset");
+    const lst = weeklyPresetList(key);
+    const chipKey = lst.map(function (x) { return x.n + "|" + x.d + "|" + (x.p || 0); }).sort().join(",");
+    const on = key !== "clear" && lst.length > 0 && chipKey === selKey;
+    chip.classList.toggle("active", on);
+    if (on) activeKey = key;
+  });
+  const presetNote = $("weeklyPresetNote");
+  if (presetNote) {
+    presetNote.innerHTML = activeKey
+      ? "<b>" + escapeHtml(WEEKLY_PRESETS[activeKey].label) + "</b> — " + escapeHtml(WEEKLY_PRESETS[activeKey].note) + " · 12마리 라인업이 들어가 있습니다."
+      : WEEKLY_NOTE_DEFAULT;
+  }
   const investEl = $("weeklyInvest");
   if (investEl && investEl !== document.activeElement) investEl.value = weeklyState.invest;
 
@@ -5834,9 +5866,6 @@ function bindToolEvents() {
       weeklyState.sel = list.map(function (x) { return { n: x.n, d: x.d, p: x.p }; });
       if (WEEKLY_PRESETS[key]) weeklyState.party = WEEKLY_PRESETS[key].party;
       saveWeeklyState();
-      Array.prototype.slice.call(document.querySelectorAll("#weeklyPresets .chip")).forEach(function (c) {
-        c.classList.toggle("active", c === btn && key !== "clear");
-      });
       renderWeekly();
     });
   });
