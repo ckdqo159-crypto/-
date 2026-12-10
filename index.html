@@ -1126,6 +1126,77 @@
   .note b { color: var(--ink-2); }
   .note-block { margin-top: 10px; }
 
+/* ==========================================================================
+     경험치 루틴 — 닉네임 검색 · 콘텐츠 행 · 합계
+     ========================================================================== */
+  .exp-search-card { margin-bottom: 12px; }
+  .exp-search { display: flex; gap: 8px; align-items: center; }
+  .exp-search .input { flex: 1 1 auto; min-width: 0; }
+  .exp-char {
+    display: flex; align-items: center; gap: 12px; margin-top: 12px;
+    padding: 11px 12px; border-radius: 14px; background: var(--surface-2);
+  }
+  .exp-char-img { width: 70px; height: 70px; flex: 0 0 auto; object-fit: contain; border-radius: 12px; background: var(--surface); }
+  .exp-char-main { flex: 1 1 auto; min-width: 0; }
+  .exp-char-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .exp-char-top strong { font-size: 15px; font-weight: 900; }
+  .exp-char-tag { font-size: 11px; font-weight: 800; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
+  .exp-char-sub { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin-top: 3px; }
+  .exp-char-lv { text-align: right; flex: 0 0 auto; }
+  .exp-char-lv b { display: block; font-family: var(--mono); font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+  .exp-char-lv span { font-size: 11.5px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+  .exp-warn { color: var(--red); }
+  .exp-rows { display: grid; gap: 7px; }
+  .exp-row {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px;
+    padding: 8px 10px; border-radius: 12px; background: var(--surface-2);
+  }
+  .exp-row.off { opacity: .55; }
+  .exp-row[hidden] { display: none; }
+  .exp-check { display: flex; align-items: center; }
+  .exp-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .exp-row-main { min-width: 0; }
+  .exp-row-name { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; font-weight: 800; line-height: 1.35; }
+  .exp-region { font-size: 11px; font-weight: 800; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 1px 7px; }
+  .exp-badge { font-size: 10px; font-weight: 900; color: var(--ink-3); border: 1px solid var(--line); border-radius: 999px; padding: 1px 6px; }
+  .exp-row-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 4px; font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .exp-inline { display: inline-flex; align-items: center; gap: 3px; }
+  .input.mini { width: 70px; padding: 3px 6px; height: auto; font-size: 11.5px; border-radius: 7px; }
+  .exp-row-gain { text-align: right; white-space: nowrap; }
+  .exp-row-gain b { display: block; font-family: var(--mono); font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .exp-row-gain span { font-size: 11px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+  .exp-sym { padding: 10px; border-radius: 12px; background: var(--surface-2); }
+  .exp-sym-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 800; }
+  .exp-sym-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .exp-sym-chip {
+    display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink-3); border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 800;
+    cursor: pointer; font-family: inherit;
+  }
+  .exp-sym-chip .exp-sym-name { text-decoration: line-through; }
+  .exp-sym-chip.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+  .exp-sym-chip.on .exp-sym-name { text-decoration: none; }
+  .exp-sym-chip[hidden] { display: none; }
+  .exp-sym-total { display: flex; align-items: baseline; gap: 7px; margin-top: 8px; font-size: 11.5px; font-weight: 800; color: var(--ink-3); }
+  .exp-sym-total b { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+  .exp-more { border: 1px dashed var(--line); border-radius: 12px; padding: 4px 8px 8px; }
+  .exp-more > summary { padding: 6px 2px; font-size: 11.5px; font-weight: 800; color: var(--ink-3); cursor: pointer; }
+  .exp-more .exp-row { margin-top: 6px; background: var(--surface); border: 1px solid var(--line); }
+  .exp-event { margin-top: 10px; }
+  .exp-sum-card { position: sticky; top: 12px; }
+  .exp-total { margin-top: 2px; }
+  .exp-total-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+  .exp-total-value {
+    font-family: var(--mono); font-size: 34px; font-weight: 900; letter-spacing: -0.03em;
+    line-height: 1.1; color: var(--accent-ink); font-variant-numeric: tabular-nums;
+  }
+  .exp-total-sub { font-size: 12px; font-weight: 800; color: var(--ink-2); margin-top: 3px; }
+  .exp-bar { height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 9px; }
+  .exp-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ink)); border-radius: 999px; transition: width .25s ease; }
+  .exp-break { margin-top: 10px; max-height: 280px; overflow-y: auto; }
+  .exp-break .mini-table td:first-child { white-space: normal; }
+  @media (max-width: 860px) { .exp-sum-card { position: static; } }
+
   /* ==========================================================================
      추가 도구 — 서브탭 · 시뮬레이터 · 일지 · 타이머 · MVP · 경험치
      ========================================================================== */
@@ -1341,7 +1412,7 @@
       <div class="nav-item" data-group="exp">
         <button class="nav-btn" type="button" aria-expanded="false">경험치<span class="caret" aria-hidden="true">▾</span></button>
         <div class="nav-menu" role="menu">
-          <a href="#exp" role="menuitem" data-tab-link="exp">경험치 계산기</a>
+          <a href="#exp" role="menuitem" data-tab-link="exp">오늘 경험치</a>
           <a href="#field" role="menuitem" data-tab-link="field">사냥터 효율</a>
           <a href="#expopt" role="menuitem" data-tab-link="expopt">경험치 최적화</a>
           <a href="#mp" role="menuitem" data-tab-link="mp">몬스터파크</a>
@@ -2472,15 +2543,31 @@
        ==================================================================== -->
   <section class="tab-panel" id="panel-exp" role="tabpanel" aria-labelledby="tab-exp" tabindex="0" hidden>
     <div class="price-head">
-      <p class="eyebrow">레벨업 · 경험치 효율</p>
-      <h2>경험치 계산기 (200 ~ 300레벨)</h2>
-      <p class="lead">레벨별 필요 경험치 표로 <strong>지금 몇 %에서 다음 레벨까지 얼마나 남았는지</strong>, 하루에 얼마씩 벌면 <strong>며칠 걸리는지</strong> 계산합니다. 하이퍼버닝·버닝비욘드처럼 레벨이 여러 개 오르는 구간도 반영합니다.</p>
+      <p class="eyebrow">오늘 루틴 · 경험치</p>
+      <h2>닉네임으로 오늘 오르는 경험치</h2>
+      <p class="lead">캐릭터를 불러오면 내 레벨에 맞는 <strong>몬스터파크 · 익몬 · 에픽던전 · 심볼 일퀘</strong>가 자동으로 켜집니다. 항목마다 오르는 경험치와 <strong>현재 레벨 기준 %</strong>를 바로 보고, 오늘 돌리면 몇 %가 되는지 한 화면에서 확인하세요.</p>
+    </div>
+
+    <div class="card exp-search-card">
+      <div class="exp-search">
+        <input class="input" id="expName" type="text" maxlength="24" placeholder="캐릭터 닉네임" autocomplete="off" enterkeyhint="search" aria-label="캐릭터 닉네임">
+        <button class="btn primary" type="button" id="expSearchBtn">불러오기</button>
+      </div>
+      <div class="exp-char" id="expCharCard" hidden>
+        <img class="exp-char-img" id="expCharImg" alt="캐릭터 초상화" width="70" height="70" loading="lazy">
+        <div class="exp-char-main">
+          <div class="exp-char-top"><strong id="expCharName">-</strong><span class="exp-char-tag" id="expCharWorld"></span></div>
+          <div class="exp-char-sub"><span id="expCharJob">-</span><span id="expCharExtra"></span></div>
+        </div>
+        <div class="exp-char-lv"><b id="expCharLv">-</b><span id="expCharPct">-</span></div>
+      </div>
+      <p class="note" id="expSearchNote">닉네임을 넣으면 넥슨 Open API로 레벨과 경험치%를 채웁니다. 불러오지 못해도 아래에 직접 넣으면 똑같이 계산됩니다.</p>
     </div>
 
     <div class="tool-grid">
       <div>
         <div class="card">
-          <div class="card-title">① 레벨과 목표</div>
+          <div class="card-title">① 내 캐릭터 <span class="hint">직접 입력해도 됩니다</span></div>
           <div class="field-grid">
             <div class="field-col">
               <label for="expLevel">현재 레벨</label>
@@ -2488,7 +2575,7 @@
             </div>
             <div class="field-col">
               <label for="expPct">현재 경험치</label>
-              <div class="input-suffix"><input class="input" id="expPct" type="number" min="0" max="99.99" step="0.1" inputmode="decimal" value="0"><span>%</span></div>
+              <div class="input-suffix"><input class="input" id="expPct" type="number" min="0" max="99.99" step="0.01" inputmode="decimal" value="0"><span>%</span></div>
             </div>
             <div class="field-col">
               <label for="expTarget">목표 레벨</label>
@@ -2503,6 +2590,8 @@
               </select>
             </div>
           </div>
+          <div class="track" aria-hidden="true"><i id="expTrack" style="width:0%"></i></div>
+          <p class="note" id="expTrackNote" style="margin-top:5px;">현재 레벨 진행도</p>
           <div class="preset-row" id="expPresets" style="margin-top:10px;" role="group" aria-label="목표 레벨 프리셋">
             <button class="chip" type="button" data-exp-target="1">다음 레벨</button>
             <button class="chip" type="button" data-exp-target="10">+10레벨</button>
@@ -2510,78 +2599,138 @@
             <button class="chip" type="button" data-exp-target="280">280</button>
             <button class="chip" type="button" data-exp-target="300">300</button>
           </div>
-          <div class="track" aria-hidden="true"><i id="expTrack" style="width:0%"></i></div>
-          <p class="note" id="expTrackNote" style="margin-top:5px;">현재 레벨 진행도</p>
         </div>
 
         <div class="card">
-          <div class="card-title">② 하루 경험치 수입</div>
-          <div class="field-grid">
-            <div class="field-col">
-              <label for="expHourly">사냥 시간당 경험치</label>
-              <div class="input-suffix"><input class="input" id="expHourly" type="number" min="0" step="100" inputmode="numeric" value="3000"><span>억 EXP</span></div>
+          <div class="card-title">② 오늘 돌릴 콘텐츠 <span class="hint" id="expRoutineHint">레벨에 맞게 자동 선택</span></div>
+          <div class="exp-rows">
+            <div class="exp-row" id="expRowMp">
+              <label class="exp-check"><input type="checkbox" id="expMpOn" checked><span class="sr-only">몬스터파크 포함</span></label>
+              <div class="exp-row-main">
+                <div class="exp-row-name">몬스터파크<span class="exp-region" id="expMpRegion">-</span></div>
+                <div class="exp-row-sub">
+                  <select class="select mini" id="expMpRuns" aria-label="몬스터파크 판수">
+                    <option value="1">1판</option><option value="2">2판</option><option value="3">3판</option><option value="4">4판</option><option value="5">5판</option><option value="6">6판</option><option value="7" selected>7판</option>
+                  </select>
+                  <select class="select mini" id="expMpMode" aria-label="몬스터파크 경험치 배율">
+                    <option value="normal">평일</option>
+                    <option value="sunday">일요일 +50%</option>
+                    <option value="special">썬데이 4배</option>
+                  </select>
+                </div>
+              </div>
+              <div class="exp-row-gain"><b id="expMpExp">-</b><span id="expMpPct">-</span></div>
             </div>
-            <div class="field-col">
-              <label for="expHours">하루 사냥 시간</label>
-              <div class="input-suffix"><input class="input" id="expHours" type="number" min="0" max="24" step="0.5" inputmode="decimal" value="2"><span>시간</span></div>
+
+            <div class="exp-row" id="expRowExtreme">
+              <label class="exp-check"><input type="checkbox" id="expExtremeOn" checked><span class="sr-only">익스트림 몬스터파커 포함</span></label>
+              <div class="exp-row-main">
+                <div class="exp-row-name">익스트림 몬스터파커<span class="exp-badge">주간</span></div>
+                <div class="exp-row-sub">몬스터파크 5회 클리어 보상 · 주 1회</div>
+              </div>
+              <div class="exp-row-gain"><b id="expExtremeExp">-</b><span id="expExtremePct">-</span></div>
             </div>
-            <div class="field-col">
-              <label for="expMonpa">몬스터파크 (하루)</label>
-              <div class="input-suffix"><input class="input" id="expMonpa" type="number" min="0" step="100" inputmode="numeric" value="0"><span>억 EXP</span></div>
+
+            <div id="expEpicRows"></div>
+
+            <div class="exp-sym">
+              <div class="exp-sym-head"><span>심볼 일일 퀘스트</span><span class="hint" id="expSymHint">해금된 지역만 자동 체크</span></div>
+              <div class="exp-sym-grid" id="expSymGrid" role="group" aria-label="심볼 일일 퀘스트 지역"></div>
+              <div class="exp-sym-total"><span>일퀘 합계</span><b id="expSymSum">-</b><span id="expSymSumPct">-</span></div>
             </div>
-            <div class="field-col">
-              <label for="expEpic">에픽던전 (하루)</label>
-              <div class="input-suffix"><input class="input" id="expEpic" type="number" min="0" step="100" inputmode="numeric" value="0"><span>억 EXP</span></div>
+
+            <div class="exp-row" id="expRowHunt">
+              <label class="exp-check"><input type="checkbox" id="expHuntOn"><span class="sr-only">사냥 포함</span></label>
+              <div class="exp-row-main">
+                <div class="exp-row-name">사냥</div>
+                <div class="exp-row-sub">
+                  <span class="exp-inline"><input class="input mini" id="expHuntHourly" type="number" min="0" step="100" inputmode="numeric" value="0" aria-label="시간당 사냥 경험치 억">억/시간</span>
+                  <span class="exp-inline"><input class="input mini" id="expHuntHours" type="number" min="0" max="24" step="0.5" inputmode="decimal" value="2" aria-label="하루 사냥 시간">시간</span>
+                </div>
+              </div>
+              <div class="exp-row-gain"><b id="expHuntExp">-</b><span id="expHuntPct">-</span></div>
             </div>
-            <div class="field-col">
-              <label for="expDaily">일일퀘스트·기타 (하루)</label>
-              <div class="input-suffix"><input class="input" id="expDaily" type="number" min="0" step="100" inputmode="numeric" value="0"><span>억 EXP</span></div>
-            </div>
-            <div class="field-col">
-              <label for="expWeekly">주간 콘텐츠 (주 1회)</label>
-              <div class="input-suffix"><input class="input" id="expWeekly" type="number" min="0" step="100" inputmode="numeric" value="0"><span>억 EXP</span></div>
-            </div>
+
+            <details class="exp-more">
+              <summary>잠수맵 · 딸기농장 · 비약 · 쿠폰 더 보기</summary>
+              <div class="exp-row" id="expRowAfk">
+                <label class="exp-check"><input type="checkbox" id="expAfkOn"><span class="sr-only">잠수맵 포함</span></label>
+                <div class="exp-row-main">
+                  <div class="exp-row-name">잠수맵</div>
+                  <div class="exp-row-sub">
+                    <select class="select mini" id="expAfkMap" aria-label="잠수맵 종류">
+                      <option value="vip">VIP 사우나</option>
+                      <option value="mvp">MVP 리조트</option>
+                    </select>
+                    <span class="exp-inline"><input class="input mini" id="expAfkHours" type="number" min="0" max="24" step="0.5" inputmode="decimal" value="1" aria-label="잠수 시간">시간</span>
+                  </div>
+                </div>
+                <div class="exp-row-gain"><b id="expAfkExp">-</b><span id="expAfkPct">-</span></div>
+              </div>
+              <div class="exp-row" id="expRowBerry">
+                <label class="exp-check"><input type="checkbox" id="expBerryOn"><span class="sr-only">딸기농장 포함</span></label>
+                <div class="exp-row-main">
+                  <div class="exp-row-name">딸기 농장<span class="exp-region" id="expBerryFarm">-</span></div>
+                  <div class="exp-row-sub"><span class="exp-inline"><input class="input mini" id="expBerryCount" type="number" min="0" step="1" inputmode="numeric" value="1" aria-label="딸기농장 횟수">회</span></div>
+                </div>
+                <div class="exp-row-gain"><b id="expBerryExp">-</b><span id="expBerryPct">-</span></div>
+              </div>
+              <div class="exp-row" id="expRowElixir">
+                <label class="exp-check"><input type="checkbox" id="expElixirOn"><span class="sr-only">성장의 비약 포함</span></label>
+                <div class="exp-row-main">
+                  <div class="exp-row-name">성장의 비약</div>
+                  <div class="exp-row-sub">
+                    <select class="select mini" id="expElixirType" aria-label="성장의 비약 종류"></select>
+                    <span class="exp-inline"><input class="input mini" id="expElixirCount" type="number" min="0" step="1" inputmode="numeric" value="1" aria-label="비약 개수">개</span>
+                  </div>
+                </div>
+                <div class="exp-row-gain"><b id="expElixirExp">-</b><span id="expElixirPct">-</span></div>
+              </div>
+              <div class="exp-row" id="expRowCoupon">
+                <label class="exp-check"><input type="checkbox" id="expCouponOn"><span class="sr-only">EXP 쿠폰 포함</span></label>
+                <div class="exp-row-main">
+                  <div class="exp-row-name">EXP 쿠폰</div>
+                  <div class="exp-row-sub">
+                    <select class="select mini" id="expCouponType" aria-label="EXP 쿠폰 종류"></select>
+                    <span class="exp-inline"><input class="input mini" id="expCouponCount" type="number" min="0" step="1" inputmode="numeric" value="1" aria-label="쿠폰 개수">개</span>
+                  </div>
+                </div>
+                <div class="exp-row-gain"><b id="expCouponExp">-</b><span id="expCouponPct">-</span></div>
+              </div>
+            </details>
           </div>
-          <p class="note note-block">몬스터파크·에픽던전·일일퀘스트 경험치는 레벨과 이벤트마다 달라서 비워 두었습니다. 게임에서 확인한 값을 억 단위로 넣으세요(1조 = 10,000억). 주간 콘텐츠는 7일로 나눠 하루치에 더합니다.</p>
+          <label class="switch exp-event"><input type="checkbox" id="expEvent" checked><span>이벤트 경험치 +25%<small>윈터 카운트다운(~12/30) — 몬스터파크·심볼 일퀘·익몬에 적용</small></span></label>
         </div>
       </div>
 
       <div>
-        <div class="card">
-          <div class="card-title">계산 결과</div>
-          <div class="result-box">
-            <div class="result-main">
-              <span class="label" id="expNextLabel">다음 레벨까지</span>
-              <span class="value" id="expNextDays">-</span>
-              <span class="won" id="expNextExp"></span>
-            </div>
-            <div class="kv-list">
-              <div class="kv"><span class="k">현재 레벨 필요 경험치</span><span class="v" id="expNeedNow">-</span></div>
-              <div class="kv"><span class="k">1%당 경험치</span><span class="v" id="expPerPct">-</span></div>
-              <div class="kv"><span class="k">남은 경험치</span><span class="v" id="expRemain">-</span></div>
-              <div class="kv"><span class="k">하루 획득</span><span class="v" id="expPerDay">-</span></div>
-              <div class="kv"><span class="k">하루 사냥 시간</span><span class="v" id="expHoursOut">-</span></div>
-            </div>
+        <div class="card exp-sum-card">
+          <div class="card-title">③ 오늘 합계 <span class="hint" id="expSumHint">주간 콘텐츠 포함</span></div>
+          <div class="exp-total">
+            <span class="exp-total-label">오늘 오르는 경험치</span>
+            <b class="exp-total-value" id="expTotalPct">+0.00%</b>
           </div>
-          <div class="result-box" style="margin-top:10px;">
-            <div class="result-main">
-              <span class="label" id="expGoalLabel">목표까지</span>
-              <span class="value" id="expGoalDays">-</span>
-              <span class="won" id="expGoalExp"></span>
-            </div>
-            <div class="kv-list">
-              <div class="kv"><span class="k">목표 레벨</span><span class="v" id="expGoalLevel">-</span></div>
-              <div class="kv"><span class="k">필요한 레벨업 횟수</span><span class="v" id="expGoalUps">-</span></div>
-              <div class="kv"><span class="k">총 사냥 시간</span><span class="v" id="expGoalHours">-</span></div>
-            </div>
+          <div class="exp-total-sub" id="expForecast">레벨과 경험치를 넣어 주세요</div>
+          <div class="exp-bar" aria-hidden="true"><i id="expTotalBar" style="width:0%"></i></div>
+          <div class="kv-list">
+            <div class="kv"><span class="k">오늘 얻는 경험치</span><span class="v" id="expTotalExp">-</span></div>
+            <div class="kv"><span class="k">하루 평균 (주간 ÷ 7)</span><span class="v" id="expAvg">-</span></div>
+            <div class="kv"><span class="k">다음 레벨까지</span><span class="v" id="expDaysNext">-</span></div>
+            <div class="kv"><span class="k" id="expTargetK">목표까지</span><span class="v" id="expDaysTarget">-</span></div>
           </div>
-          <p class="note note-block" id="expNote">하이퍼 버닝·버닝 비욘드는 레벨업 때 정해진 구간에서 레벨이 더 오른다고 보고, 그만큼 필요한 경험치 막대 수를 줄여 계산합니다. 이벤트 스킬·경험치 쿠폰 배율은 위 ‘시간당 경험치’에 이미 반영한 값으로 넣으세요.</p>
+          <div class="table-scroll exp-break">
+            <table class="mini-table" aria-label="항목별 경험치">
+              <thead><tr><th scope="col">항목</th><th scope="col">경험치</th><th scope="col">%</th></tr></thead>
+              <tbody id="expBreakBody"><tr><td colspan="3" class="note">-</td></tr></tbody>
+            </table>
+          </div>
+          <p class="note note-block" id="expSumNote">표의 %는 현재 레벨 필요 경험치 기준입니다.</p>
         </div>
 
         <div class="card">
-          <div class="card-title">레벨별 필요 경험치 <span class="hint">200 → 300 · KMS 기준</span></div>
+          <div class="card-title">레벨별 필요 경험치 <span class="hint">200 → 300 · KMS</span></div>
           <div class="exp-groups" id="expGroups"></div>
-          <p class="note note-block">표는 KMS 경험치 표(2026년 기준, 260레벨 이상 구간 포함)입니다. 1%당 경험치는 그 레벨에서 필요한 경험치의 1%입니다.</p>
+          <p class="note note-block">KMS 경험치 표(2026-12 기준)입니다. 1%당 경험치는 그 레벨에서 필요한 경험치의 1%입니다.</p>
         </div>
       </div>
     </div>
@@ -3918,7 +4067,7 @@
           <li><a href="#starforce" data-tab-link="starforce">스타포스 기댓값</a></li>
           <li><a href="#cube" data-tab-link="cube">잠재능력(큐브) 기대값</a></li>
           <li><a href="#craft" data-tab-link="craft">직작 비용 계산기</a></li>
-          <li><a href="#exp" data-tab-link="exp">경험치 계산기</a></li>
+          <li><a href="#exp" data-tab-link="exp">오늘 경험치</a></li>
           <li><a href="#field" data-tab-link="field">사냥터 효율</a></li>
           <li><a href="#expopt" data-tab-link="expopt">경험치 최적화</a></li>
           <li><a href="#mp" data-tab-link="mp">몬스터파크 경험치</a></li>
@@ -6008,7 +6157,8 @@ function sfSimAutoToggle() {
 }
 
 /* ============================================================================
-   경험치 계산기 — KMS 200~300레벨 필요 경험치
+   경험치 루틴 계산기 — 닉네임·레벨에 맞춰 오늘 콘텐츠를 자동 세팅
+   데이터: KMS 경험치 표 + EveryMaple 공개 콘텐츠 표(2026-12 확인)
    ========================================================================== */
 const EXP_FROM = 200;
 const EXP_TABLE = [
@@ -6042,50 +6192,539 @@ function expBurnBonus(level, burn) {
   if (b === 1) return level >= 260 && level < 280 ? 1 : 0;
   return 0;
 }
-function expCompute(o) {
-  const level = clampNum(Math.round(Number(o.level) || EXP_FROM), EXP_FROM, 299);
-  const pct = clampNum(Number(o.pct) || 0, 0, 99.99);
-  const target = clampNum(Math.round(Number(o.target) || (level + 1)), level + 1, 300);
-  const need = expNeed(level);
-  const remain = need * (1 - pct / 100);
-  const hourly = Math.max(0, Number(o.hourly) || 0) * TOOL_EOK;
-  const hours = Math.max(0, Number(o.hours) || 0);
-  const extras = (Math.max(0, Number(o.monpa) || 0) + Math.max(0, Number(o.epic) || 0) + Math.max(0, Number(o.daily) || 0)) * TOOL_EOK;
-  const weekly = Math.max(0, Number(o.weekly) || 0) * TOOL_EOK / 7;
-  const huntPerDay = hourly * hours;
-  const perDay = huntPerDay + extras + weekly;
-  let total = remain, ups = 0, lv = level, guard = 0;
-  while (lv < target && guard < 300) {
+
+/* --- 콘텐츠 표 (EveryMaple, 2026-12) --- */
+/* 익스트림 몬스터파커 주간 보상 — 기본 % (260~299). 모파 5회 클리어 시 1회 지급 */
+const EXP_EXTREME_PCT = [15.313, 15.219, 15.126, 15.034, 14.941, 14.998, 14.906, 14.813, 14.722, 14.63, 10.478, 10.411, 10.346, 10.281, 10.216, 6.507, 5.99, 5.522, 5.082, 4.684, 2.604, 2.4, 2.208, 2.034, 1.871, 1.041, 0.958, 0.882, 0.812, 0.747, 0.415, 0.382, 0.351, 0.324, 0.297, 0.147, 0.134, 0.122, 0.111, 0.074];
+/* 에픽던전 기본 % — 1단계는 ×5, 2단계는 ×9 */
+const EXP_EPIC_DUNGEONS = [
+  { key: "high_mountain", name: "하이마운틴", min: 260, pct: [15.064, 15.132, 15.198, 15.254, 15.342, 13.278, 13.324, 13.372, 13.443, 13.486, 6.832, 6.864, 6.884, 6.904, 6.935, 3.859, 3.552, 3.275, 3.014, 2.778, 1.544, 1.423, 1.309, 1.206, 1.109, 0.617, 0.568, 0.523, 0.481, 0.443, 0.246, 0.226, 0.208, 0.192, 0.176, 0.098, 0.0902, 0.083, 0.0762, 0.0514] },
+  { key: "angler_company", name: "앵글러컴퍼니", min: 270, pct: [10.248, 10.296, 10.3259, 10.356, 10.4024, 5.7885, 5.328, 4.9125, 4.521, 4.167, 2.316, 2.1345, 1.9635, 1.809, 1.6634, 0.9255, 0.852, 0.7845, 0.7215, 0.6645, 0.3689, 0.339, 0.3119, 0.288, 0.264, 0.147, 0.1353, 0.1245, 0.1143, 0.0771] },
+  { key: "nightmare_paradise", name: "악몽선경", min: 280, pct: [3.088, 2.846, 2.618, 2.412, 2.218, 1.234, 1.136, 1.046, 0.962, 0.886, 0.492, 0.452, 0.416, 0.384, 0.352, 0.196, 0.1804, 0.166, 0.1525, 0.1029] },
+  { key: "aurum_regis", name: "아우룸레기스", min: 290, pct: [0.7379, 0.678, 0.6239, 0.576, 0.528, 0.2941, 0.2706, 0.249, 0.2287, 0.1543] }
+];
+/* 아케인·테네브리스·그란디스 심볼 일일 퀘스트 1회 경험치(레벨 무관, 지역 고정) */
+const EXP_SYMBOL_DAILIES = [
+  { key: "yeoro", name: "소멸의 여로", min: 200, group: "아케인리버", exp: 732136891 },
+  { key: "chewchew", name: "츄츄 아일랜드", min: 210, group: "아케인리버", exp: 2141674197 },
+  { key: "lacheln", name: "레헬른", min: 220, group: "아케인리버", exp: 3189093239 },
+  { key: "arcana", name: "아르카나", min: 225, group: "아케인리버", exp: 3305226073 },
+  { key: "morass", name: "모라스", min: 230, group: "아케인리버", exp: 4398268001 },
+  { key: "esfera", name: "에스페라", min: 235, group: "아케인리버", exp: 4530991543 },
+  { key: "moonbridge", name: "문브릿지", min: 245, group: "테네브리스", exp: 8397822323 },
+  { key: "maze", name: "고통의 미궁", min: 250, group: "테네브리스", exp: 9058450543 },
+  { key: "limen", name: "리멘", min: 255, group: "테네브리스", exp: 10226529481 },
+  { key: "cernium", name: "세르니움", min: 260, group: "그란디스", exp: 16453239849 },
+  { key: "arcs", name: "호텔 아르크스", min: 265, group: "그란디스", exp: 19375913207 },
+  { key: "odium", name: "오디움", min: 270, group: "그란디스", exp: 23219476960 },
+  { key: "dowonkyung", name: "도원경", min: 275, group: "그란디스", exp: 32083453741 },
+  { key: "arteria", name: "아르테리아", min: 280, group: "그란디스", exp: 38694742013 },
+  { key: "carcion", name: "카르시온", min: 285, group: "그란디스", exp: 45775601199 },
+  { key: "tallahart", name: "탈라하트", min: 290, group: "그란디스", exp: 88291641251 }
+];
+const EXP_EVENT_MULT = 1.25;
+
+function expPctAt(list, first, level) {
+  const i = level - first;
+  if (!list || i < 0 || i >= list.length) return 0;
+  return list[i] || 0;
+}
+function expMpRegionFor(level) {
+  let pick = null;
+  MP_REGIONS.forEach(function (r) { if (level >= r.min && (!pick || r.min > pick.min)) pick = r; });
+  return pick;
+}
+function expMpUnit(level, mode) {
+  const r = expMpRegionFor(level);
+  if (!r) return { region: null, exp: 0 };
+  const exp = mode === "sunday" ? r.sunday : mode === "special" ? r.special : r.normal;
+  return { region: r, exp: exp };
+}
+function expMpModeLabel(mode) {
+  return mode === "sunday" ? "일요일 +50%" : mode === "special" ? "썬데이 4배" : "평일";
+}
+function expExtremeExp(level) {
+  if (level < 260) return 0;
+  return expNeed(level) * expPctAt(EXP_EXTREME_PCT, 260, level) / 100;
+}
+function expEpicInfo(key) {
+  return EXP_EPIC_DUNGEONS.filter(function (d) { return d.key === key; })[0] || null;
+}
+function expEpicUnlocked(level) {
+  return EXP_EPIC_DUNGEONS.filter(function (d) { return level >= d.min; });
+}
+function expEpicExp(key, level, tier) {
+  const d = expEpicInfo(key);
+  if (!d || level < d.min) return 0;
+  return expNeed(level) * expPctAt(d.pct, d.min, level) / 100 * (Number(tier) || 1);
+}
+function expEpicTierLabel(tier) {
+  const t = Number(tier) || 1;
+  return t === 9 ? "2단계 · 9배" : t === 5 ? "1단계 · 5배" : "기본";
+}
+function expEpicDefaultOn(level, key) {
+  const list = expEpicUnlocked(level);
+  return list.length > 0 && list[list.length - 1].key === key;
+}
+function expSymbolInfo(key) {
+  return EXP_SYMBOL_DAILIES.filter(function (s) { return s.key === key; })[0] || null;
+}
+function expSymbolUnlocked(level) {
+  return EXP_SYMBOL_DAILIES.filter(function (s) { return level >= s.min; });
+}
+function expSymOn(state, s, level) {
+  if (!s || level < s.min) return false;
+  if (state && state.sym && typeof state.sym[s.key] === "boolean") return state.sym[s.key];
+  return true;
+}
+/* 지금 레벨에서 목표 레벨까지 필요한 총 경험치(현재 % 반영) */
+function expCostTo(level, pct, target, burn) {
+  const lv0 = clampNum(Math.round(Number(level) || EXP_FROM), EXP_FROM, 299);
+  const tgt = clampNum(Math.round(Number(target) || lv0 + 1), lv0 + 1, 300);
+  let total = expNeed(lv0) * (1 - clampNum(Number(pct) || 0, 0, 100) / 100);
+  let lv = lv0, guard = 0;
+  while (lv < tgt && guard < 200) {
     guard += 1;
-    lv += 1 + expBurnBonus(lv, o.burn);
-    ups += 1;
-    if (lv < target) total += expNeed(lv);
+    lv += 1 + expBurnBonus(lv, burn);
+    if (lv < tgt) total += expNeed(lv);
   }
+  return { total: total, ups: guard, reach: lv };
+}
+
+/* --- 상태 --- */
+const EXP_R_KEY = "mb_exp_routine";
+let expR = null;
+function expRoutineState() {
+  if (expR) return expR;
+  expR = {
+    mpOn: true, mpRuns: 7, mpMode: "normal",
+    extreme: true,
+    epic: {}, sym: {},
+    huntOn: false, huntHourly: 0, huntHours: 2,
+    afkOn: false, afkMap: "vip", afkHours: 1,
+    berryOn: false, berryCount: 1,
+    elixirOn: false, elixirType: "e279", elixirCount: 1,
+    couponOn: false, couponType: "upper_exp", couponCount: 1,
+    event: true, name: ""
+  };
+  try {
+    const raw = store.get(EXP_R_KEY);
+    if (raw) {
+      const j = JSON.parse(raw);
+      if (j && typeof j === "object") {
+        const keep = { epic: j.epic || {}, sym: j.sym || {} };
+        expR = Object.assign(expR, j, keep);
+      }
+    }
+  } catch (e) { /* 저장값이 깨졌으면 기본값 */ }
+  return expR;
+}
+function expRoutineSave() {
+  try { store.set(EXP_R_KEY, JSON.stringify(expRoutineState())); } catch (e) {}
+}
+
+/* --- 계산 --- */
+function expRoutineCompute(cfg) {
+  cfg = cfg || {};
+  const level = clampNum(Math.round(Number(cfg.level) || 260), EXP_FROM, 299);
+  const pct = clampNum(Number(cfg.pct) || 0, 0, 99.99);
+  const need = expNeed(level);
+  const ev = cfg.event === false ? 1 : EXP_EVENT_MULT;
+  const items = [];
+  function add(key, name, detail, exp, weekly, group) {
+    const v = Math.max(0, Number(exp) || 0);
+    if (v <= 0) return;
+    items.push({
+      key: key, name: name, detail: detail, group: group || "",
+      exp: v, weekly: !!weekly, pct: need > 0 ? v / need * 100 : 0
+    });
+  }
+
+  /* 몬스터파크 */
+  const mp = cfg.mp || {};
+  if (mp.on) {
+    const runs = clampNum(Math.round(Number(mp.runs) || 0), 0, 7);
+    const u = expMpUnit(level, mp.mode);
+    if (u.region && runs > 0) {
+      add("mp", "몬스터파크", u.region.name + " · " + runs + "판 · " + expMpModeLabel(mp.mode), u.exp * runs * ev, false, "일일");
+    }
+  }
+
+  /* 익스트림 몬스터파커 (주간) */
+  if (cfg.extreme && level >= 260) {
+    add("extreme", "익스트림 몬스터파커", "몬파 5회 보상 · 주 1회", expExtremeExp(level) * ev, true, "주간");
+  }
+
+  /* 에픽던전 (주간) */
+  EXP_EPIC_DUNGEONS.forEach(function (d) {
+    const c = cfg.epic && cfg.epic[d.key];
+    if (!c || !c.on || level < d.min) return;
+    add("epic:" + d.key, "에픽던전 " + d.name, expEpicTierLabel(c.tier) + " · 주 1회", expEpicExp(d.key, level, c.tier), true, "주간");
+  });
+
+  /* 심볼 일일 퀘스트 */
+  EXP_SYMBOL_DAILIES.forEach(function (s) {
+    if (level < s.min || !expSymOn(cfg, s, level)) return;
+    add("sym:" + s.key, s.name + " 일퀘", s.group, s.exp * ev, false, "일일");
+  });
+
+  /* 사냥 */
+  if (cfg.huntOn) {
+    const hourly = Math.max(0, Number(cfg.huntHourly) || 0) * TOOL_EOK;
+    const hours = Math.max(0, Number(cfg.huntHours) || 0);
+    add("hunt", "사냥", fmtExp(hourly) + "/시간 × " + hours + "시간", hourly * hours, false, "일일");
+  }
+
+  /* 잠수맵 */
+  if (cfg.afkOn) {
+    const map = AFK_MAPS.filter(function (m) { return m.key === cfg.afkMap; })[0] || AFK_MAPS[0];
+    const hours = Math.max(0, Number(cfg.afkHours) || 0);
+    const unit = map && map.exp ? (map.exp[level - EXP_FROM] || 0) : 0;
+    add("afk", map ? map.name : "잠수맵", hours + "시간", unit * hours, false, "일일");
+  }
+
+  /* 딸기 농장 */
+  if (cfg.berryOn) {
+    const farm = BERRY_FARMS.filter(function (f) { return level >= f.min && level <= f.max; })[0];
+    const count = Math.max(0, Math.round(Number(cfg.berryCount) || 0));
+    if (farm) add("berry", farm.name, count + "회", berryExpFor(farm.key, level) * count, false, "이벤트");
+  }
+
+  /* 성장의 비약 */
+  if (cfg.elixirOn) {
+    const count = Math.max(0, Math.round(Number(cfg.elixirCount) || 0));
+    add("elixir", "성장의 비약", count + "개", elixirExpFor(cfg.elixirType, level) * count, false, "이벤트");
+  }
+
+  /* EXP 쿠폰 */
+  if (cfg.couponOn) {
+    const count = Math.max(0, Math.round(Number(cfg.couponCount) || 0));
+    add("coupon", "EXP 쿠폰", count + "개", couponExpFor(cfg.couponType, level) * count, false, "이벤트");
+  }
+
+  const daily = items.reduce(function (a, i) { return a + (i.weekly ? 0 : i.exp); }, 0);
+  const weekly = items.reduce(function (a, i) { return a + (i.weekly ? i.exp : 0); }, 0);
+  const today = daily + weekly;
+  const avg = daily + weekly / 7;
+  const remain = need * (1 - pct / 100);
+  const goal = expCostTo(level, pct, cfg.target, cfg.burn);
   return {
-    level: level, pct: pct, target: target, need: need, remain: remain, perPct: need / 100,
-    hourly: hourly, hours: hours, huntPerDay: huntPerDay, extras: extras, weekly: weekly,
-    perDay: perDay, total: total, ups: ups, reachLevel: lv,
-    daysNext: perDay > 0 ? remain / perDay : Infinity,
-    daysGoal: perDay > 0 ? total / perDay : Infinity,
-    hoursGoal: hourly > 0 ? total / hourly : Infinity
+    level: level, pct: pct, need: need, items: items,
+    daily: daily, weekly: weekly, today: today,
+    todayPct: need > 0 ? today / need * 100 : 0,
+    avg: avg, avgPct: need > 0 ? avg / need * 100 : 0,
+    after: expApply(level, pct, today),
+    remain: remain,
+    daysNext: avg > 0 ? remain / avg : Infinity,
+    daysTarget: avg > 0 ? goal.total / avg : Infinity,
+    target: goal.reach, goalTotal: goal.total
   };
 }
-function expSyncTarget() {
-  const cur = Number(($("expLevel") || {}).value || EXP_FROM);
-  const tgt = Number(($("expTarget") || {}).value || 0);
-  if ($("expTarget") && (!tgt || tgt <= cur)) $("expTarget").value = String(Math.min(300, cur + 1));
+/* 레벨·경험치% 읽기 (없으면 260·0) */
+function expReadLevel() {
+  const v = Number(($("expLevel") || {}).value);
+  return clampNum(Math.round(v || 260), EXP_FROM, 299);
 }
-function expInputs() {
-  return {
-    level: Number(($("expLevel") || {}).value || EXP_FROM),
-    pct: toolNum($("expPct")),
-    target: Number(($("expTarget") || {}).value || 0),
-    burn: Number(($("expBurn") || {}).value || 0),
-    hourly: toolNum($("expHourly")), hours: toolNum($("expHours")),
-    monpa: toolNum($("expMonpa")), epic: toolNum($("expEpic")),
-    daily: toolNum($("expDaily")), weekly: toolNum($("expWeekly"))
-  };
+
+/* --- 화면 --- */
+let expEpicBuilt = false, expSymBuilt = false;
+function expBuildStatic() {
+  if (!expEpicBuilt) {
+    if ($("expElixirType")) fillSelect($("expElixirType"), ELIXIR_TYPES.map(function (t) { return { key: t.key, name: t.name }; }));
+    if ($("expCouponType")) fillSelect($("expCouponType"), COUPON_TYPES.map(function (t) { return { key: t.key, name: t.name }; }));
+  }
+  if (!expEpicBuilt && $("expEpicRows")) {
+    $("expEpicRows").innerHTML = EXP_EPIC_DUNGEONS.map(function (d) {
+      return '<div class="exp-row" id="expRowEpic_' + d.key + '">' +
+        '<label class="exp-check"><input type="checkbox" id="expEpicOn_' + d.key + '"><span class="sr-only">' + d.name + ' 포함</span></label>' +
+        '<div class="exp-row-main"><div class="exp-row-name">에픽던전<span class="exp-region">' + d.name + '</span><span class="exp-badge">주간</span></div>' +
+        '<div class="exp-row-sub"><select class="select mini" id="expEpicTier_' + d.key + '" aria-label="' + d.name + ' 보상 단계">' +
+        '<option value="1">기본</option><option value="5">1단계 · 5배</option><option value="9">2단계 · 9배</option></select></div></div>' +
+        '<div class="exp-row-gain"><b id="expEpicExp_' + d.key + '">-</b><span id="expEpicPct_' + d.key + '">-</span></div></div>';
+    }).join("");
+    EXP_EPIC_DUNGEONS.forEach(function (d) {
+      const on = $("expEpicOn_" + d.key), tier = $("expEpicTier_" + d.key);
+      if (on) on.addEventListener("change", function () {
+        const st = expRoutineState();
+        st.epic[d.key] = st.epic[d.key] || {};
+        st.epic[d.key].on = !!on.checked;
+        expRoutineSave(); renderExp();
+      });
+      if (tier) tier.addEventListener("change", function () {
+        const st = expRoutineState();
+        st.epic[d.key] = st.epic[d.key] || {};
+        st.epic[d.key].tier = Number(tier.value) || 1;
+        expRoutineSave(); renderExp();
+      });
+    });
+    expEpicBuilt = true;
+  }
+  if (!expSymBuilt && $("expSymGrid")) {
+    $("expSymGrid").innerHTML = EXP_SYMBOL_DAILIES.map(function (s) {
+      return '<button type="button" class="exp-sym-chip" id="expSymChip_' + s.key + '" data-sym="' + s.key + '" aria-pressed="false">' +
+        '<span class="exp-sym-name">' + s.name + '</span><span class="exp-sym-val" id="expSymVal_' + s.key + '">-</span></button>';
+    }).join("");
+    $("expSymGrid").addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest("[data-sym]") : null;
+      if (!btn) return;
+      const key = btn.getAttribute("data-sym");
+      const s = expSymbolInfo(key);
+      if (!s) return;
+      const st = expRoutineState();
+      const now = expSymOn(st, s, expReadLevel());
+      st.sym[key] = !now;
+      expRoutineSave(); renderExp();
+    });
+    expSymBuilt = true;
+  }
 }
+function expSetNum(expId, pctId, v, need) {
+  const e = $(expId), p = $(pctId);
+  if (e) e.textContent = v > 0 ? fmtExp(v) : "-";
+  if (p) p.textContent = v > 0 && need > 0 ? "+" + (v / need * 100).toFixed(2) + "%" : "-";
+}
+function expDaysText(d) {
+  if (!isFinite(d) || d <= 0) return "-";
+  if (d < 1) return "1일 이내";
+  return (Math.round(d * 10) / 10).toLocaleString("ko-KR") + "일";
+}
+function renderExp() {
+  if (!$("expName")) return;
+  expBuildStatic();
+  const st = expRoutineState();
+  expFillSelects();
+  buildExpGroups();
+  const level = expReadLevel();
+  const pct = clampNum(toolNum($("expPct")), 0, 99.99);
+  const target = clampNum(Math.round(Number(($("expTarget") || {}).value) || level + 1), level + 1, 300);
+  const burn = Number(($("expBurn") || {}).value) || 0;
+
+  /* 상태 → 입력칸 */
+  if ($("expMpOn")) $("expMpOn").checked = st.mpOn !== false;
+  if ($("expMpRuns")) $("expMpRuns").value = String(clampNum(Math.round(st.mpRuns || 7), 1, 7));
+  if ($("expMpMode")) $("expMpMode").value = st.mpMode || "normal";
+  if ($("expExtremeOn")) $("expExtremeOn").checked = st.extreme !== false;
+  EXP_EPIC_DUNGEONS.forEach(function (d) {
+    const row = $("expRowEpic_" + d.key), on = $("expEpicOn_" + d.key), tier = $("expEpicTier_" + d.key);
+    const unlocked = level >= d.min;
+    if (row) row.hidden = !unlocked;
+    if (on) on.disabled = !unlocked;
+    if (on) on.checked = unlocked && (typeof (st.epic[d.key] || {}).on === "boolean" ? st.epic[d.key].on : expEpicDefaultOn(level, d.key));
+    if (tier) {
+      tier.disabled = !unlocked;
+      if (!unlocked) tier.value = "1";
+      else if (!tier.value) tier.value = "1";
+    }
+  });
+  if ($("expHuntOn")) $("expHuntOn").checked = !!st.huntOn;
+  if ($("expHuntHourly") && document.activeElement !== $("expHuntHourly")) $("expHuntHourly").value = String(st.huntHourly || 0);
+  if ($("expHuntHours") && document.activeElement !== $("expHuntHours")) $("expHuntHours").value = String(st.huntHours != null ? st.huntHours : 2);
+  if ($("expAfkOn")) $("expAfkOn").checked = !!st.afkOn;
+  if ($("expAfkMap")) $("expAfkMap").value = st.afkMap || "vip";
+  if ($("expAfkHours") && document.activeElement !== $("expAfkHours")) $("expAfkHours").value = String(st.afkHours != null ? st.afkHours : 1);
+  if ($("expBerryOn")) $("expBerryOn").checked = !!st.berryOn;
+  if ($("expBerryCount") && document.activeElement !== $("expBerryCount")) $("expBerryCount").value = String(st.berryCount || 1);
+  if ($("expElixirOn")) $("expElixirOn").checked = !!st.elixirOn;
+  if ($("expElixirType")) $("expElixirType").value = st.elixirType || "e279";
+  if ($("expElixirCount") && document.activeElement !== $("expElixirCount")) $("expElixirCount").value = String(st.elixirCount || 1);
+  if ($("expCouponOn")) $("expCouponOn").checked = !!st.couponOn;
+  if ($("expCouponType")) $("expCouponType").value = st.couponType || "upper_exp";
+  if ($("expCouponCount") && document.activeElement !== $("expCouponCount")) $("expCouponCount").value = String(st.couponCount || 1);
+  if ($("expEvent")) $("expEvent").checked = st.event !== false;
+
+  /* 계산 */
+  const epicCfg = {};
+  EXP_EPIC_DUNGEONS.forEach(function (d) {
+    epicCfg[d.key] = {
+      on: $("expEpicOn_" + d.key) ? !!$("expEpicOn_" + d.key).checked : false,
+      tier: Number(($("expEpicTier_" + d.key) || {}).value) || 1
+    };
+  });
+  const r = expRoutineCompute({
+    level: level, pct: pct, target: target, burn: burn, event: st.event !== false, sym: st.sym,
+    mp: { on: $("expMpOn") ? !!$("expMpOn").checked : true, runs: Number(($("expMpRuns") || {}).value) || 7, mode: ($("expMpMode") || {}).value || "normal" },
+    extreme: $("expExtremeOn") ? !!$("expExtremeOn").checked : false,
+    epic: epicCfg,
+    huntOn: $("expHuntOn") ? !!$("expHuntOn").checked : false,
+    huntHourly: toolNum($("expHuntHourly")), huntHours: toolNum($("expHuntHours")),
+    afkOn: $("expAfkOn") ? !!$("expAfkOn").checked : false, afkMap: ($("expAfkMap") || {}).value || "vip", afkHours: toolNum($("expAfkHours")),
+    berryOn: $("expBerryOn") ? !!$("expBerryOn").checked : false, berryCount: toolNum($("expBerryCount")),
+    elixirOn: $("expElixirOn") ? !!$("expElixirOn").checked : false, elixirType: ($("expElixirType") || {}).value || "e279", elixirCount: toolNum($("expElixirCount")),
+    couponOn: $("expCouponOn") ? !!$("expCouponOn").checked : false, couponType: ($("expCouponType") || {}).value || "upper_exp", couponCount: toolNum($("expCouponCount"))
+  });
+  const byKey = {};
+  r.items.forEach(function (i) { byKey[i.key] = i; });
+
+  /* 진행 바 */
+  if ($("expTrack")) $("expTrack").style.width = clampNum(pct, 0, 100) + "%";
+  if ($("expTrackNote")) $("expTrackNote").textContent = "Lv." + level + " " + pct.toFixed(2) + "% · 다음 레벨까지 " + fmtExp(r.remain);
+
+  /* 몬스터파크 */
+  const mpInfo = expMpRegionFor(level);
+  if ($("expMpRegion")) $("expMpRegion").textContent = mpInfo ? mpInfo.name : "200레벨~";
+  expSetNum("expMpExp", "expMpPct", byKey.mp ? byKey.mp.exp : 0, r.need);
+  if ($("expRowMp")) $("expRowMp").classList.toggle("off", !byKey.mp);
+
+  /* 익몬 */
+  if ($("expRowExtreme")) $("expRowExtreme").hidden = level < 260;
+  expSetNum("expExtremeExp", "expExtremePct", byKey.extreme ? byKey.extreme.exp : 0, r.need);
+
+  /* 에픽던전 */
+  EXP_EPIC_DUNGEONS.forEach(function (d) {
+    const it = byKey["epic:" + d.key];
+    expSetNum("expEpicExp_" + d.key, "expEpicPct_" + d.key, it ? it.exp : 0, r.need);
+  });
+
+  /* 심볼 */
+  let symSum = 0;
+  EXP_SYMBOL_DAILIES.forEach(function (s) {
+    const chip = $("expSymChip_" + s.key), val = $("expSymVal_" + s.key);
+    const unlocked = level >= s.min;
+    const on = expSymOn(st, s, level);
+    if (chip) {
+      chip.hidden = !unlocked;
+      chip.disabled = !unlocked;
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+      chip.classList.toggle("on", on);
+    }
+    const it = byKey["sym:" + s.key];
+    if (it) symSum += it.exp;
+    if (val) val.textContent = unlocked ? (it ? "+" + it.pct.toFixed(2) + "%" : "꺼짐") : "";
+  });
+  if ($("expSymSum")) $("expSymSum").textContent = symSum > 0 ? fmtExp(symSum) : "-";
+  if ($("expSymSumPct")) $("expSymSumPct").textContent = symSum > 0 && r.need > 0 ? "+" + (symSum / r.need * 100).toFixed(2) + "%" : "-";
+
+  /* 사냥·잠수맵·이벤트 */
+  expSetNum("expHuntExp", "expHuntPct", byKey.hunt ? byKey.hunt.exp : 0, r.need);
+  expSetNum("expAfkExp", "expAfkPct", byKey.afk ? byKey.afk.exp : 0, r.need);
+  expSetNum("expBerryExp", "expBerryPct", byKey.berry ? byKey.berry.exp : 0, r.need);
+  expSetNum("expElixirExp", "expElixirPct", byKey.elixir ? byKey.elixir.exp : 0, r.need);
+  expSetNum("expCouponExp", "expCouponPct", byKey.coupon ? byKey.coupon.exp : 0, r.need);
+  if ($("expBerryFarm")) {
+    const farm = BERRY_FARMS.filter(function (f) { return level >= f.min && level <= f.max; })[0];
+    $("expBerryFarm").textContent = farm ? farm.name : "쓸 수 있는 농장 없음";
+  }
+
+  /* 합계 */
+  if ($("expTotalPct")) $("expTotalPct").textContent = "+" + r.todayPct.toFixed(2) + "%";
+  if ($("expTotalExp")) $("expTotalExp").textContent = fmtExp(r.today);
+  if ($("expAvg")) $("expAvg").textContent = fmtExp(r.avg);
+  if ($("expDaysNext")) $("expDaysNext").textContent = expDaysText(r.daysNext);
+  if ($("expDaysTarget")) $("expDaysTarget").textContent = expDaysText(r.daysTarget);
+  if ($("expTargetK")) $("expTargetK").textContent = "목표 Lv." + r.target + "까지";
+  if ($("expForecast")) {
+    const a = r.after;
+    const head = "Lv." + level + " " + pct.toFixed(2) + "% → ";
+    const tail = a.ups > 0
+      ? "Lv." + a.level + " " + a.pct.toFixed(2) + "% (" + (a.level - level) + "업)"
+      : (pct + r.todayPct).toFixed(2) + "% (레벨업 없음)";
+    $("expForecast").textContent = head + tail;
+  }
+  if ($("expTotalBar")) $("expTotalBar").style.width = clampNum(pct + r.todayPct, 0, 100) + "%";
+  if ($("expSumHint")) $("expSumHint").textContent = r.weekly > 0 ? "주간 콘텐츠 포함" : "일일 콘텐츠";
+
+  /* 항목별 표 */
+  const body = $("expBreakBody");
+  if (body) {
+    if (!r.items.length) {
+      body.innerHTML = '<tr><td colspan="3" class="note">돌릴 콘텐츠를 골라 주세요.</td></tr>';
+    } else {
+      body.innerHTML = r.items.slice().sort(function (a, b) { return b.exp - a.exp; }).map(function (i) {
+        return "<tr><td>" + i.name + (i.weekly ? ' <span class="exp-badge">주간</span>' : "") +
+          "</td><td>" + fmtExp(i.exp) + "</td><td>" + i.pct.toFixed(2) + "%</td></tr>";
+      }).join("");
+    }
+  }
+  if ($("expSumNote")) {
+    $("expSumNote").textContent = "표의 %는 Lv." + level + " 필요 경험치(" + fmtExp(r.need) + ") 기준입니다. 주간 콘텐츠를 오늘 같이 돌리면 오늘 합계에 더하고, 하루 평균(주간 ÷ 7)은 남은 일수 계산에만 씁니다.";
+  }
+}
+
+/* --- 닉네임 검색 --- */
+function expSearchNotice(text, warn) {
+  const el = $("expSearchNote");
+  if (!el) return;
+  el.textContent = text;
+  el.className = "note" + (warn ? " exp-warn" : "");
+}
+function expSearchBusy(on) {
+  const b = $("expSearchBtn");
+  if (!b) return;
+  b.disabled = !!on;
+  b.textContent = on ? "찾는 중…" : "불러오기";
+}
+function expApplyCharacter(d) {
+  if (!d) return false;
+  const lv = Math.round(Number(d.level) || 0);
+  if (lv < EXP_FROM || lv > 299) {
+    expSearchNotice("이 계산기는 200~299레벨 캐릭터용입니다. 아래에서 레벨을 직접 골라 주세요.", true);
+    return false;
+  }
+  const pct = clampNum(Number(String(d.exp_rate).replace("%", "")) || 0, 0, 99.99);
+  if ($("expLevel")) $("expLevel").value = String(lv);
+  if ($("expPct")) $("expPct").value = String(Math.round(pct * 100) / 100);
+  const st = expRoutineState();
+  st.name = d.name || "";
+  expRoutineSave();
+  if ($("expCharCard")) $("expCharCard").hidden = false;
+  if ($("expCharName")) $("expCharName").textContent = d.name || "-";
+  if ($("expCharWorld")) $("expCharWorld").textContent = d.world || "";
+  if ($("expCharJob")) $("expCharJob").textContent = d.job || "";
+  if ($("expCharExtra")) $("expCharExtra").textContent = d.combat_power ? "전투력 " + Number(d.combat_power).toLocaleString("ko-KR") : (d.guild ? "길드 " + d.guild : "");
+  if ($("expCharLv")) $("expCharLv").textContent = "Lv." + lv;
+  if ($("expCharPct")) $("expCharPct").textContent = pct.toFixed(2) + "%";
+  if ($("expCharImg") && d.image) {
+    $("expCharImg").src = d.image;
+    $("expCharImg").hidden = false;
+  }
+  expSearchNotice((d.name || "캐릭터") + " 정보를 불러왔습니다. 레벨에 맞춰 콘텐츠를 자동으로 골랐어요.");
+  expSyncTarget();
+  renderExp();
+  return true;
+}
+async function expSearchCharacter() {
+  const input = $("expName");
+  const name = String((input && input.value) || "").trim();
+  if (!name) {
+    expSearchNotice("캐릭터 닉네임을 먼저 넣어 주세요.", true);
+    if (input && input.focus) input.focus();
+    return;
+  }
+  if (typeof fetch !== "function") {
+    expSearchNotice("이 환경에서는 넥슨 API를 부를 수 없습니다. 레벨과 경험치%를 직접 넣어 주세요.", true);
+    return;
+  }
+  expSearchBusy(true);
+  try {
+    const res = await fetch("/api/nexon?action=character&name=" + encodeURIComponent(name), { headers: { accept: "application/json" } });
+    if (res.status === 503) {
+      let j = null;
+      try { j = await res.json(); } catch (e) {}
+      expSearchNotice("아직 넥슨 API 키 연결 전입니다 — 레벨과 경험치%를 직접 입력해도 똑같이 계산됩니다." + (j && j.message ? "" : ""), false);
+      return;
+    }
+    if (res.status === 404) {
+      expSearchNotice("'" + name + "' 캐릭터를 찾지 못했습니다. 닉네임을 확인해 주세요.", true);
+      return;
+    }
+    if (!res.ok) {
+      expSearchNotice("캐릭터 정보를 불러오지 못했습니다(오류 " + res.status + "). 잠시 뒤 다시 해 보거나 레벨을 직접 넣어 주세요.", true);
+      return;
+    }
+    const j = await res.json();
+    if (!j || !j.ok || !j.data) {
+      expSearchNotice("캐릭터 정보가 비어 있습니다. 레벨을 직접 넣어 주세요.", true);
+      return;
+    }
+    expApplyCharacter(j.data);
+  } catch (e) {
+    expSearchNotice("넥슨 API에 연결하지 못했습니다. 레벨과 경험치%를 직접 입력해도 계산은 똑같이 됩니다.", true);
+  } finally {
+    expSearchBusy(false);
+  }
+}
+
+/* --- 레벨·목표 선택칸과 필요 경험치 표 --- */
 let expSelectsBuilt = false;
 function expFillSelects() {
   const sel = $("expLevel"), tgt = $("expTarget");
@@ -6096,6 +6735,11 @@ function expFillSelects() {
   for (let lv = EXP_FROM + 1; lv <= 300; lv++) tgtHtml += '<option value="' + lv + '"' + (lv === cur + 1 ? " selected" : "") + ">Lv." + lv + "</option>";
   sel.innerHTML = lvHtml; tgt.innerHTML = tgtHtml;
   expSelectsBuilt = true;
+}
+function expSyncTarget() {
+  const cur = Number(($("expLevel") || {}).value || 260);
+  const tgt = Number(($("expTarget") || {}).value || 0);
+  if ($("expTarget") && (!tgt || tgt <= cur)) $("expTarget").value = String(Math.min(300, cur + 1));
 }
 let expGroupsBuilt = false;
 function buildExpGroups() {
@@ -6108,39 +6752,10 @@ function buildExpGroups() {
       const need = expNeed(lv);
       rows += "<tr><td>Lv." + lv + " → " + (lv + 1) + "</td><td>" + need.toLocaleString("ko-KR") + "</td><td>" + Math.round(need / 100).toLocaleString("ko-KR") + "</td></tr>";
     }
-    html += '<details' + (start === EXP_FROM ? " open" : "") + '><summary>Lv.' + start + ' ~ ' + (start + 9) + '</summary><div class="wrap"><table class="exp-table"><thead><tr><th scope="col">구간</th><th scope="col">필요 경험치</th><th scope="col">1%당</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>';
+    html += '<details' + (start === EXP_FROM ? " open" : "") + '><summary>Lv.' + start + " ~ " + (start + 9) + '</summary><div class="wrap"><table class="exp-table"><thead><tr><th scope="col">구간</th><th scope="col">필요 경험치</th><th scope="col">1%당</th></tr></thead><tbody>' + rows + "</tbody></table></div></details>";
   }
   box.innerHTML = html;
   expGroupsBuilt = true;
-}
-function renderExp() {
-  if (!$("expLevel")) return;
-  expFillSelects();
-  buildExpGroups();
-  const o = expInputs();
-  const r = expCompute(o);
-  const pct = clampNum(Number(o.pct) || 0, 0, 100);
-  if ($("expTrack")) $("expTrack").style.width = pct + "%";
-  if ($("expTrackNote")) $("expTrackNote").textContent = "Lv." + r.level + " 진행도 " + (Math.round(pct * 10) / 10) + "% · 다음 레벨까지 " + fmtExp(r.remain);
-  const dayStr = function (d) {
-    if (!isFinite(d) || d <= 0) return "-";
-    if (d < 1) return "1일 이내";
-    return (Math.round(d * 10) / 10).toLocaleString("ko-KR") + "일";
-  };
-  if ($("expNextLabel")) $("expNextLabel").textContent = "Lv." + r.level + " → " + (r.level + 1) + " 남은 기간";
-  if ($("expNextDays")) $("expNextDays").textContent = dayStr(r.daysNext);
-  if ($("expNextExp")) $("expNextExp").textContent = fmtExp(r.remain) + " EXP";
-  if ($("expNeedNow")) $("expNeedNow").textContent = fmtExp(r.need);
-  if ($("expPerPct")) $("expPerPct").textContent = fmtExp(r.perPct);
-  if ($("expRemain")) $("expRemain").textContent = fmtExp(r.remain);
-  if ($("expPerDay")) $("expPerDay").textContent = fmtExp(r.perDay);
-  if ($("expHoursOut")) $("expHoursOut").textContent = fmtDuration(r.hours) + " · 사냥 " + fmtExp(r.huntPerDay);
-  if ($("expGoalLabel")) $("expGoalLabel").textContent = "Lv." + r.level + " → Lv." + r.target + " 목표";
-  if ($("expGoalDays")) $("expGoalDays").textContent = dayStr(r.daysGoal);
-  if ($("expGoalExp")) $("expGoalExp").textContent = fmtExp(r.total) + " EXP";
-  if ($("expGoalLevel")) $("expGoalLevel").textContent = "Lv." + r.target + (r.reachLevel > r.target ? " (버닝 시 Lv." + r.reachLevel + ")" : "");
-  if ($("expGoalUps")) $("expGoalUps").textContent = r.ups + "회 (막대 " + r.ups + "개)";
-  if ($("expGoalHours")) $("expGoalHours").textContent = isFinite(r.hoursGoal) ? fmtDuration(r.hoursGoal) : "-";
 }
 
 /* ============================================================================
@@ -8033,13 +8648,6 @@ const MP_REGIONS = [
   { key: "chewchew", name: "츄츄", min: 210, normal: 1285078680, sunday: 1927618020, special: 5140314720 },
   { key: "yeoro", name: "여로", min: 200, normal: 359915080, sunday: 539872620, special: 1439660320 },
 ];
-/* 에픽던전 1회 경험치 (기본) — 4배는 5배, 8배는 9배 */
-const EPIC_DUNGEONS = [
-  { key: "high_mountain", name: "하이마운틴", min: 260, exp: { 260: 260900000000, 270: 369800000000, 280: 519600000000, 290: 724800000000 } },
-  { key: "angler_company", name: "앵글러컴퍼니", min: 270, exp: { 270: 554700000000, 280: 779400000000, 290: 1087200000000 } },
-  { key: "nightmare_paradise", name: "악몽선경", min: 280, exp: { 280: 1039200000000, 290: 1449600000000 } },
-  { key: "aurum_regis", name: "아우룸레기스", min: 290, exp: { 290: 2174400000000 } },
-];
 /* 딸기농장 1회 경험치 (레벨 200~299, 표에 없는 구간은 0) */
 const BERRY_FARMS = [
   { key: "golden", name: "황금 딸기", min: 101, max: 259, exp: [9647000981,9928165558,10212088459,10498798126,10788284436,11093653198,11388837766,11686746255,11987345391,12304656734,12609151819,12917950671,13244186398,13558406670,13890539722,14225639459,14548127246,14889098248,15216919734,15563411072,15563599927,15563541004,15563494930,15563528660,15563650816,15563650816,15563369201,15563514143,15563403949,15563648498,15563274687,15563521402,15563457873,15563475718,15563371558,15563497776,15563164559,15563265963,15563434683,15563244350,15563414822,15563609161,15563914680,15563643400,15563162799,15563393040,15563586443,15562974599,15563414273,15563867136,15562623271,15564433095,15564221700,15564261288,15562895287,15562580291,15563834815,15562631770,15563893853,15563397510,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
@@ -8182,17 +8790,15 @@ function renderMp() {
 
 /* ---------- 에픽던전 ---------- */
 function epicExpFor(key, level) {
-  const d = EPIC_DUNGEONS.filter(function (x) { return x.key === key; })[0];
+  const d = expEpicInfo(key);
   if (!d) return { exp: 0, dungeon: null };
   if (level < d.min) return { exp: 0, dungeon: d };
-  let best = -1;
-  Object.keys(d.exp).forEach(function (k) { if (level >= Number(k) && Number(k) > best) best = Number(k); });
-  return { exp: best < 0 ? 0 : d.exp[best], dungeon: d, bracket: best };
+  return { exp: expEpicExp(key, level, 1), dungeon: d };
 }
 function renderEpic() {
   if (!$("epicDungeon")) return;
   fillLvSelect($("epicLevel"), 260);
-  fillSelect($("epicDungeon"), EPIC_DUNGEONS.map(function (d) { return { key: d.key, name: d.name + " (" + d.min + "레벨~)" }; }));
+  fillSelect($("epicDungeon"), EXP_EPIC_DUNGEONS.map(function (d) { return { key: d.key, name: d.name + " (" + d.min + "레벨~)" }; }));
   if (!$("epicDungeon").value) $("epicDungeon").value = "high_mountain";
   const level = toolLv("epicLevel"), pct = toolVal("epicPct"), mult = Number($("epicMult").value) || 1;
   const key = $("epicDungeon").value;
@@ -8354,12 +8960,8 @@ function bestMpExp(level) {
 }
 function bestEpicExp(level) {
   let best = 0;
-  EPIC_DUNGEONS.forEach(function (d) {
-    if (level >= d.min) {
-      let b = -1;
-      Object.keys(d.exp).forEach(function (k) { if (level >= Number(k) && Number(k) > b) b = Number(k); });
-      if (b >= 0 && d.exp[b] > best) best = d.exp[b];
-    }
+  EXP_EPIC_DUNGEONS.forEach(function (d) {
+    if (level >= d.min) best = Math.max(best, expEpicExp(d.key, level, 1));
   });
   return best;
 }
@@ -8782,12 +9384,49 @@ function bindToolEvents() {
   if ($("pickerNames")) $("pickerNames").addEventListener("input", function () { renderPicker(true); });
   if ($("fortuneBtn")) $("fortuneBtn").addEventListener("click", function () { renderFortune(true); });
 
-  /* 경험치 */
-  ["expLevel", "expPct", "expTarget", "expBurn", "expHourly", "expHours", "expMonpa", "expEpic", "expDaily", "expWeekly"].forEach(function (id) {
+/* 경험치 루틴 */
+  ["expLevel", "expPct", "expTarget", "expBurn"].forEach(function (id) {
     const el = $(id);
     if (!el) return;
     el.addEventListener("input", function () { expSyncTarget(); renderExp(); });
     el.addEventListener("change", function () { expSyncTarget(); renderExp(); });
+  });
+  function expBindState(id, key, kind) {
+    const el = $(id);
+    if (!el) return;
+    const handler = function () {
+      const st = expRoutineState();
+      if (kind === "check") st[key] = !!el.checked;
+      else if (kind === "num") st[key] = Number(el.value) || 0;
+      else st[key] = el.value;
+      expRoutineSave();
+      renderExp();
+    };
+    el.addEventListener("input", handler);
+    el.addEventListener("change", handler);
+  }
+  expBindState("expMpOn", "mpOn", "check");
+  expBindState("expMpRuns", "mpRuns", "num");
+  expBindState("expMpMode", "mpMode", "str");
+  expBindState("expExtremeOn", "extreme", "check");
+  expBindState("expHuntOn", "huntOn", "check");
+  expBindState("expHuntHourly", "huntHourly", "num");
+  expBindState("expHuntHours", "huntHours", "num");
+  expBindState("expAfkOn", "afkOn", "check");
+  expBindState("expAfkMap", "afkMap", "str");
+  expBindState("expAfkHours", "afkHours", "num");
+  expBindState("expBerryOn", "berryOn", "check");
+  expBindState("expBerryCount", "berryCount", "num");
+  expBindState("expElixirOn", "elixirOn", "check");
+  expBindState("expElixirType", "elixirType", "str");
+  expBindState("expElixirCount", "elixirCount", "num");
+  expBindState("expCouponOn", "couponOn", "check");
+  expBindState("expCouponType", "couponType", "str");
+  expBindState("expCouponCount", "couponCount", "num");
+  expBindState("expEvent", "event", "check");
+  if ($("expSearchBtn")) $("expSearchBtn").addEventListener("click", expSearchCharacter);
+  if ($("expName")) $("expName").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); expSearchCharacter(); }
   });
   const expPresets = $("expPresets");
   if (expPresets) {
@@ -8795,7 +9434,7 @@ function bindToolEvents() {
       const btn = e.target && e.target.closest ? e.target.closest("[data-exp-target]") : null;
       if (!btn) return;
       const want = btn.getAttribute("data-exp-target");
-      const cur = Number(($("expLevel") || {}).value || EXP_FROM);
+      const cur = expReadLevel();
       const tgt = want === "1" ? cur + 1 : want === "10" ? cur + 10 : Number(want);
       if ($("expTarget")) $("expTarget").value = String(Math.min(300, Math.max(cur + 1, tgt)));
       renderExp();

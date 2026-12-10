@@ -21,11 +21,11 @@
 | 스타포스 | ⭐ 기댓값 (`#starforce`) | 현행 확률·비용, 이벤트 9종, 파괴방지, 흔적 복구 최적화, 구간별 표, 직접 시뮬레이터 |
 | | 🔮 잠재능력(큐브) (`#cube`) | 등급 상승 확률·천장 반영 기대 횟수/메소 |
 | | 🛠 직작 비용 (`#craft`) | 구매가 + 스타포스 + 큐브 + 기타 |
-| 경험치 | 📈 경험치 계산 (`#exp`) | 200~300 필요 경험치·버닝·일일 콘텐츠 |
+| 경험치 | 📈 오늘 경험치 (`#exp`) | 닉네임 검색(넥슨 Open API) → 레벨 맞춤 몬파 1~7판·익몬·에픽던전·심볼 일퀘. 항목별 경험치·%p, 오늘 합계·예상 %, 목표까지 일수 |
 | | ⚔ 사냥터 효율 (`#field`) | 몹 경험치·마릿수·배율 → 시간당/하루 |
 | | 🎯 경험치 최적화 (`#expopt`) | 하루 루틴 합산 → 목표까지 일수 |
 | | 🐷 몬스터파크 (`#mp`) | 지역 18곳 1회 경험치(평일/일요일/스페셜) |
-| | 🏔 에픽던전 (`#epic`) | 4개 던전 · 기본/4배/8배 |
+| | 🏔 에픽던전 (`#epic`) | 4개 던전 · 기본/1단계(5배)/2단계(9배) |
 | | 🍓 딸기 농장 (`#berry`) | 농장 4종 |
 | | 🎟 EXP 쿠폰 (`#coupon`) | 일반/상급/퍼스널 |
 | | ⚗ 성장의 비약 (`#elixir`) | 200~249/259/269/279 + 달성의 비약 |
@@ -45,17 +45,32 @@
 | 스타포스 확률·비용·흔적 복구 | KMS 공시표(스타캐치 삭제 반영). mesu.live 시뮬레이터와 같은 식 |
 | 잠재능력 등급업 확률·천장 | 메이플 공식 확률형 아이템 공개 자료 |
 | 결정석 가격 | 2026-10-22 조정가 |
-| 콘텐츠 경험치(몬스터파크·에픽던전·딸기농장·EXP쿠폰·잠수맵) | 메이플로드(mapleroad.kr) 공개 표, 2026-12 확인 |
+| 콘텐츠 경험치(몬스터파크·딸기농장·EXP쿠폰·잠수맵) | 메이플로드(mapleroad.kr) 공개 표, 2026-12 확인 |
 | 경험치 표(200~299) | KMS 필요 경험치 |
+| 익스트림 몬스터파커·에픽던전·심볼 일퀘 경험치 | EveryMaple(2026-12) 레벨별 표. 경험치 표와 교차 검증(몬스터파크 100개 레벨 오차 0.0005%p 이내) |
+| 캐릭터 정보(레벨·경험치%·직업·서버·초상화) | 넥슨 Open API (`NEXON_API_KEY`, 서버리스 프록시 경유) |
 
-값을 바꾼 뒤에는 `python3 tools/test_page.py`로 검증하세요(2026-12-10 기준 284개 통과).
+값을 바꾼 뒤에는 `python3 tools/test_page.py`로 검증하세요(2026-12-10 기준 363개 통과 · 페이지·프록시 포함).
 
 ## 파일
 
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 사이트 전체(스타일·스크립트·데이터 포함) |
+| `api/nexon.js` | 넥슨 Open API 프록시(Vercel 서버리스). `NEXON_API_KEY` 환경변수를 서버에서만 사용 |
 | `og-image.png` | 공유 미리보기 이미지 (1200×630) |
 | `robots.txt` | 검색 로봇 허용 |
 | `tools/test_page.py` | JS 문법·탭 전환·각 계산기 결과 headless 테스트 (quickjs + esprima) |
 | `README.md` | 이 문서 |
+
+## 넥슨 Open API 연결
+
+닉네임 검색은 `/api/nexon`(서버리스)을 거쳐 넥슨 Open API를 부릅니다. 키는 저장소에 두지 않고 Vercel 환경변수로 넣습니다.
+
+1. <https://openapi.nexon.com> 에서 애플리케이션을 등록하고 API 키를 발급받습니다.
+2. Vercel 프로젝트 → Settings → Environment Variables 에 `NEXON_API_KEY` 를 추가합니다(Production·Preview).
+3. 재배포하면 `GET /api/nexon?action=character&name=닉네임` 이 캐릭터 정보를 돌려줍니다.
+
+키가 없으면 프록시는 `503 {"error":"NEXON_API_KEY_NOT_CONFIGURED"}` 를 돌려주고, 화면에는 “아직 넥슨 API 키 연결 전입니다 — 레벨과 경험치%를 직접 입력해도 똑같이 계산됩니다.”가 뜹니다. 키 없이도 계산기는 그대로 동작합니다.
+
+허용 경로(화이트리스트): `/id`, `/character/basic`, `/character/stat`, `/character/symbol`, `/character/item-equipment`, `/character/popularity`, `/character/ability`, `/character/hyper-stat`, `/user/union`, `/user/guild`. 그 밖의 경로·action은 400으로 거절합니다.
