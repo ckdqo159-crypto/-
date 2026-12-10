@@ -3448,7 +3448,7 @@
               <div class="kv"><span class="k">천장 도달 메소</span><span class="v" id="cubeMaxMeso">-</span></div>
             </div>
           </div>
-          <p class="note note-block" id="cubeNote">메소 재설정은 160~199제 425만 · 200~249제 450만 · 250~300제 500만 메소/회 기준입니다. 큐브는 횟수만 계산합니다(가격 입력 없음).</p>
+          <p class="note note-block" id="cubeNote">메소 재설정은 장비 레벨(160~199 / 200~249 / 250~300제)과 현재 등급(레어·에픽·유니크)에 따라 1회 비용이 다릅니다. 큐브는 횟수만 계산합니다.</p>
         </div>
         <div class="card">
           <div class="card-title">등급 상승 확률 <span class="hint">재설정 방식별</span></div>
@@ -8079,7 +8079,16 @@ const CUBE_METHODS = [
   { key: "addi", name: "에디셔널 큐브 · 화이트 에디셔널", rates: [4.7619, 1.9608, 0.7], pity: [31, 76, 214], addi: true },
   { key: "addi_strange", name: "브론즈·수상한 에디셔널 큐브", rates: [0.4, 0, 0], pity: [0, 0, 0], addi: true }
 ];
-const CUBE_MESO_COST = [4250000, 4500000, 5000000];
+const CUBE_MESO_TABLE = [
+  [4250000, 17000000, 36125000],
+  [4500000, 18000000, 38250000],
+  [5000000, 20000000, 42500000]
+];
+const ADDI_MESO_TABLE = [
+  [10375000, 29050000, 70550000],
+  [11000000, 30800000, 74800000],
+  [12250000, 34300000, 83300000]
+];
 const CUBE_GRADE_NAMES = ["레어", "에픽", "유니크", "레전드리"];
 
 /* ---------- 공통 ---------- */
@@ -8391,15 +8400,24 @@ function cubeExpected(rate, pity) {
   if (pity > 0) return (1 - Math.pow(1 - p, pity)) / p;
   return 1 / p;
 }
-function cubeRange(method, from, to) {
-  let tries = 0, max = 0, capped = false;
+function cubeRange(method, from, to, lvIdx) {
+  let tries = 0, max = 0, meso = 0, maxMeso = 0;
+  const tbl = method.addi ? ADDI_MESO_TABLE : CUBE_MESO_TABLE;
+  const costs = tbl[lvIdx != null ? lvIdx : 0] || tbl[0];
   for (let g = from; g < to; g++) {
     const e = cubeExpected(method.rates[g], method.pity[g]);
-    if (!isFinite(e)) return { tries: Infinity, max: Infinity };
+    if (!isFinite(e)) return { tries: Infinity, max: Infinity, meso: Infinity, maxMeso: Infinity };
     tries += e;
-    if (method.pity[g] > 0) max += method.pity[g]; else { capped = true; max = Infinity; }
+    if (method.meso) meso += e * (costs[g] || 0);
+    if (method.pity[g] > 0) {
+      max += method.pity[g];
+      if (method.meso) maxMeso += method.pity[g] * (costs[g] || 0);
+    } else {
+      max = Infinity;
+      maxMeso = Infinity;
+    }
   }
-  return { tries: tries, max: max };
+  return { tries: tries, max: max, meso: meso, maxMeso: maxMeso };
 }
 function renderCube() {
   if (!$("cubeMethod")) return;
@@ -8411,12 +8429,13 @@ function renderCube() {
   if (to <= from) { to = Math.min(3, from + 1); $("cubeTo").value = String(to); }
   if (from < 0) from = 0;
   const lvIdx = Number($("cubeLevel").value) || 0;
-  const res = cubeRange(m, from, to);
+  const res = cubeRange(m, from, to, lvIdx);
   setMain("cubeGain", isFinite(res.tries) ? res.tries.toFixed(1) + "회" : "불가");
-  const unit = CUBE_MESO_COST[lvIdx];
-  $("cubeMeso").textContent = m.meso ? fmtExp(res.tries * unit) : "큐브(가격 미입력)";
+  const tbl = m.addi ? ADDI_MESO_TABLE : CUBE_MESO_TABLE;
+  const costs = tbl[lvIdx] || tbl[0];
+  $("cubeMeso").textContent = m.meso ? fmtExp(res.meso) : "큐브(가격 미입력)";
   $("cubeMax").textContent = isFinite(res.max) ? res.max + "회" : "천장 없음";
-  $("cubeMaxMeso").textContent = (m.meso && isFinite(res.max)) ? fmtExp(res.max * unit) : "-";
+  $("cubeMaxMeso").textContent = (m.meso && isFinite(res.maxMeso)) ? fmtExp(res.maxMeso) : "-";
   const body = $("cubeTableBody");
   if (body) {
     body.innerHTML = CUBE_METHODS.map(function (x) {
@@ -8425,8 +8444,10 @@ function renderCube() {
     }).join("");
   }
   if ($("cubeNote")) {
+    const stepText = [];
+    for (let g = from; g < to; g++) stepText.push(CUBE_GRADE_NAMES[g] + " " + (costs[g] / 10000).toLocaleString("ko-KR") + "만");
     $("cubeNote").textContent = CUBE_GRADE_NAMES[from] + " → " + CUBE_GRADE_NAMES[to] + " · " + m.name +
-      (m.meso ? " (" + (unit / 10000).toLocaleString("ko-KR") + "만 메소/회)" : "") +
+      (m.meso ? " (" + stepText.join(" · ") + "/회)" : "") +
       (m.addi ? " · 에디셔널 잠재능력" : "");
   }
 }
@@ -8443,8 +8464,9 @@ function renderCraft() {
   let cubeCost = 0;
   if (cubeTo > 0) {
     const method = CUBE_METHODS[0];
-    const res = cubeRange(method, 0, cubeTo);
-    cubeCost = res.tries * CUBE_MESO_COST[1];
+    const lvIdx = level >= 250 ? 2 : (level >= 200 ? 1 : 0);
+    const res = cubeRange(method, 0, cubeTo, lvIdx);
+    cubeCost = res.meso;
   }
   const buy = Math.max(0, toolVal("craftBuy")) * TOOL_EOK;
   const etc = Math.max(0, toolVal("craftEtc")) * TOOL_EOK;
