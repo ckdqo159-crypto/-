@@ -6894,6 +6894,7 @@ function charApplyTab(tab, force) {
     const t = Math.round(Number($("expoptTarget").value) || 0);
     if (!t || t <= lv) $("expoptTarget").value = String(Math.min(299, lv + 1));
   }
+  if (tab === "exp") expSyncTarget();
   if (force && touched) charSetOver(tab, null);
   return touched;
 }

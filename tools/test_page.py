@@ -636,6 +636,7 @@ ok(document.getElementById("expLevel").value === "267", "검색: 레벨 자동 �
 ok(document.getElementById("expPct").value === "12.34", "검색: 경험치% 자동 입력", document.getElementById("expPct").value);
 ok(document.getElementById("expCharName").textContent === "쿠오재우모야", "검색: 캐릭터 카드 렌더");
 ok(document.getElementById("expCharLv").textContent === "Lv.267", "검색: 카드 레벨 표시");
+ok(document.getElementById("expTarget").value === "268", "검색: 목표 레벨은 현재+1로 보정", document.getElementById("expTarget").value);
 ok(expApplyCharacter({ name: "저레벨", level: 120, exp_rate: "0" }) === false, "검색: 200 미만은 거절");
 ok(document.getElementById("expSearchNote").textContent.indexOf("200") >= 0, "검색: 200레벨 안내 문구");
 
