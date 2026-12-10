@@ -9021,6 +9021,11 @@ function init() {
   initTheme();
   bindEvents();
 
+  window.addEventListener("hashchange", function () {
+    const h = String(location.hash || "").replace("#", "");
+    if (TABS.indexOf(h) >= 0) setTab(h, { scroll: false });
+  });
+
   const hash = String(location.hash || "").replace("#", "");
   if (TABS.indexOf(hash) >= 0 && hash !== "calc") {
     setTab(hash, { scroll: false });
