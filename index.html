@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>메이플 보스 수익 계산기 · 결정석 가격표 25종</title>
+<meta name="description" content="보스 25종 결정석 가격표와 파티 분배·수수료·시세를 반영한 메이플 보스 수익 계산기. 캐릭터별 주간 12마리와 메이플ID당 90개 제한까지 자동 관리.">
+<meta name="keywords" content="메이플 보스 수익, 메이플 결정석 가격표, 보스 결정석, 결정석 시세, 주간 보스 12마리, 메이플ID당 90개, 메이플 수익 계산기, 칠흑, 광휘, 연마석, 시드링, 검은 마법사 결정석, 파티 분배, 경매장 수수료">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="메이플 보스 수익">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+
+<script>
+  /* 첫 페인트 전에 테마를 정해 깜빡임을 막습니다 */
+  (function () {
+    try {
+      var t = localStorage.getItem("mb_theme");
+      if (t !== "dark" && t !== "light") {
+        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+
+<!-- Open Graph / 공유 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="메이플 보스 수익">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="메이플 보스 수익 계산기 · 결정석 가격표 25종">
+<meta property="og:description" content="보스 25종 결정석 가격표와 파티 인원·수수료를 반영한 수익 계산기. 캐릭터별 주간 12마리, 메이플ID당 90개 제한까지 자동으로 세어 줍니다.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="메이플 보스 수익 계산기와 결정석 가격표 화면 미리보기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="메이플 보스 수익 계산기 · 결정석 가격표 25종">
+<meta name="twitter:description" content="파티 분배·경매장 수수료·억당 시세까지 반영한 메이플 보스 수익 계산기. 결정석 가격표 56개 난이도 수록.">
+<meta name="twitter:image" content="og-image.png">
+<!-- 배포 후: <link rel="canonical" href="https://내도메인/"> 와 og:url, og:image 절대 주소를 실제 도메인으로 채워 주세요. -->
+<!-- 애드센스 승인 후: <meta name="google-adsense-account" content="ca-pub-XXXXXXXXXXXXXXXX"> 추가 -->
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFF1E7'/%3E%3Ctext y='.92em' x='50' font-size='68' text-anchor='middle'%3E%F0%9F%8D%81%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFF1E7'/%3E%3Ctext y='.92em' x='50' font-size='68' text-anchor='middle'%3E%F0%9F%8D%81%3C/text%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "메이플 보스 수익 계산기",
+      "alternateName": "메이플 보스 수익",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "browserRequirements": "자바스크립트가 켜진 최신 웹 브라우저",
+      "description": "메이플스토리 보스 결정석 가격표와 파티 분배·경매장 수수료·억당 시세를 반영한 보스 수익 계산기. 캐릭터별 주간 12마리와 메이플ID당 90개 판매 제한을 함께 관리한다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "보스 25종 결정석 가격표",
+        "파티 인원별 결정석 몫 계산",
+        "캐릭터별 고정 보스 원클릭 정산",
+        "주간 12마리·메이플ID당 90개 카운터",
+        "경매장 수수료 5%·3% 반영",
+        "억당 시세 기준 원화 환산"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "정말 무료인가요? 회원가입이 필요한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "무료입니다. 회원가입이나 로그인 없이 바로 쓸 수 있고, 이용료를 받지 않습니다. 사이트 운영 비용은 화면에 표시되는 광고로 충당합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "기록한 데이터는 어디에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "캐릭터와 수익 기록은 서버로 전송되지 않고 지금 쓰는 브라우저의 로컬 저장소에만 남습니다. 브라우저 데이터를 지우거나 시크릿 모드를 종료하면 사라지므로, 중요한 기록은 [백업]으로 JSON 파일을 받아 두세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "파티로 잡으면 결정석 값은 어떻게 나뉘나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "결정석 판매가는 파티 전체 기준이고, 인원수로 나눈 금액이 한 사람 몫입니다. 예를 들어 96억짜리 익스트림 발드릭스를 3인으로 잡으면 1인당 32억입니다. 일부 보스는 최대 인원이 3인이라 6인 값이 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "경매장 수수료 5%와 3%는 어떻게 다른가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "경매장에서 장비나 드롭템을 팔면 판매 금액의 5%가 수수료로 빠지고, MVP 실버 이상이거나 PC방에서 거래하면 3%가 적용됩니다. 결정석을 콜렉터에게 파는 경우에는 수수료가 없습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "주간 12마리 제한은 어떻게 세나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "캐릭터마다 주간 보스를 12마리까지 잡을 수 있고, 매주 목요일 0시에 초기화됩니다. 같은 보스는 한 주에 한 번만 잡을 수 있으며, 월간 보스인 검은 마법사는 12마리에 포함되지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "메이플ID당 90개 제한이 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 11월 19일부터 결정석 판매 수량이 메이플ID 하나에 주 90개로 제한됩니다. 캐릭터가 많아도 90개를 넘겨 팔 수 없어, 캐릭터 수와 관계없이 실제 상한은 90개입니다. 챌린저스 월드와 스페셜 월드는 따로 집계됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "결정석 가격이 게임과 다르게 보여요.",
+          "acceptedAnswer": { "@type": "Answer", "text": "가격표는 2026년 10월 22일 조정가를 기준으로 합니다. 이후 밸런스 패치로 가격이 바뀌면 사이트와 게임이 다를 수 있습니다. 익스트림 림보와 발드릭스의 가격은 공식 공지 표에 실리지 않은 참고값입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "억당 시세는 어떻게 정하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "메소 시세는 거래소와 커뮤니티마다 달라서 기본값을 억당 2,000원으로 두었습니다. 계산기 위쪽의 ‘억당 시세’를 바꾸면 원화 환산이 그 값으로 다시 계산됩니다. 원화는 참고용입니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  /* ==========================================================================
+     1. 디자인 토큰 (라이트 / 다크)
+     ========================================================================== */
+  :root {
+    --bg: #F7F5F0;
+    --bg-soft: #FCFAF6;
+    --surface: #FFFFFF;
+    --surface-2: #F1EDE5;
+    --surface-3: #E9E3D8;
+    --ink: #1B1915;
+    --ink-2: #5E594F;
+    --ink-3: #8B8478;
+    --line: #E6E0D4;
+    --line-strong: #D5CEC0;
+    --accent: #FF6B1A;
+    --accent-ink: #CE4D00;
+    --accent-soft: #FFF1E7;
+    --purple: #7C3AED;
+    --purple-soft: #F2ECFE;
+    --gold: #A96C00;
+    --gold-soft: #FDF3DE;
+    --blue: #2563EB;
+    --blue-soft: #EBF2FE;
+    --green: #0F7A39;
+    --green-soft: #E6F6EC;
+    --red: #C22B2B;
+    --red-soft: #FDECEC;
+    --shadow-sm: 0 1px 2px rgba(27, 25, 21, .04), 0 2px 8px rgba(27, 25, 21, .04);
+    --shadow-md: 0 2px 4px rgba(27, 25, 21, .04), 0 12px 30px -12px rgba(27, 25, 21, .18);
+    --shadow-lg: 0 30px 70px -30px rgba(27, 25, 21, .32);
+    --radius: 18px;
+    --maxw: 1064px;
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, "Noto Sans KR", monospace;
+  }
+  :root[data-theme="dark"] {
+    --bg: #151311;
+    --bg-soft: #191714;
+    --surface: #201E1A;
+    --surface-2: #2A2722;
+    --surface-3: #34302A;
+    --ink: #F4F1EB;
+    --ink-2: #B3ADA1;
+    --ink-3: #877F73;
+    --line: #322E28;
+    --line-strong: #423D35;
+    --accent: #FF8038;
+    --accent-ink: #FFA06B;
+    --accent-soft: rgba(255, 128, 56, .14);
+    --purple: #A78BFA;
+    --purple-soft: rgba(167, 139, 250, .14);
+    --gold: #F0BC42;
+    --gold-soft: rgba(240, 188, 66, .13);
+    --blue: #6BA5FF;
+    --blue-soft: rgba(107, 165, 255, .13);
+    --green: #55D68A;
+    --green-soft: rgba(85, 214, 138, .13);
+    --red: #F4777A;
+    --red-soft: rgba(244, 119, 122, .13);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-md: 0 2px 6px rgba(0, 0, 0, .35), 0 14px 34px -16px rgba(0, 0, 0, .6);
+    --shadow-lg: 0 30px 70px -24px rgba(0, 0, 0, .7);
+  }
+
+  /* ==========================================================================
+     2. 기본
+     ========================================================================== */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
+  ul, ol { padding-left: 1.15em; }
+  a { color: var(--accent-ink); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; font-size: inherit; color: inherit; }
+  ::selection { background: var(--accent-soft); color: var(--accent-ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  [hidden] { display: none !important; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: fixed; left: 12px; top: -60px; z-index: 200;
+    background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px;
+    font-weight: 700; transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; text-decoration: none; }
+
+  /* ==========================================================================
+     3. 헤더 · 탭
+     ========================================================================== */
+  .site-head {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    backdrop-filter: saturate(140%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .site-head.scrolled { border-bottom-color: var(--line); box-shadow: 0 8px 24px -20px rgba(0, 0, 0, .5); }
+  .head-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--ink); text-decoration: none; flex: 0 0 auto;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 21px;
+    background: var(--accent-soft);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-text strong { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .brand-text small { font-size: 11px; color: var(--ink-3); font-weight: 600; letter-spacing: 0; }
+
+  .tabs {
+    display: flex; gap: 3px; padding: 4px;
+    background: var(--surface-2);
+    border-radius: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    max-width: 100%;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 0; background: transparent;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13.5px; font-weight: 700;
+    color: var(--ink-2);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s ease, color .15s ease;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+  .head-tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 16px; cursor: pointer; display: grid; place-items: center;
+    transition: transform .12s ease, background .15s ease;
+  }
+  .icon-btn:hover { background: var(--surface-2); }
+  .icon-btn:active { transform: scale(.94); }
+
+  @media (max-width: 760px) {
+    .head-inner { gap: 8px 10px; padding: 8px 14px; }
+    .tabs { order: 3; width: 100%; justify-content: space-between; }
+    .tab { padding: 8px 10px; font-size: 12.5px; flex: 1 1 auto; text-align: center; }
+    .brand-text small { display: none; }
+  }
+
+  /* ==========================================================================
+     4. 레이아웃
+     ========================================================================== */
+  .main { max-width: var(--maxw); margin: 0 auto; padding: 22px 18px 8px; }
+  @media (max-width: 760px) { .main { padding: 16px 14px 8px; } }
+  .tab-panel { animation: fade .22s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tab-panel { animation: none; }
+  }
+
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    margin: 24px 2px 10px;
+  }
+  .section-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .section-note { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+
+  /* ==========================================================================
+     5. 히어로(요약)
+     ========================================================================== */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(115% 130% at 100% 0%, var(--accent-soft) 0%, transparent 52%),
+      var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), #FFB067 55%, transparent);
+    opacity: .9;
+  }
+  .hero-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .eyebrow {
+    font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
+    color: var(--accent-ink); text-transform: uppercase; margin-bottom: 4px;
+  }
+  h1 { font-size: clamp(21px, 3.4vw, 26px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+  .hero-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+  .hero-total {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 6px 16px; flex-wrap: wrap;
+    padding-bottom: 15px; margin-bottom: 14px;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .total-label { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-bottom: 2px; }
+  .total-meso {
+    font-family: var(--mono);
+    font-size: clamp(30px, 6.6vw, 40px);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.04em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    word-break: break-word;
+  }
+  .total-won {
+    font-family: var(--mono);
+    font-size: 14.5px; font-weight: 700;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+    padding-bottom: 4px;
+  }
+
+  .hero-controls {
+    display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .field { display: flex; align-items: center; gap: 6px; }
+  .field-label { font-size: 12px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+  .select, .input {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 13px; font-weight: 700;
+    font-family: inherit;
+    min-width: 0;
+  }
+  .select {
+    padding-right: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238B8478' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    cursor: pointer;
+  }
+  .input:focus, .select:focus { border-color: var(--accent); background: var(--surface); }
+  .rate-input {
+    width: 88px; text-align: right;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+  }
+  .rate-unit { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+  .hero-hint { font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-left: auto; }
+  @media (max-width: 520px) { .hero-hint { margin-left: 0; } }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+    gap: 8px;
+  }
+  .pill {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 9px 11px;
+    min-width: 0;
+  }
+  .pill-label { font-size: 11px; font-weight: 700; color: var(--ink-3); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill-value { font-family: var(--mono); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .pill.hot { background: var(--accent-soft); }
+  .pill.hot .pill-value { color: var(--accent-ink); }
+  .pill.warn { background: var(--red-soft); }
+  .pill.warn .pill-value { color: var(--red); }
+
+  /* ==========================================================================
+     6. 버튼
+     ========================================================================== */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 13px; font-weight: 700;
+    padding: 9px 13px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .12s ease, filter .15s ease, background .15s ease;
+  }
+  .btn:hover { filter: brightness(.97); }
+  .btn:active { transform: scale(.97); }
+  .btn.primary {
+    border-color: transparent;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  .btn.primary:hover { filter: brightness(1.04); }
+  .btn.small { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+  .btn.ghost { background: transparent; }
+  .btn.danger { color: var(--red); }
+  .link-btn {
+    border: 0; background: transparent; color: var(--accent-ink);
+    font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 2px 4px; border-radius: 6px;
+  }
+  .link-btn:hover { text-decoration: underline; }
+
+  /* ==========================================================================
+     7. 캐릭터 카드
+     ========================================================================== */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  @media (min-width: 700px) { .char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .char-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .char-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    min-width: 0;
+    display: flex; flex-direction: column; gap: 6px;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+  }
+  .char-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+  .char-card:active { transform: scale(.995); }
+  .char-card.active {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, var(--accent-soft), var(--surface) 70%);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .char-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .char-name {
+    font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    min-width: 0; flex: 1 1 auto;
+  }
+  .char-badge {
+    font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+    padding: 2px 6px; border-radius: 6px;
+    background: var(--surface-2); color: var(--ink-2);
+    font-variant-numeric: tabular-nums; flex: 0 0 auto;
+  }
+  .char-badge.full { background: var(--green-soft); color: var(--green); }
+  .char-sub {
+    font-size: 11.5px; color: var(--ink-3); font-weight: 600;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .quick-btn {
+    margin-top: 2px;
+    width: 100%;
+    border: 0; background: var(--ink); color: var(--bg);
+    font-size: 12px; font-weight: 800;
+    padding: 9px 8px; border-radius: 9px; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: filter .15s ease, transform .12s ease;
+  }
+  .quick-btn:hover { filter: brightness(1.15); }
+  .quick-btn:active { transform: scale(.98); }
+  .quick-btn.setup { background: var(--surface-2); color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); }
+  .quick-btn.setup:hover { color: var(--ink); }
+
+  /* ==========================================================================
+     8. 목록 · 필터
+     ========================================================================== */
+  .list-toolbar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .chips {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none; min-width: 0; flex: 1 1 auto;
+  }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 12.5px; font-weight: 700;
+    padding: 6px 12px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .chip:hover { border-color: var(--line-strong); }
+  .chip.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .tool-btns { display: flex; gap: 4px; flex: 0 0 auto; }
+
+  .list-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 2px 16px;
+    overflow: hidden;
+  }
+  .entry {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .entry:last-child { border-bottom: 0; }
+  .entry-main { min-width: 0; flex: 1 1 auto; }
+  .entry-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 3px; }
+  .tag {
+    font-size: 10.5px; font-weight: 800;
+    padding: 2px 7px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    white-space: nowrap;
+  }
+  .tag.dark { background: var(--purple-soft); color: var(--purple); }
+  .tag.radiant { background: var(--gold-soft); color: var(--gold); }
+  .tag.stone { background: var(--blue-soft); color: var(--blue); }
+  .tag.char { background: var(--surface-2); color: var(--ink-2); }
+  .entry-title {
+    font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em;
+    overflow-wrap: anywhere; line-height: 1.4;
+  }
+  .entry-meta {
+    font-size: 11.5px; color: var(--ink-3); font-weight: 600;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    margin-top: 1px;
+  }
+  .entry-right { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; text-align: right; }
+  .entry-amount { display: flex; flex-direction: column; align-items: flex-end; }
+  .entry-meso {
+    font-family: var(--mono); font-size: 14.5px; font-weight: 800;
+    color: var(--accent-ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .entry-won {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .del-btn {
+    border: 0; background: transparent; color: var(--ink-3);
+    font-size: 14px; line-height: 1; padding: 9px; border-radius: 8px; cursor: pointer;
+  }
+  .del-btn:hover { background: var(--red-soft); color: var(--red); }
+  .empty { text-align: center; padding: 34px 12px; color: var(--ink-3); font-size: 13.5px; line-height: 1.7; }
+  .empty strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+  .empty .btn { margin-top: 12px; }
+  @media (max-width: 460px) {
+    .list-panel { padding: 2px 13px; }
+    .entry { gap: 8px; }
+    .entry-meso { font-size: 13.5px; }
+  }
+
+  /* ==========================================================================
+     9. 시트(모달)
+     ========================================================================== */
+  .sheet-backdrop {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(12, 10, 8, .48);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-backdrop.open { display: flex; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .sheet {
+    width: 100%; max-width: 580px;
+    max-height: 92vh; max-height: 92dvh;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    animation: sheetUp .24s cubic-bezier(.2, .8, .3, 1);
+  }
+  @keyframes sheetUp { from { transform: translateY(26px); opacity: .6; } to { transform: none; opacity: 1; } }
+  @media (min-width: 640px) {
+    .sheet-backdrop { align-items: center; padding: 24px; }
+    .sheet { border-radius: 22px; animation: pop .2s ease; }
+    @keyframes pop { from { transform: scale(.97); opacity: .5; } to { transform: none; opacity: 1; } }
+  }
+  .sheet-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px; flex: 0 0 auto;
+  }
+  .sheet-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
+  .sheet-close {
+    border: 0; background: var(--surface-2); color: var(--ink-2);
+    width: 32px; height: 32px; border-radius: 999px; font-size: 15px; cursor: pointer;
+    display: grid; place-items: center; flex: 0 0 auto;
+  }
+  .sheet-close:hover { background: var(--surface-3); color: var(--ink); }
+  .sheet-body { overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; }
+
+  .form-row { display: flex; gap: 8px; }
+  .form-row > * { flex: 1 1 0; min-width: 0; }
+  .form-group { margin-bottom: 12px; }
+  .form-group > label, .form-label {
+    display: block; font-size: 11.5px; font-weight: 800; color: var(--ink-3);
+    margin-bottom: 4px; letter-spacing: 0;
+  }
+  .input { width: 100%; font-weight: 600; font-size: 14px; padding: 10px 11px; }
+  .input.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+  .hint { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
+
+  .drop-box { background: var(--surface-2); border-radius: 14px; padding: 10px; margin-bottom: 12px; }
+  .drop-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+  .drop-tab {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 8px; cursor: pointer;
+  }
+  .drop-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .party-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+  .party-label { font-size: 11px; font-weight: 800; color: var(--ink-3); margin-right: 1px; }
+  .party-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 7px; cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .party-btn.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .boss-list {
+    display: flex; flex-direction: column; gap: 5px;
+    max-height: 236px; overflow-y: auto; overscroll-behavior: contain; padding-right: 3px;
+  }
+  .boss-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 9px; padding: 5px 8px;
+  }
+  .boss-name { font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+  .boss-name .monthly-chip {
+    font-size: 9.5px; font-weight: 800; color: var(--purple); background: var(--purple-soft);
+    padding: 1px 4px; border-radius: 4px; margin-left: 3px; vertical-align: 1px;
+  }
+  .boss-diffs { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end; }
+  .diff-btn {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    font-size: 10.5px; font-weight: 700; padding: 3px 6px; border-radius: 6px; cursor: pointer;
+    white-space: nowrap;
+  }
+  .diff-btn:hover { border-color: var(--line-strong); }
+  .diff-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .drop-chips { display: flex; flex-wrap: wrap; gap: 5px; max-height: 132px; overflow-y: auto; }
+  .drop-chip {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font-size: 11.5px; font-weight: 700; padding: 5px 8px; border-radius: 8px; cursor: pointer;
+  }
+  .drop-chip:hover { border-color: var(--line-strong); }
+  .drop-chip.selected {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 800;
+  }
+
+  .mode-row { display: flex; gap: 6px; margin-bottom: 11px; }
+  .mode-btn {
+    flex: 1; padding: 8px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2);
+    font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .mode-btn.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .preview {
+    display: none;
+    font-size: 12.5px; font-weight: 800; color: var(--accent-ink);
+    background: var(--accent-soft); padding: 9px 11px; border-radius: 10px; margin-bottom: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .preview.show { display: block; }
+  .btn-submit {
+    width: 100%; padding: 13px; border: 0; border-radius: 12px;
+    background: var(--accent); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--accent) 80%, transparent);
+  }
+  .btn-submit:active { transform: scale(.995); }
+  .char-manage-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 10px; background: var(--surface-2); border-radius: 11px; margin-bottom: 6px;
+  }
+  .preset-notice { font-size: 11.5px; color: var(--ink-3); font-weight: 600; margin-bottom: 8px; line-height: 1.5; }
+  .preset-sum { font-size: 12px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+  .divider { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+
+  /* ==========================================================================
+     10. 결정석 가격표
+     ========================================================================== */
+  .price-head { margin-bottom: 16px; }
+  h2 { font-size: clamp(20px, 3vw, 24px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+  .lead { font-size: 14px; color: var(--ink-2); line-height: 1.7; max-width: 74ch; }
+  .meta-line {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin-top: 8px;
+  }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+  .limit-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 9px; margin: 18px 0;
+  }
+  .limit-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 13px 14px; box-shadow: var(--shadow-sm);
+  }
+  .limit-card .num {
+    font-family: var(--mono); font-size: 13px; font-weight: 800;
+    color: var(--accent-ink); letter-spacing: -0.01em; margin-bottom: 3px;
+  }
+  .limit-card strong { display: block; font-size: 13px; font-weight: 800; margin-bottom: 3px; letter-spacing: -0.01em; }
+  .limit-card p { font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+
+  .table-tools {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 18px 0 10px;
+  }
+  .search-box { position: relative; flex: 0 1 220px; min-width: 150px; }
+  .search-box .input { padding-left: 30px; font-size: 13px; }
+  .search-box::before {
+    content: "⌕"; position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    font-size: 15px; color: var(--ink-3); pointer-events: none;
+  }
+  .count-note { font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin-left: auto; }
+
+  .table-wrap {
+    border: 1px solid var(--line); border-radius: 16px; background: var(--surface);
+    overflow: auto; max-height: 620px; box-shadow: var(--shadow-sm);
+    -webkit-overflow-scrolling: touch;
+  }
+  table.price-table {
+    width: 100%; border-collapse: separate; border-spacing: 0;
+    font-size: 13px; min-width: 560px;
+  }
+  .price-table caption { text-align: left; padding: 12px 14px 0; font-size: 12px; color: var(--ink-3); }
+  .price-table thead th {
+    position: sticky; top: 0; z-index: 3;
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0;
+    padding: 10px 12px; text-align: right; white-space: nowrap;
+    border-bottom: 1px solid var(--line);
+  }
+  .price-table thead th:first-child { text-align: left; z-index: 4; }
+  .price-table thead th:nth-child(2) { text-align: left; }
+  .price-table tbody td {
+    padding: 9px 12px; text-align: right; white-space: nowrap;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: 12.5px; font-weight: 600;
+  }
+  .price-table tbody tr:last-child td { border-bottom: 0; }
+  .price-table tbody tr:hover td { background: var(--bg-soft); }
+  .price-table tbody td:first-child {
+    position: sticky; left: 0; z-index: 2;
+    background: var(--surface); text-align: left;
+    font-family: var(--font); font-weight: 800; font-size: 13px;
+    border-right: 1px solid var(--line);
+  }
+  .price-table tbody tr:hover td:first-child { background: var(--bg-soft); }
+  .price-table tbody td.diff {
+    text-align: left; font-family: var(--font); font-weight: 700; font-size: 12px; color: var(--ink-2);
+  }
+  .price-table td.top { color: var(--accent-ink); font-weight: 800; }
+  .price-table td.na { color: var(--ink-3); font-weight: 500; }
+  .pick {
+    border: 0; background: transparent; padding: 0; cursor: pointer;
+    font: inherit; font-weight: 800; color: inherit; text-align: left;
+    display: inline-flex; align-items: center; gap: 5px; border-radius: 6px;
+  }
+  .pick:hover { color: var(--accent-ink); text-decoration: underline; }
+  .monthly-chip {
+    font-size: 9.5px; font-weight: 800; color: var(--purple); background: var(--purple-soft);
+    padding: 1px 5px; border-radius: 5px; font-family: var(--font);
+  }
+  .table-foot { font-size: 11.5px; color: var(--ink-3); line-height: 1.7; margin-top: 10px; }
+
+  .prose { font-size: 14px; color: var(--ink-2); line-height: 1.75; }
+  .prose h3 { font-size: 15.5px; font-weight: 800; color: var(--ink); margin: 22px 0 8px; letter-spacing: -0.02em; }
+  .prose p { margin-bottom: 9px; }
+  .prose ul { margin: 6px 0 10px; padding-left: 1.1em; }
+  .prose li { margin-bottom: 4px; }
+  .prose strong { color: var(--ink); font-weight: 800; }
+
+  /* ==========================================================================
+     11. 가이드 · FAQ
+     ========================================================================== */
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 16px 0 4px; }
+  .step-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 15px 16px; box-shadow: var(--shadow-sm);
+  }
+  .step-num {
+    display: inline-grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-family: var(--mono); font-size: 12px; font-weight: 800; margin-bottom: 8px;
+  }
+  .step-card h3 { font-size: 14px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.02em; }
+  .step-card p { font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+
+  .fee-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 6px; }
+  .fee-table th, .fee-table td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  .fee-table th { font-size: 11.5px; color: var(--ink-3); font-weight: 800; background: var(--surface-2); }
+  .fee-table td:last-child { text-align: right; font-family: var(--mono); font-weight: 700; white-space: nowrap; }
+  .example-box {
+    background: var(--surface-2); border-radius: 12px; padding: 12px 14px;
+    font-size: 13px; line-height: 1.7; color: var(--ink-2); margin: 10px 0 4px;
+  }
+  .example-box b { color: var(--ink); }
+  .example-box .calc { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent-ink); }
+
+  .faq { border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    list-style: none; cursor: pointer; padding: 13px 30px 13px 2px; position: relative;
+    font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    font-size: 18px; font-weight: 400; color: var(--ink-3); line-height: 1;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details[open] summary { color: var(--accent-ink); }
+  .faq .answer { padding: 0 2px 14px; font-size: 13px; color: var(--ink-2); line-height: 1.72; }
+  .faq .answer p + p { margin-top: 6px; }
+
+  .privacy-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 18px; margin-top: 10px; box-shadow: var(--shadow-sm);
+  }
+  .privacy-box h3 { font-size: 14px; font-weight: 800; margin-bottom: 6px; }
+  .privacy-box p, .privacy-box li { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+  .privacy-box ul { margin: 6px 0; }
+
+  /* ==========================================================================
+     12. 푸터 · 광고 자리 · 토스트
+     ========================================================================== */
+  .ad-slot { display: block; margin: 24px 0; }
+  .ad-slot.compact { margin: 16px 0; }
+
+  .site-foot {
+    margin-top: 34px;
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+  }
+  .foot-inner { max-width: var(--maxw); margin: 0 auto; padding: 26px 18px 34px; }
+  .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 22px; }
+  @media (max-width: 720px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 18px; } }
+  @media (max-width: 460px) { .foot-grid { grid-template-columns: 1fr; } }
+  .foot-col h3 { font-size: 12px; font-weight: 800; color: var(--ink-3); letter-spacing: .02em; margin-bottom: 7px; }
+  .foot-col p { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+  .foot-col a { font-size: 12.5px; color: var(--ink-2); }
+  .foot-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+  .foot-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .foot-brand span:first-child { font-size: 17px; }
+  .foot-brand strong { font-size: 14px; font-weight: 800; }
+  .foot-mail { font-weight: 700; color: var(--accent-ink) !important; }
+  .disclaimer {
+    margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--ink-3); line-height: 1.7;
+  }
+  .copyright { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(18px);
+    max-width: min(92vw, 460px);
+    background: var(--ink); color: var(--bg);
+    font-size: 13px; font-weight: 700; text-align: center;
+    padding: 11px 18px; border-radius: 999px;
+    box-shadow: 0 12px 34px -12px rgba(0, 0, 0, .5);
+    opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  body.modal-open { overflow: hidden; }
+
+  /* 캐릭터 카드 안쪽 클릭 영역 */
+  .char-main {
+    display: block; width: 100%;
+    border: 0; background: transparent; padding: 0;
+    text-align: left; font: inherit; color: inherit; cursor: pointer;
+    border-radius: 10px;
+  }
+  .char-main:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 520px) { .only-pc { display: none; } }
+  .mobile-hint { display: none; }
+  @media (max-width: 640px) { .mobile-hint { display: block; } }
+
+  /* 앵커 이동 시 고정 헤더에 가리지 않도록 */
+  #privacy, #faq { scroll-margin-top: 88px; }
+
+  /* 히어로 입력폭 (.input 의 width:100% 보다 우선) */
+  .hero .rate-input { width: 88px; }
+
+  /* 데스크톱에서는 탭을 헤더 가운데에 */
+  @media (min-width: 761px) {
+    .head-inner { position: relative; justify-content: space-between; }
+    .tabs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<noscript>
+  <div style="max-width:1064px;margin:14px auto 0;padding:13px 16px;border:1px solid #E6E0D4;border-radius:14px;background:#FFF1E7;color:#8A3B00;font-size:13.5px;line-height:1.6;">
+    <strong>자바스크립트를 켜면 수익 계산기와 기록 기능을 쓸 수 있어요.</strong><br>
+    결정석 가격표와 이용 가이드는 지금도 그대로 볼 수 있습니다.
+  </div>
+  <style>
+    .tabs, #panel-calc { display: none !important; }
+    #panel-price, #panel-guide { display: block !important; }
+  </style>
+</noscript>
+
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a class="brand" href="#calc" data-tab-link="calc" aria-label="메이플 보스 수익 홈">
+      <span class="brand-mark" aria-hidden="true">🍁</span>
+      <span class="brand-text">
+        <strong>메이플 보스 수익</strong>
+        <small>결정석 계산기 &amp; 가격표</small>
+      </span>
+    </a>
+
+    <div class="tabs" role="tablist" aria-label="메뉴">
+      <button class="tab" type="button" role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="true" data-tab="calc">💰 보스 수익 계산기</button>
+      <button class="tab" type="button" role="tab" id="tab-price" aria-controls="panel-price" aria-selected="false" tabindex="-1" data-tab="price">📊 결정석 가격표</button>
+      <button class="tab" type="button" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" tabindex="-1" data-tab="guide">📖 이용 가이드 &amp; FAQ</button>
+    </div>
+
+    <div class="head-tools">
+      <button class="icon-btn" type="button" id="themeBtn" aria-label="다크 모드로 전환" title="다크 / 라이트 모드">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="main" id="main">
+
+  <!-- ====================================================================
+       탭 1 · 보스 수익 계산기
+       ==================================================================== -->
+  <section class="tab-panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" tabindex="0">
+    <div class="hero">
+      <div class="hero-head">
+        <div>
+          <p class="eyebrow">주간 · 월간 보스 결정석 수익</p>
+          <h1>메이플 보스 수익 계산기</h1>
+        </div>
+        <div class="hero-actions">
+          <button class="btn ghost" type="button" data-act="open-char">캐릭터 관리</button>
+          <button class="btn primary" type="button" data-act="open-add">+ 수익 기록</button>
+        </div>
+      </div>
+
+      <div class="hero-total">
+        <div>
+          <div class="total-label" id="totalLabel">이번 달 합계</div>
+          <div class="total-meso" id="totalMeso">0억 메소</div>
+        </div>
+        <div class="total-won" id="totalWon">약 0원</div>
+      </div>
+
+      <div class="hero-controls">
+        <div class="field">
+          <label class="field-label" for="monthFilter">기간</label>
+          <select class="select" id="monthFilter"></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="rateInput">억당 시세</label>
+          <input class="input rate-input" id="rateInput" type="number" min="0" step="50" inputmode="numeric" aria-label="억당 메소 시세(원)">
+          <span class="rate-unit">원</span>
+        </div>
+        <span class="hero-hint">기록은 서버로 보내지 않고 이 브라우저에만 저장됩니다</span>
+      </div>
+
+      <div class="summary-grid" id="summaryGrid" aria-live="polite"></div>
+    </div>
+
+    <div class="section-head">
+      <span class="section-title">캐릭터별 주간 정산</span>
+      <span class="section-note">캐릭터당 12마리 · 목요일 0시 초기화</span>
+    </div>
+    <div class="char-grid" id="charStrip"></div>
+
+    <div class="section-head">
+      <span class="section-title" id="listTitle">수익 기록</span>
+      <span class="section-note" id="listNote"></span>
+    </div>
+
+    <div class="list-toolbar">
+      <div class="chips" id="filterBar" role="group" aria-label="카테고리 필터"></div>
+      <div class="tool-btns">
+        <button class="btn small ghost" type="button" id="backupBtn" title="기록을 JSON 파일로 내려받기">백업</button>
+        <button class="btn small ghost" type="button" id="restoreBtn" title="백업한 JSON 파일 불러오기">복원</button>
+        <input type="file" id="restoreFile" accept="application/json,.json" class="sr-only" aria-label="백업 파일 선택">
+      </div>
+    </div>
+
+    <div class="list-panel" id="entryList"></div>
+
+    <!-- AdSense Slot (계산기 하단) -->
+    <div class="ad-slot" aria-hidden="true"><!-- AdSense Slot --></div>
+  </section>
+
+  <!-- ====================================================================
+       탭 2 · 결정석 가격표
+       ==================================================================== -->
+  <section class="tab-panel" id="panel-price" role="tabpanel" aria-labelledby="tab-price" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">2026-10-22 조정가 기준</p>
+      <h2>메이플 결정석 가격표 (보스 25종 · 56개 난이도)</h2>
+      <p class="lead">주간 보스 54개 난이도와 월간 보스 2개 난이도의 <strong>강렬한 힘의 결정</strong> 판매가입니다. 1인 값은 혼자 잡았을 때 받는 금액이고, 2·3·6인 값은 파티로 잡았을 때 한 사람 몫입니다. 표의 보스 이름을 누르면 그 보스로 바로 수익을 기록할 수 있습니다.</p>
+      <p class="meta-line">
+        <span class="dot"></span> 최종 확인 2026-12-10
+        <span class="dot"></span> 기준 패치 2026-10-22
+        <span class="dot"></span> 단위: 메소
+      </p>
+    </div>
+
+    <div class="limit-grid">
+      <div class="limit-card">
+        <div class="num">12</div>
+        <strong>캐릭터당 주간 12마리</strong>
+        <p>주간 보스는 캐릭터마다 12마리까지. 매주 목요일 0시에 초기화되고, 같은 보스는 한 주에 한 번만 잡을 수 있습니다.</p>
+      </div>
+      <div class="limit-card">
+        <div class="num">90</div>
+        <strong>메이플ID당 주 90개</strong>
+        <p>2026년 11월 19일부터 결정석 판매 수량이 메이플ID 하나에 주 90개로 제한됩니다. 캐릭터가 많아도 실질 상한은 90개입니다.</p>
+      </div>
+      <div class="limit-card">
+        <div class="num">월 1회</div>
+        <strong>검은 마법사는 월간</strong>
+        <p>검은 마법사는 한 달에 한 번 잡을 수 있고, 주간 12마리에는 포함되지 않습니다. 매달 1일 0시에 초기화됩니다.</p>
+      </div>
+      <div class="limit-card">
+        <div class="num">÷ 인원</div>
+        <strong>파티는 인원수로 나눔</strong>
+        <p>결정석 값은 파티 전체 기준입니다. 3인 파티라면 3으로 나눈 금액이 내 몫이고, 보스에 따라 최대 인원이 3인·6인으로 다릅니다.</p>
+      </div>
+    </div>
+
+    <!-- AdSense Slot (가격표 상단) -->
+    <div class="ad-slot" aria-hidden="true"><!-- AdSense Slot --></div>
+
+    <div class="table-tools">
+      <div class="chips" id="diffFilter" role="group" aria-label="난이도 필터">
+        <button class="chip active" type="button" data-diff="전체" aria-pressed="true">전체</button>
+        <button class="chip" type="button" data-diff="이지" aria-pressed="false">이지</button>
+        <button class="chip" type="button" data-diff="노멀" aria-pressed="false">노멀</button>
+        <button class="chip" type="button" data-diff="하드" aria-pressed="false">하드</button>
+        <button class="chip" type="button" data-diff="카오스" aria-pressed="false">카오스</button>
+        <button class="chip" type="button" data-diff="익스트림" aria-pressed="false">익스트림</button>
+      </div>
+      <div class="search-box">
+        <input class="input" id="priceSearch" type="search" placeholder="보스 이름 검색" aria-label="보스 이름으로 가격표 검색" autocomplete="off">
+      </div>
+      <span class="count-note" id="priceCount"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="price-table">
+        <caption>보스·난이도별 결정석 판매가와 파티 인원별 1인 몫 (2026년 10월 22일 조정가, 단위 메소)</caption>
+        <thead>
+          <tr>
+            <th scope="col">보스</th>
+            <th scope="col">난이도</th>
+            <th scope="col">1인</th>
+            <th scope="col">2인</th>
+            <th scope="col">3인</th>
+            <th scope="col">6인</th>
+          </tr>
+        </thead>
+        <tbody id="priceBody">
+<!-- PRICE_TABLE:START -->
+          <tr data-boss="발드릭스" data-diff="익스트림" data-search="발드릭스 발드릭스 익스트림">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="발드릭스" data-diff="익스트림" title="익스트림 발드릭스 수익 기록">발드릭스</button></td>
+            <td class="diff">익스트림</td>
+            <td class="top" title="파티 전체 판매가">96억</td>
+            <td>48억</td>
+            <td>32억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="림보" data-diff="익스트림" data-search="림보 림보 익스트림">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="림보" data-diff="익스트림" title="익스트림 림보 수익 기록">림보</button></td>
+            <td class="diff">익스트림</td>
+            <td class="top" title="파티 전체 판매가">75억</td>
+            <td>37.5억</td>
+            <td>25억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="검은 마법사" data-diff="익스트림" data-search="검은 마법사 검은 마법사 익스트림">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="검은 마법사" data-diff="익스트림" title="익스트림 검은 마법사 수익 기록">검은 마법사<span class="monthly-chip">월간</span></button></td>
+            <td class="diff">익스트림</td>
+            <td class="top" title="파티 전체 판매가">56.8억</td>
+            <td>28.4억</td>
+            <td>18.93억</td>
+            <td>9.47억</td>
+          </tr>
+          <tr data-boss="유피테르" data-diff="하드" data-search="유피테르 유피테르 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="유피테르" data-diff="하드" title="하드 유피테르 수익 기록">유피테르</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">53.87억</td>
+            <td>26.94억</td>
+            <td>17.96억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="카링" data-diff="익스트림" data-search="카링 카링 익스트림">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="카링" data-diff="익스트림" title="익스트림 카링 수익 기록">카링</button></td>
+            <td class="diff">익스트림</td>
+            <td class="top" title="파티 전체 판매가">48.45억</td>
+            <td>24.23억</td>
+            <td>16.15억</td>
+            <td>8.08억</td>
+          </tr>
+          <tr data-boss="최초의 대적자" data-diff="익스트림" data-search="최초의 대적자 최초의 대적자 익스트림">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="최초의 대적자" data-diff="익스트림" title="익스트림 최초의 대적자 수익 기록">최초의 대적자</button></td>
+            <td class="diff">익스트림</td>
+            <td class="top" title="파티 전체 판매가">47.12억</td>
+            <td>23.56억</td>
+            <td>15.71억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="감시자 칼로스" data-diff="익스트림" data-search="감시자 칼로스 감시자 칼로스 익스트림">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="감시자 칼로스" data-diff="익스트림" title="익스트림 감시자 칼로스 수익 기록">감시자 칼로스</button></td>
+            <td class="diff">익스트림</td>
+            <td class="top" title="파티 전체 판매가">41.04억</td>
+            <td>20.52억</td>
+            <td>13.68억</td>
+            <td>6.84억</td>
+          </tr>
+          <tr data-boss="발드릭스" data-diff="하드" data-search="발드릭스 발드릭스 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="발드릭스" data-diff="하드" title="하드 발드릭스 수익 기록">발드릭스</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">30.78억</td>
+            <td>15.39억</td>
+            <td>10.26억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="벨로나" data-diff="하드" data-search="벨로나 벨로나 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="벨로나" data-diff="하드" title="하드 벨로나 수익 기록">벨로나</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">29.5억</td>
+            <td>14.75억</td>
+            <td>9.83억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="찬란한 흉성" data-diff="하드" data-search="찬란한 흉성 찬란한 흉성 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="찬란한 흉성" data-diff="하드" title="하드 찬란한 흉성 수익 기록">찬란한 흉성</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">26.78억</td>
+            <td>13.39억</td>
+            <td>8.93억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="림보" data-diff="하드" data-search="림보 림보 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="림보" data-diff="하드" title="하드 림보 수익 기록">림보</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">23.85억</td>
+            <td>11.93억</td>
+            <td>7.95억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="선택받은 세렌" data-diff="익스트림" data-search="선택받은 세렌 선택받은 세렌 익스트림">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="선택받은 세렌" data-diff="익스트림" title="익스트림 선택받은 세렌 수익 기록">선택받은 세렌</button></td>
+            <td class="diff">익스트림</td>
+            <td class="top" title="파티 전체 판매가">18.4억</td>
+            <td>9.2억</td>
+            <td>6.13억</td>
+            <td>3.07억</td>
+          </tr>
+          <tr data-boss="유피테르" data-diff="노멀" data-search="유피테르 유피테르 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="유피테르" data-diff="노멀" title="노멀 유피테르 수익 기록">유피테르</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">15.6억</td>
+            <td>7.8억</td>
+            <td>5.2억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="카링" data-diff="하드" data-search="카링 카링 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="카링" data-diff="하드" title="하드 카링 수익 기록">카링</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">15.6억</td>
+            <td>7.8억</td>
+            <td>5.2억</td>
+            <td>2.6억</td>
+          </tr>
+          <tr data-boss="최초의 대적자" data-diff="하드" data-search="최초의 대적자 최초의 대적자 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="최초의 대적자" data-diff="하드" title="하드 최초의 대적자 수익 기록">최초의 대적자</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">13.9억</td>
+            <td>6.95억</td>
+            <td>4.63억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="발드릭스" data-diff="노멀" data-search="발드릭스 발드릭스 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="발드릭스" data-diff="노멀" title="노멀 발드릭스 수익 기록">발드릭스</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">13.2억</td>
+            <td>6.6억</td>
+            <td>4.4억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="감시자 칼로스" data-diff="카오스" data-search="감시자 칼로스 감시자 칼로스 카오스">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="감시자 칼로스" data-diff="카오스" title="카오스 감시자 칼로스 수익 기록">감시자 칼로스</button></td>
+            <td class="diff">카오스</td>
+            <td class="top" title="파티 전체 판매가">12.3억</td>
+            <td>6.15억</td>
+            <td>4.1억</td>
+            <td>2.05억</td>
+          </tr>
+          <tr data-boss="림보" data-diff="노멀" data-search="림보 림보 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="림보" data-diff="노멀" title="노멀 림보 수익 기록">림보</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">9.95억</td>
+            <td>4.98억</td>
+            <td>3.32억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="벨로나" data-diff="노멀" data-search="벨로나 벨로나 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="벨로나" data-diff="노멀" title="노멀 벨로나 수익 기록">벨로나</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">8.24억</td>
+            <td>4.12억</td>
+            <td>2.75억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="카링" data-diff="노멀" data-search="카링 카링 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="카링" data-diff="노멀" title="노멀 카링 수익 기록">카링</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">5.93억</td>
+            <td>2.97억</td>
+            <td>1.98억</td>
+            <td>9,883만</td>
+          </tr>
+          <tr data-boss="찬란한 흉성" data-diff="노멀" data-search="찬란한 흉성 찬란한 흉성 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="찬란한 흉성" data-diff="노멀" title="노멀 찬란한 흉성 수익 기록">찬란한 흉성</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">5.76억</td>
+            <td>2.88억</td>
+            <td>1.92억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="스우" data-diff="익스트림" data-search="스우 스우 익스트림">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="스우" data-diff="익스트림" title="익스트림 스우 수익 기록">스우</button></td>
+            <td class="diff">익스트림</td>
+            <td class="top" title="파티 전체 판매가">5.45억</td>
+            <td>2.73억</td>
+            <td class="na">-</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="최초의 대적자" data-diff="노멀" data-search="최초의 대적자 최초의 대적자 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="최초의 대적자" data-diff="노멀" title="노멀 최초의 대적자 수익 기록">최초의 대적자</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">5.32억</td>
+            <td>2.66억</td>
+            <td>1.77억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="감시자 칼로스" data-diff="노멀" data-search="감시자 칼로스 감시자 칼로스 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="감시자 칼로스" data-diff="노멀" title="노멀 감시자 칼로스 수익 기록">감시자 칼로스</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">4.79억</td>
+            <td>2.4억</td>
+            <td>1.6억</td>
+            <td>7,983만</td>
+          </tr>
+          <tr data-boss="검은 마법사" data-diff="하드" data-search="검은 마법사 검은 마법사 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="검은 마법사" data-diff="하드" title="하드 검은 마법사 수익 기록">검은 마법사<span class="monthly-chip">월간</span></button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">4.65억</td>
+            <td>2.33억</td>
+            <td>1.55억</td>
+            <td>7,750만</td>
+          </tr>
+          <tr data-boss="벨로나" data-diff="이지" data-search="벨로나 벨로나 이지">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="벨로나" data-diff="이지" title="이지 벨로나 수익 기록">벨로나</button></td>
+            <td class="diff">이지</td>
+            <td class="top" title="파티 전체 판매가">3.96억</td>
+            <td>1.98억</td>
+            <td>1.32억</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="카링" data-diff="이지" data-search="카링 카링 이지">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="카링" data-diff="이지" title="이지 카링 수익 기록">카링</button></td>
+            <td class="diff">이지</td>
+            <td class="top" title="파티 전체 판매가">3.2억</td>
+            <td>1.6억</td>
+            <td>1.07억</td>
+            <td>5,333만</td>
+          </tr>
+          <tr data-boss="선택받은 세렌" data-diff="하드" data-search="선택받은 세렌 선택받은 세렌 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="선택받은 세렌" data-diff="하드" title="하드 선택받은 세렌 수익 기록">선택받은 세렌</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">3.02억</td>
+            <td>1.51억</td>
+            <td>1.01억</td>
+            <td>5,033만</td>
+          </tr>
+          <tr data-boss="최초의 대적자" data-diff="이지" data-search="최초의 대적자 최초의 대적자 이지">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="최초의 대적자" data-diff="이지" title="이지 최초의 대적자 수익 기록">최초의 대적자</button></td>
+            <td class="diff">이지</td>
+            <td class="top" title="파티 전체 판매가">2.61억</td>
+            <td>1.31억</td>
+            <td>8,700만</td>
+            <td class="na">-</td>
+          </tr>
+          <tr data-boss="감시자 칼로스" data-diff="이지" data-search="감시자 칼로스 감시자 칼로스 이지">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="감시자 칼로스" data-diff="이지" title="이지 감시자 칼로스 수익 기록">감시자 칼로스</button></td>
+            <td class="diff">이지</td>
+            <td class="top" title="파티 전체 판매가">2.38억</td>
+            <td>1.19억</td>
+            <td>7,933만</td>
+            <td>3,966만</td>
+          </tr>
+          <tr data-boss="선택받은 세렌" data-diff="노멀" data-search="선택받은 세렌 선택받은 세렌 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="선택받은 세렌" data-diff="노멀" title="노멀 선택받은 세렌 수익 기록">선택받은 세렌</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">1.67억</td>
+            <td>8,350만</td>
+            <td>5,566만</td>
+            <td>2,783만</td>
+          </tr>
+          <tr data-boss="진 힐라" data-diff="하드" data-search="진 힐라 진 힐라 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="진 힐라" data-diff="하드" title="하드 진 힐라 수익 기록">진 힐라</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">1억</td>
+            <td>5,000만</td>
+            <td>3,333만</td>
+            <td>1,666만</td>
+          </tr>
+          <tr data-boss="듄켈" data-diff="하드" data-search="듄켈 듄켈 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="듄켈" data-diff="하드" title="하드 듄켈 수익 기록">듄켈</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">8,960만</td>
+            <td>4,480만</td>
+            <td>2,986만</td>
+            <td>1,493만</td>
+          </tr>
+          <tr data-boss="윌" data-diff="하드" data-search="윌 윌 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="윌" data-diff="하드" title="하드 윌 수익 기록">윌</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">7,320만</td>
+            <td>3,660만</td>
+            <td>2,440만</td>
+            <td>1,220만</td>
+          </tr>
+          <tr data-boss="가엔슬" data-diff="카오스" data-search="가엔슬 가디언 엔젤 슬라임 카오스">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="가엔슬" data-diff="카오스" title="카오스 가디언 엔젤 슬라임 수익 기록">가디언 엔젤 슬라임</button></td>
+            <td class="diff">카오스</td>
+            <td class="top" title="파티 전체 판매가">7,130만</td>
+            <td>3,565만</td>
+            <td>2,376만</td>
+            <td>1,188만</td>
+          </tr>
+          <tr data-boss="진 힐라" data-diff="노멀" data-search="진 힐라 진 힐라 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="진 힐라" data-diff="노멀" title="노멀 진 힐라 수익 기록">진 힐라</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">6,760만</td>
+            <td>3,380만</td>
+            <td>2,253만</td>
+            <td>1,126만</td>
+          </tr>
+          <tr data-boss="더스크" data-diff="카오스" data-search="더스크 더스크 카오스">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="더스크" data-diff="카오스" title="카오스 더스크 수익 기록">더스크</button></td>
+            <td class="diff">카오스</td>
+            <td class="top" title="파티 전체 판매가">6,630만</td>
+            <td>3,315만</td>
+            <td>2,210만</td>
+            <td>1,105만</td>
+          </tr>
+          <tr data-boss="루시드" data-diff="하드" data-search="루시드 루시드 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="루시드" data-diff="하드" title="하드 루시드 수익 기록">루시드</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">5,970만</td>
+            <td>2,985만</td>
+            <td>1,990만</td>
+            <td>995만</td>
+          </tr>
+          <tr data-boss="스우" data-diff="하드" data-search="스우 스우 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="스우" data-diff="하드" title="하드 스우 수익 기록">스우</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">4,890만</td>
+            <td>2,445만</td>
+            <td>1,630만</td>
+            <td>815만</td>
+          </tr>
+          <tr data-boss="데미안" data-diff="하드" data-search="데미안 데미안 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="데미안" data-diff="하드" title="하드 데미안 수익 기록">데미안</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">4,640만</td>
+            <td>2,320만</td>
+            <td>1,546만</td>
+            <td>773만</td>
+          </tr>
+          <tr data-boss="듄켈" data-diff="노멀" data-search="듄켈 듄켈 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="듄켈" data-diff="노멀" title="노멀 듄켈 수익 기록">듄켈</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">2,370만</td>
+            <td>1,185만</td>
+            <td>790만</td>
+            <td>395만</td>
+          </tr>
+          <tr data-boss="더스크" data-diff="노멀" data-search="더스크 더스크 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="더스크" data-diff="노멀" title="노멀 더스크 수익 기록">더스크</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">2,200만</td>
+            <td>1,100만</td>
+            <td>733만</td>
+            <td>366만</td>
+          </tr>
+          <tr data-boss="윌" data-diff="노멀" data-search="윌 윌 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="윌" data-diff="노멀" title="노멀 윌 수익 기록">윌</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">2,050만</td>
+            <td>1,025만</td>
+            <td>683만</td>
+            <td>341만</td>
+          </tr>
+          <tr data-boss="루시드" data-diff="노멀" data-search="루시드 루시드 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="루시드" data-diff="노멀" title="노멀 루시드 수익 기록">루시드</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">1,780만</td>
+            <td>890만</td>
+            <td>593만</td>
+            <td>296만</td>
+          </tr>
+          <tr data-boss="윌" data-diff="이지" data-search="윌 윌 이지">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="윌" data-diff="이지" title="이지 윌 수익 기록">윌</button></td>
+            <td class="diff">이지</td>
+            <td class="top" title="파티 전체 판매가">1,610만</td>
+            <td>805만</td>
+            <td>536만</td>
+            <td>268만</td>
+          </tr>
+          <tr data-boss="루시드" data-diff="이지" data-search="루시드 루시드 이지">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="루시드" data-diff="이지" title="이지 루시드 수익 기록">루시드</button></td>
+            <td class="diff">이지</td>
+            <td class="top" title="파티 전체 판매가">1,490만</td>
+            <td>745만</td>
+            <td>496만</td>
+            <td>248만</td>
+          </tr>
+          <tr data-boss="가엔슬" data-diff="노멀" data-search="가엔슬 가디언 엔젤 슬라임 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="가엔슬" data-diff="노멀" title="노멀 가디언 엔젤 슬라임 수익 기록">가디언 엔젤 슬라임</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">1,270만</td>
+            <td>635만</td>
+            <td>423만</td>
+            <td>211만</td>
+          </tr>
+          <tr data-boss="데미안" data-diff="노멀" data-search="데미안 데미안 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="데미안" data-diff="노멀" title="노멀 데미안 수익 기록">데미안</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">875만</td>
+            <td>437만</td>
+            <td>291만</td>
+            <td>145만</td>
+          </tr>
+          <tr data-boss="스우" data-diff="노멀" data-search="스우 스우 노멀">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="스우" data-diff="노멀" title="노멀 스우 수익 기록">스우</button></td>
+            <td class="diff">노멀</td>
+            <td class="top" title="파티 전체 판매가">835만</td>
+            <td>417만</td>
+            <td>278만</td>
+            <td>139만</td>
+          </tr>
+          <tr data-boss="파풀라투스" data-diff="카오스" data-search="파풀라투스 파풀라투스 카오스">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="파풀라투스" data-diff="카오스" title="카오스 파풀라투스 수익 기록">파풀라투스</button></td>
+            <td class="diff">카오스</td>
+            <td class="top" title="파티 전체 판매가">655만</td>
+            <td>327만</td>
+            <td>218만</td>
+            <td>109만</td>
+          </tr>
+          <tr data-boss="벨룸" data-diff="카오스" data-search="벨룸 벨룸 카오스">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="벨룸" data-diff="카오스" title="카오스 벨룸 수익 기록">벨룸</button></td>
+            <td class="diff">카오스</td>
+            <td class="top" title="파티 전체 판매가">464만</td>
+            <td>232만</td>
+            <td>154만</td>
+            <td>77만</td>
+          </tr>
+          <tr data-boss="매그너스" data-diff="하드" data-search="매그너스 매그너스 하드">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="매그너스" data-diff="하드" title="하드 매그너스 수익 기록">매그너스</button></td>
+            <td class="diff">하드</td>
+            <td class="top" title="파티 전체 판매가">428만</td>
+            <td>214만</td>
+            <td>142만</td>
+            <td>71만</td>
+          </tr>
+          <tr data-boss="피에르" data-diff="카오스" data-search="피에르 피에르 카오스">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="피에르" data-diff="카오스" title="카오스 피에르 수익 기록">피에르</button></td>
+            <td class="diff">카오스</td>
+            <td class="top" title="파티 전체 판매가">408만</td>
+            <td>204만</td>
+            <td>136만</td>
+            <td>68만</td>
+          </tr>
+          <tr data-boss="반반" data-diff="카오스" data-search="반반 반반 카오스">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="반반" data-diff="카오스" title="카오스 반반 수익 기록">반반</button></td>
+            <td class="diff">카오스</td>
+            <td class="top" title="파티 전체 판매가">407만</td>
+            <td>203만</td>
+            <td>135만</td>
+            <td>67만</td>
+          </tr>
+          <tr data-boss="블러디퀸" data-diff="카오스" data-search="블러디퀸 블러디퀸 카오스">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="블러디퀸" data-diff="카오스" title="카오스 블러디퀸 수익 기록">블러디퀸</button></td>
+            <td class="diff">카오스</td>
+            <td class="top" title="파티 전체 판매가">407만</td>
+            <td>203만</td>
+            <td>135만</td>
+            <td>67만</td>
+          </tr>
+          <tr data-boss="자쿰" data-diff="카오스" data-search="자쿰 자쿰 카오스">
+            <td><button class="pick" type="button" data-act="pick-price" data-boss="자쿰" data-diff="카오스" title="카오스 자쿰 수익 기록">자쿰</button></td>
+            <td class="diff">카오스</td>
+            <td class="top" title="파티 전체 판매가">404만</td>
+            <td>202만</td>
+            <td>134만</td>
+            <td>67만</td>
+          </tr>
+<!-- PRICE_TABLE:END -->
+        </tbody>
+      </table>
+    </div>
+    <p class="table-foot mobile-hint">표를 좌우로 넘기면 2·3·6인 몫까지 볼 수 있어요.</p>
+    <p class="table-foot">
+      · 비싼 순으로 정렬했습니다. ‘-’는 그 인원으로 입장할 수 없는 보스입니다.<br>
+      · 파티 몫은 결정석 값을 인원수로 나눈 값이며, 1만 메소 미만은 버리고 표시했습니다.<br>
+      · 익스트림 림보(75억)·발드릭스(96억)는 공식 공지 표에 실리지 않은 참고값이라 실제 판매가와 다를 수 있습니다.<br>
+      · 가격은 2026년 10월 22일 조정가입니다. 이후 밸런스 패치로 바뀌면 게임과 차이가 생길 수 있습니다.
+    </p>
+
+    <div class="prose">
+      <h3>결정석 가격표를 읽는 법</h3>
+      <p>보스를 처치하면 <strong>강렬한 힘의 결정</strong>이 떨어지고, 마을의 콜렉터에게 팔면 메소가 됩니다. 이 값을 흔히 결정석 값이라고 부릅니다. 가격은 보스와 난이도마다 정해져 있고, 같은 보스라도 이지·노멀·하드·카오스·익스트림 중 어느 난이도를 잡았는지에 따라 크게 달라집니다. 예를 들어 자쿰은 카오스가 404만 메소지만, 익스트림 발드릭스는 96억 메소입니다.</p>
+      <p>파티로 잡으면 결정석 값은 파티 전체에 한 번만 들어오고, 인원수로 나눈 금액이 각자 몫이 됩니다. 그래서 96억짜리 보스를 3인으로 잡으면 1인당 32억이지만, 혼자 잡을 수 있는 낮은 난이도의 값이 파티로 나눈 높은 난이도의 몫보다 클 때도 있습니다. 표의 2인·3인·6인 열을 나란히 두고 비교하면 어느 쪽이 유리한지 바로 보입니다.</p>
+      <p>2026년 10월 22일 조정에서 림보와 발드릭스에 익스트림 난이도가 추가되고, 카링(익스트림)과 유피테르(하드)의 가격이 조정되었습니다. 그전에 외워 둔 순서와 달라졌으니 표를 기준으로 확인하세요.</p>
+
+      <h3>캐릭터가 많아도 90개가 먼저 걸립니다</h3>
+      <p>주간 보스는 캐릭터당 12마리라서 캐릭터 5개면 60마리, 8개면 96마리까지 잡을 수 있습니다. 하지만 2026년 11월 19일부터 결정석 판매 수량이 메이플ID 기준 주 90개로 제한되어, 캐릭터를 8개 이상 돌려도 90개를 넘겨 팔 수는 없습니다. 계산기 위쪽의 ‘주간 판매량’은 이번 주에 기록한 결정석 개수를 90개와 비교해 보여 줍니다.</p>
+
+      <h3>파티 분배에서 자주 틀리는 부분</h3>
+      <ul>
+        <li><strong>결정석과 드롭템은 계산이 다릅니다.</strong> 결정석은 콜렉터에게 파는 고정 가격이라 수수료가 없고, 드롭템은 경매장에서 팔기 때문에 5%(MVP·PC방 3%) 수수료가 붙습니다.</li>
+        <li><strong>최대 인원이 보스마다 다릅니다.</strong> 유피테르·발드릭스·림보·벨로나·찬란한 흉성·최초의 대적자는 3인까지, 카링·감시자 칼로스·선택받은 세렌·검은 마법사는 6인까지 입장할 수 있습니다.</li>
+        <li><strong>버스·분배는 파티 규칙을 따릅니다.</strong> 계산기는 1/N로 나눈 값을 보여 줄 뿐, 실제 분배 비율은 파티마다 다를 수 있습니다.</li>
+      </ul>
+
+      <p style="margin-top:16px;">
+        <button class="btn primary" type="button" data-act="go-calc">이 가격으로 내 수익 계산하기 →</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       탭 3 · 이용 가이드 & FAQ
+       ==================================================================== -->
+  <section class="tab-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">이용 가이드</p>
+      <h2>처음 써도 3분이면 끝납니다</h2>
+      <p class="lead">캐릭터를 등록하고, 매주 도는 보스를 저장해 두면 다음 주부터는 버튼 한 번으로 정산이 끝납니다. 설치나 회원가입은 없습니다.</p>
+    </div>
+
+    <div class="guide-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>캐릭터 등록</h3>
+        <p>오른쪽 위 <strong>[캐릭터 관리]</strong>에서 이름만 넣고 추가하면 됩니다. 부계정 캐릭터까지 개수 제한 없이 등록되고, 캐릭터마다 주간 12마리를 따로 셉니다.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>고정 보스 설정</h3>
+        <p>캐릭터별로 매주 도는 보스·난이도·파티 인원을 미리 골라 둡니다. 예를 들어 하드 루시드 2인, 카오스 더스크 6인처럼 실제 루틴 그대로 저장하세요.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>원클릭 정산</h3>
+        <p>캐릭터 카드의 <strong>[⚡ 정산]</strong>을 누르면 고정 루틴 전체가 이번 주 기록으로 들어가고, 12마리 카운터도 함께 올라갑니다.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>드롭템 정산</h3>
+        <p>칠흑·광휘·연마석에서 여러 개를 고르고, 파티원이 대신 팔아 정산받았다면 <strong>[내 수령액 바로 입력]</strong>, 내가 팔았다면 <strong>[총액 ÷ 인원 계산]</strong>에 수수료를 넣습니다.</p>
+      </div>
+    </div>
+
+    <!-- AdSense Slot (가이드 중단) -->
+    <div class="ad-slot" aria-hidden="true"><!-- AdSense Slot --></div>
+
+    <div class="prose">
+      <h3>파티 분배와 경매장 수수료</h3>
+      <p>결정석은 콜렉터가 정해진 값에 사 주기 때문에 수수료가 없습니다. 반면 칠흑·광휘·연마석 같은 드롭템은 경매장에서 팔기 때문에 판매 금액의 일부가 수수료로 빠집니다.</p>
+      <table class="fee-table">
+        <thead>
+          <tr><th scope="col">거래 방식</th><th scope="col">수수료</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>경매장 일반 판매</td><td>5%</td></tr>
+          <tr><td>경매장 · MVP 실버 이상</td><td>3%</td></tr>
+          <tr><td>경매장 · PC방 접속</td><td>3%</td></tr>
+          <tr><td>결정석(콜렉터 판매)</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <div class="example-box">
+        <b>예시</b> — 몽환의 벨트와 커맨더 포스 이어링을 합쳐 <b>90억</b>에 팔고, 3인 파티로 나누며, 일반 수수료 5%가 적용되는 경우<br>
+        <span class="calc">90억 × 0.95 ÷ 3 = 28.5억</span> 이 내 몫이 됩니다. 계산기의 <b>[총액 ÷ 인원 계산]</b>에 90과 3인·5%를 넣으면 같은 값이 나옵니다.
+      </div>
+      <p>실제 파티에서는 원장이 물건을 대신 팔고 나중에 메소로 나눠 주는 경우가 많습니다. 그때는 내가 실제로 받은 금액을 아는 것이 가장 정확하므로 <b>[내 수령액 바로 입력]</b>에 받은 메소를 그대로 넣으세요.</p>
+
+      <h3>결정석 판매 제한 세 가지</h3>
+      <ul>
+        <li><strong>캐릭터당 주 12마리</strong> — 주간 보스를 12마리까지. 매주 목요일 0시에 초기화됩니다.</li>
+        <li><strong>같은 보스는 주 1회</strong> — 검은 마법사는 월 1회이고, 주간 12마리에 포함되지 않습니다.</li>
+        <li><strong>메이플ID당 주 90개</strong> — 2026년 11월 19일부터 판매 수량 제한이 생겼습니다. 챌린저스 월드와 스페셜 월드는 따로 집계됩니다.</li>
+      </ul>
+      <p>계산기는 캐릭터 카드에 <b>이번 주 몇 마리인지(X/12)</b>를, 요약 영역에 <b>메이플ID 전체 판매량(/90)</b>을 함께 보여 주기 때문에 어느 캐릭터가 한도에 걸렸는지 바로 알 수 있습니다.</p>
+
+      <h3>기록 백업과 복원</h3>
+      <p>캐릭터와 수익 기록은 <b>이 브라우저의 로컬 저장소(localStorage)</b>에만 있습니다. 서버로 보내지 않기 때문에 계정을 만들 필요도, 개인정보를 입력할 필요도 없습니다. 대신 브라우저 데이터를 지우거나 시크릿 모드를 닫으면 기록도 사라집니다. 계산기 탭의 <b>[백업]</b>을 눌러 JSON 파일을 받아 두고, 다른 기기나 새 브라우저에서는 <b>[복원]</b>으로 불러오세요. 복원은 기존 기록을 지우지 않고 없는 항목만 추가합니다.</p>
+
+      <h3 id="faq">자주 묻는 질문</h3>
+      <div class="faq">
+        <details open>
+          <summary>정말 무료인가요? 회원가입이 필요한가요?</summary>
+          <div class="answer"><p>무료입니다. 회원가입이나 로그인 없이 바로 쓸 수 있고, 이용료를 받지 않습니다. 사이트 운영 비용은 화면에 표시되는 광고로 충당합니다.</p></div>
+        </details>
+        <details>
+          <summary>기록한 데이터는 어디에 저장되나요?</summary>
+          <div class="answer"><p>캐릭터와 수익 기록은 서버로 전송되지 않고 지금 쓰는 브라우저의 로컬 저장소에만 남습니다. 브라우저 데이터를 지우거나 시크릿 모드를 종료하면 사라지므로, 중요한 기록은 [백업]으로 JSON 파일을 받아 두세요.</p></div>
+        </details>
+        <details>
+          <summary>기기를 바꾸면 기록이 그대로 옮겨지나요?</summary>
+          <div class="answer"><p>자동으로 동기화되지는 않습니다. 기존 기기에서 [백업]으로 파일을 받아 새 기기에서 [복원]하면 그대로 이어서 쓸 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>파티로 잡으면 결정석 값은 어떻게 나뉘나요?</summary>
+          <div class="answer"><p>결정석 판매가는 파티 전체 기준이고, 인원수로 나눈 금액이 한 사람 몫입니다. 예를 들어 96억짜리 익스트림 발드릭스를 3인으로 잡으면 1인당 32억입니다. 일부 보스는 최대 인원이 3인이라 6인 값이 없습니다.</p></div>
+        </details>
+        <details>
+          <summary>경매장 수수료 5%와 3%는 어떻게 다른가요?</summary>
+          <div class="answer"><p>경매장에서 장비나 드롭템을 팔면 판매 금액의 5%가 수수료로 빠지고, MVP 실버 이상이거나 PC방에서 거래하면 3%가 적용됩니다. 결정석을 콜렉터에게 파는 경우에는 수수료가 없습니다.</p></div>
+        </details>
+        <details>
+          <summary>주간 12마리 제한은 어떻게 세나요?</summary>
+          <div class="answer"><p>캐릭터마다 주간 보스를 12마리까지 잡을 수 있고, 매주 목요일 0시에 초기화됩니다. 같은 보스는 한 주에 한 번만 잡을 수 있으며, 월간 보스인 검은 마법사는 12마리에 포함되지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>메이플ID당 90개 제한이 무엇인가요?</summary>
+          <div class="answer"><p>2026년 11월 19일부터 결정석 판매 수량이 메이플ID 하나에 주 90개로 제한됩니다. 캐릭터가 많아도 90개를 넘겨 팔 수 없어, 캐릭터 수와 관계없이 실제 상한은 90개입니다. 챌린저스 월드와 스페셜 월드는 따로 집계됩니다.</p></div>
+        </details>
+        <details>
+          <summary>결정석 가격이 게임과 다르게 보여요.</summary>
+          <div class="answer"><p>가격표는 2026년 10월 22일 조정가를 기준으로 합니다. 이후 밸런스 패치로 가격이 바뀌면 사이트와 게임이 다를 수 있습니다. 익스트림 림보와 발드릭스의 가격은 공식 공지 표에 실리지 않은 참고값입니다.</p></div>
+        </details>
+        <details>
+          <summary>억당 시세는 어떻게 정하나요?</summary>
+          <div class="answer"><p>메소 시세는 거래소와 커뮤니티마다 달라서 기본값을 억당 2,000원으로 두었습니다. 계산기 위쪽의 ‘억당 시세’를 바꾸면 원화 환산이 그 값으로 다시 계산됩니다. 원화는 참고용입니다.</p></div>
+        </details>
+        <details>
+          <summary>캐릭터를 몇 개까지 등록할 수 있나요?</summary>
+          <div class="answer"><p>제한이 없습니다. 본캐·부캐·부계정 캐릭터를 모두 등록할 수 있고, 카드에서 캐릭터를 고르면 그 캐릭터의 기록만 모아 볼 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>드롭템도 계산할 수 있나요?</summary>
+          <div class="answer"><p>칠흑 10종, 광휘 6종, 연마석·시드링·기타 13종을 여러 개 골라 한 번에 기록할 수 있습니다. 판매 방식에 따라 내 수령액을 직접 넣거나, 총액에서 수수료를 떼고 인원수로 나눈 값을 계산할 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>모바일에서도 쓸 수 있나요?</summary>
+          <div class="answer"><p>휴대폰·태블릿·PC 모두 같은 화면을 씁니다. 기록은 그 기기의 브라우저에 저장되므로, 기기 간 이동은 [백업]과 [복원]을 이용해 주세요.</p></div>
+        </details>
+      </div>
+
+      <h3 id="privacy">개인정보 처리방침</h3>
+      <div class="privacy-box">
+        <p><strong>1. 수집하는 개인정보</strong><br>이 사이트는 회원가입과 로그인이 없으며, 이름·전화번호·이메일 같은 개인정보를 서버로 수집하지 않습니다. 계산기에 입력한 캐릭터 이름, 보스 기록, 시세는 이용자의 브라우저 저장소에만 남고 외부로 전송되지 않습니다.</p>
+        <p style="margin-top:8px;"><strong>2. 쿠키와 광고</strong><br>사이트 운영을 위해 Google AdSense 등 제3자 광고 사업자가 광고를 게재할 수 있습니다. 이 과정에서 광고 사업자가 쿠키를 사용해 이전 방문 기록을 바탕으로 광고를 표시할 수 있습니다. Google의 광고 쿠키 사용에 대한 자세한 내용은 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener nofollow">Google 광고 정책</a>에서, 맞춤 광고 해제는 <a href="https://adssettings.google.com/" target="_blank" rel="noopener nofollow">Google 광고 설정</a>에서 확인할 수 있습니다.</p>
+        <p style="margin-top:8px;"><strong>3. 보관과 파기</strong><br>입력한 기록은 이용자가 브라우저 저장소를 비우면 즉시 사라집니다. 사이트는 해당 기록을 별도로 보관하지 않습니다.</p>
+        <p style="margin-top:8px;"><strong>4. 문의</strong><br>개인정보와 관련한 문의는 아래 푸터의 연락처로 보내 주세요. 시행일: 2026년 12월 10일.</p>
+      </div>
+
+      <p style="margin-top:18px;">
+        <button class="btn primary" type="button" data-act="go-calc">계산기로 돌아가기 →</button>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand"><span aria-hidden="true">🍁</span><strong>메이플 보스 수익</strong></div>
+        <p>보스 결정석 가격표와 수익 계산기, 캐릭터별 주간 정산을 한 화면에서. 설치와 회원가입 없이 무료로 쓰는 메이플스토리 팬 도구입니다.</p>
+      </div>
+      <div class="foot-col">
+        <h3>바로가기</h3>
+        <ul>
+          <li><a href="#calc" data-tab-link="calc">보스 수익 계산기</a></li>
+          <li><a href="#price" data-tab-link="price">결정석 가격표</a></li>
+          <li><a href="#guide" data-tab-link="guide">이용 가이드 &amp; FAQ</a></li>
+          <li><a href="#privacy" data-tab-link="guide">개인정보 처리방침</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>문의</h3>
+        <p>오류 제보나 기능 제안은 아래 메일로 보내 주세요.</p>
+        <!-- 배포 전: 아래 주소를 운영자 이메일로 바꿔 주세요 (예: contact@내도메인) -->
+        <a class="foot-mail" href="mailto:contact@example.com">contact@example.com</a>
+      </div>
+    </div>
+    <p class="disclaimer">본 사이트는 넥슨(NEXON)과 무관한 비공식 팬 도구입니다. 메이플스토리와 관련 명칭은 넥슨의 상표이며, 게임 이미지와 데이터의 권리는 넥슨에 있습니다. 결정석 가격은 게임 공지 기준으로 정리한 값이고 실제 판매가와 다를 수 있습니다.</p>
+    <p class="copyright">© 2026 메이플 보스 수익 · 기록은 이용자 브라우저에만 저장됩니다.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ======================================================================
+     수익 기록 시트
+     ====================================================================== -->
+<div class="sheet-backdrop" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="addSheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title" id="addSheetTitle">보스 · 드롭 수익 기록</div>
+      <button class="sheet-close" type="button" data-act="close-add" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="form-group">
+        <label for="inChar">캐릭터</label>
+        <select class="input" id="inChar"></select>
+      </div>
+
+      <div class="drop-box">
+        <div class="drop-tabs" role="group" aria-label="아이템 종류">
+          <button type="button" class="drop-tab active" data-act="drop-tab" data-tab="dark">칠흑</button>
+          <button type="button" class="drop-tab" data-act="drop-tab" data-tab="radiant">광휘</button>
+          <button type="button" class="drop-tab" data-act="drop-tab" data-tab="stone">연마석·시드링·기타</button>
+          <button type="button" class="drop-tab" data-act="drop-tab" data-tab="crystal">결정석</button>
+        </div>
+
+        <div class="party-bar" id="crystalPartyBar" style="display:none;">
+          <span class="party-label">파티 인원</span>
+          <button type="button" class="party-btn active" data-act="crystal-party" data-n="1">1인</button>
+          <button type="button" class="party-btn" data-act="crystal-party" data-n="2">2인</button>
+          <button type="button" class="party-btn" data-act="crystal-party" data-n="3">3인</button>
+          <button type="button" class="party-btn" data-act="crystal-party" data-n="4">4인</button>
+          <button type="button" class="party-btn" data-act="crystal-party" data-n="5">5인</button>
+          <button type="button" class="party-btn" data-act="crystal-party" data-n="6">6인</button>
+        </div>
+
+        <div class="drop-chips" id="dropChips"></div>
+        <p class="hint" id="crystalHint" style="display:none; margin-top:8px;"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="inTitle">품목 / 내용 <span style="font-weight:600;">(여러 개 선택 가능)</span></label>
+        <input class="input" id="inTitle" placeholder="위에서 고르거나 직접 입력" autocomplete="off">
+      </div>
+
+      <div class="mode-row" role="group" aria-label="금액 입력 방식">
+        <button type="button" class="mode-btn active" id="modeDirectBtn" data-act="mode" data-mode="direct">내 수령액 바로 입력</button>
+        <button type="button" class="mode-btn" id="modeSplitBtn" data-act="mode" data-mode="split">총액 ÷ 인원 계산</button>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label id="mesoLabel" for="inMeso">내 수령 메소 (억)</label>
+          <input class="input mono" id="inMeso" type="number" step="0.01" min="0" placeholder="예: 35.5" inputmode="decimal">
+        </div>
+        <div class="form-group">
+          <label for="inRate">억당 시세 (원)</label>
+          <input class="input mono" id="inRate" type="number" step="100" min="0" value="2000" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="form-row" id="splitFields" style="display:none;">
+        <div class="form-group">
+          <label for="inParty">분배 인원</label>
+          <select class="input" id="inParty">
+            <option value="1">1인 (독식)</option>
+            <option value="2">2인 분배</option>
+            <option value="3">3인 분배</option>
+            <option value="4">4인 분배</option>
+            <option value="5">5인 분배</option>
+            <option value="6">6인 분배</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="inFee">수수료</label>
+          <select class="input" id="inFee">
+            <option value="0.05">5% (일반)</option>
+            <option value="0.03">3% (MVP/PC방)</option>
+            <option value="0">0% (결정석·없음)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="preview" id="previewLine" aria-live="polite"></div>
+
+      <div class="form-group">
+        <label for="inDate">날짜</label>
+        <input class="input" id="inDate" type="date">
+      </div>
+
+      <button class="btn-submit" type="button" data-act="save-entry">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     캐릭터 · 고정 보스 관리 시트
+     ====================================================================== -->
+<div class="sheet-backdrop" id="charSheet" role="dialog" aria-modal="true" aria-labelledby="charSheetTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-title" id="charSheetTitle">캐릭터 · 고정 보스 관리</div>
+      <button class="sheet-close" type="button" data-act="close-char" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="form-row" style="margin-bottom:12px;">
+        <input class="input" id="newCharName" placeholder="캐릭터 이름 (예: 본캐, 부캐1)" maxlength="20" autocomplete="off">
+        <button class="btn primary" type="button" data-act="add-char" style="flex:0 0 auto;">+ 추가</button>
+      </div>
+
+      <div id="charManageList"></div>
+
+      <div id="presetEditor" style="display:none; margin-top:14px; border-top:1px solid var(--line); padding-top:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+          <strong id="presetEditorTitle" style="font-size:14px; font-weight:800;">고정 주간 보스 설정</strong>
+          <span class="preset-sum" id="presetSummaryTag">0/12 · 0억</span>
+        </div>
+        <p class="preset-notice">매주 똑같이 도는 보스를 저장해 두면 메인 화면에서 버튼 한 번으로 정산됩니다. 결정석을 고른 뒤 파티 인원을 바꾸면 새로 고르는 보스에 적용됩니다.</p>
+        <div class="party-bar">
+          <span class="party-label">파티 인원</span>
+          <button type="button" class="party-btn active" data-act="preset-party" data-n="1">1인</button>
+          <button type="button" class="party-btn" data-act="preset-party" data-n="2">2인</button>
+          <button type="button" class="party-btn" data-act="preset-party" data-n="3">3인</button>
+          <button type="button" class="party-btn" data-act="preset-party" data-n="4">4인</button>
+          <button type="button" class="party-btn" data-act="preset-party" data-n="5">5인</button>
+          <button type="button" class="party-btn" data-act="preset-party" data-n="6">6인</button>
+        </div>
+        <div class="boss-list" id="presetBossList"></div>
+        <button class="btn-submit" type="button" data-act="save-preset" style="margin-top:12px;">고정 보스 저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+/* ============================================================================
+   메이플 보스 수익 — 공개 웹 버전
+   데이터: 2026-10-22 조정가 기준 (주간 54 + 월간 2 = 56개 난이도)
+   저장: 브라우저 localStorage 전용 (서버 전송 없음)
+   ========================================================================== */
+
+const BOSS_CRYSTALS = [
+  { name: "유피테르", diffs: [{ d: "노멀", v: 15.6, max: 3 }, { d: "하드", v: 53.87, max: 3 }] },
+  { name: "발드릭스", diffs: [{ d: "노멀", v: 13.2, max: 3 }, { d: "하드", v: 30.78, max: 3 }, { d: "익스트림", v: 96, max: 3 }] },
+  { name: "림보", diffs: [{ d: "노멀", v: 9.95, max: 3 }, { d: "하드", v: 23.85, max: 3 }, { d: "익스트림", v: 75, max: 3 }] },
+  { name: "찬란한 흉성", diffs: [{ d: "노멀", v: 5.76, max: 3 }, { d: "하드", v: 26.78, max: 3 }] },
+  { name: "벨로나", diffs: [{ d: "이지", v: 3.96, max: 3 }, { d: "노멀", v: 8.24, max: 3 }, { d: "하드", v: 29.5, max: 3 }] },
+  { name: "카링", diffs: [{ d: "이지", v: 3.2, max: 6 }, { d: "노멀", v: 5.93, max: 6 }, { d: "하드", v: 15.6, max: 6 }, { d: "익스트림", v: 48.45, max: 6 }] },
+  { name: "최초의 대적자", diffs: [{ d: "이지", v: 2.61, max: 3 }, { d: "노멀", v: 5.32, max: 3 }, { d: "하드", v: 13.9, max: 3 }, { d: "익스트림", v: 47.12, max: 3 }] },
+  { name: "감시자 칼로스", diffs: [{ d: "이지", v: 2.38, max: 6 }, { d: "노멀", v: 4.79, max: 6 }, { d: "카오스", v: 12.3, max: 6 }, { d: "익스트림", v: 41.04, max: 6 }] },
+  { name: "선택받은 세렌", diffs: [{ d: "노멀", v: 1.67, max: 6 }, { d: "하드", v: 3.02, max: 6 }, { d: "익스트림", v: 18.4, max: 6 }] },
+  { name: "검은 마법사", monthly: true, diffs: [{ d: "하드", v: 4.65, max: 6 }, { d: "익스트림", v: 56.8, max: 6 }] },
+  { name: "진 힐라", diffs: [{ d: "노멀", v: 0.676, max: 6 }, { d: "하드", v: 1, max: 6 }] },
+  { name: "듄켈", diffs: [{ d: "노멀", v: 0.237, max: 6 }, { d: "하드", v: 0.896, max: 6 }] },
+  { name: "더스크", diffs: [{ d: "노멀", v: 0.22, max: 6 }, { d: "카오스", v: 0.663, max: 6 }] },
+  { name: "윌", diffs: [{ d: "이지", v: 0.161, max: 6 }, { d: "노멀", v: 0.205, max: 6 }, { d: "하드", v: 0.732, max: 6 }] },
+  { name: "루시드", diffs: [{ d: "이지", v: 0.149, max: 6 }, { d: "노멀", v: 0.178, max: 6 }, { d: "하드", v: 0.597, max: 6 }] },
+  { name: "가엔슬", full: "가디언 엔젤 슬라임", diffs: [{ d: "노멀", v: 0.127, max: 6 }, { d: "카오스", v: 0.713, max: 6 }] },
+  { name: "스우", diffs: [{ d: "노멀", v: 0.0835, max: 6 }, { d: "하드", v: 0.489, max: 6 }, { d: "익스트림", v: 5.45, max: 2 }] },
+  { name: "데미안", diffs: [{ d: "노멀", v: 0.0875, max: 6 }, { d: "하드", v: 0.464, max: 6 }] },
+  { name: "파풀라투스", diffs: [{ d: "카오스", v: 0.0655, max: 6 }] },
+  { name: "벨룸", diffs: [{ d: "카오스", v: 0.0464, max: 6 }] },
+  { name: "매그너스", diffs: [{ d: "하드", v: 0.0428, max: 6 }] },
+  { name: "피에르", diffs: [{ d: "카오스", v: 0.0408, max: 6 }] },
+  { name: "반반", diffs: [{ d: "카오스", v: 0.0407, max: 6 }] },
+  { name: "블러디퀸", diffs: [{ d: "카오스", v: 0.0407, max: 6 }] },
+  { name: "자쿰", diffs: [{ d: "카오스", v: 0.0404, max: 6 }] }
+];
+
+const DROPS = {
+  dark: [
+    "마력이 깃든 안대", "루즈 컨트롤 머신 마크", "몽환의 벨트", "고통의 근원",
+    "거대한 공포", "커맨더 포스 이어링", "저주받은 마도서", "미트라의 분노",
+    "창세의 뱃지", "컴플리트 언더컨트롤"
+  ],
+  radiant: [
+    "근원의 속삭임", "죽음의 맹세", "황홀한 악몽",
+    "불멸의 유산", "오만의 원죄", "굶주리는 핏빛 원혼"
+  ],
+  stone: [
+    "신념의 연마석", "생명의 연마석",
+    "리스트레인트 링", "컨티뉴어스 링", "웨폰퍼프 링", "리스크테이커 링",
+    "보스 반지 상자(백옥/홍옥/흑옥)",
+    "에테르넬 방어구 상자", "아케인셰이드 상자",
+    "트와일라이트 마크", "에스텔라 이어링", "데이브레이크 펜던트", "가디언 엔젤 링"
+  ]
+};
+
+const CAT_LABEL = { dark: "칠흑", radiant: "광휘", stone: "연마석·시드링", crystal: "결정석" };
+const CAT_FILTERS = ["전체", "결정석", "칠흑", "광휘", "연마석·시드링"];
+const WEEKLY_LIMIT = 12;
+const SELL_LIMIT = 90;
+const DEFAULT_RATE = 2000;
+
+/* ---------------------------------------------------------------- 저장소 */
+const store = {
+  get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) {
+    try { window.localStorage.setItem(k, v); return true; }
+    catch (e) { showToast("브라우저 저장 공간을 쓸 수 없어 저장하지 못했어요"); return false; }
+  },
+  del(k) { try { window.localStorage.removeItem(k); } catch (e) {} },
+  keys() {
+    const out = [];
+    try {
+      for (let i = 0; i < window.localStorage.length; i++) {
+        const k = window.localStorage.key(i);
+        if (k) out.push(k);
+      }
+    } catch (e) {}
+    return out;
+  }
+};
+const session = {
+  get(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { window.sessionStorage.setItem(k, v); } catch (e) {} }
+};
+
+function $(id) { return document.getElementById(id); }
+function escapeHtml(str) {
+  return String(str == null ? "" : str).replace(/[&<>"']/g, function (s) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s];
+  });
+}
+
+/* ------------------------------------------------------------ 날짜 · 숫자 */
+function pad2(n) { return n < 10 ? "0" + n : String(n); }
+function dateStr(d) {
+  const x = d || new Date();
+  return x.getFullYear() + "-" + pad2(x.getMonth() + 1) + "-" + pad2(x.getDate());
+}
+function monthStr(d) {
+  const x = d || new Date();
+  return x.getFullYear() + "-" + pad2(x.getMonth() + 1);
+}
+/* 주간 보스 초기화는 목요일 0시 — 이용자 기기 시간대 기준 */
+function weekStartStr() {
+  const now = new Date();
+  const day = now.getDay();            /* 0=일, 4=목 */
+  const diff = day >= 4 ? day - 4 : day + 3;
+  return dateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() - diff));
+}
+function round2(n) { return Math.round(n * 100) / 100; }
+
+/* 억 단위 숫자를 1억 이상은 "53.87억", 그 아래는 "6,760만"으로 */
+function fmtMeso(억) {
+  const v = Number(억) || 0;
+  const meso = Math.round(v * 1e8);
+  if (meso === 0) return "0";
+  if (Math.abs(meso) >= 1e8) {
+    /* 억 단위 소수 둘째 자리까지, 부동소수 오차 없이 반올림 */
+    const eok = Math.round(meso / 1e6) / 100;
+    return eok.toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "억";
+  }
+  return Math.round(meso / 1e4).toLocaleString("ko-KR") + "만";
+}
+function fmtWon(won) {
+  return "약 " + Math.round(Number(won) || 0).toLocaleString("ko-KR") + "원";
+}
+function fmtWonShort(won) {
+  const w = Math.round(Number(won) || 0);
+  if (w >= 1e8) return "약 " + (Math.round((w / 1e8) * 10) / 10).toLocaleString("ko-KR") + "억원";
+  if (w >= 1e4) return "약 " + Math.round(w / 1e4).toLocaleString("ko-KR") + "만원";
+  return "약 " + w.toLocaleString("ko-KR") + "원";
+}
+
+/* ------------------------------------------------------------ 상태 */
+let curDropTab = "dark";
+let curFilter = session.get("mb_filter") || "전체";
+let curCharFilter = session.get("mb_char_filter") || "전체";
+let curMonth = session.get("mb_month") || monthStr();
+let inputMode = "direct";
+let selectedDrops = [];
+let crystalParty = 1;
+let selectedCrystals = [];
+let editingCharId = null;
+let presetParty = 1;
+let editingPreset = [];
+let priceDiff = "전체";
+let lastFocus = null;
+const quickLock = {};
+
+/* ------------------------------------------------------------ 캐릭터 · 기록 */
+function getAllChars() {
+  const list = [];
+  store.keys().forEach(function (k) {
+    if (k.indexOf("mb_char_") !== 0) return;
+    try {
+      const obj = JSON.parse(store.get(k));
+      if (obj && obj.name) list.push(Object.assign({}, obj, { _key: k }));
+    } catch (e) {}
+  });
+  if (!list.length) {
+    const def = { id: "main", name: "본캐", preset: [], order: 1 };
+    store.set("mb_char_main", JSON.stringify(def));
+    list.push(Object.assign({}, def, { _key: "mb_char_main" }));
+  }
+  return list.sort(function (a, b) {
+    return (a.order || 999) - (b.order || 999) || String(a.name).localeCompare(String(b.name));
+  });
+}
+
+function getAllEntries() {
+  const list = [];
+  store.keys().forEach(function (k) {
+    if (k.indexOf("mb_entry_") !== 0) return;
+    try {
+      const obj = JSON.parse(store.get(k));
+      if (obj) list.push(Object.assign({}, obj, { _key: k }));
+    } catch (e) {}
+  });
+  return list.sort(function (a, b) {
+    return String(b.date || "").localeCompare(String(a.date || "")) || String(b.id || "").localeCompare(String(a.id || ""));
+  });
+}
+
+function getRate() {
+  const r = Number(store.get("mb_rate_pref"));
+  return r > 0 ? Math.round(r) : DEFAULT_RATE;
+}
+function setRate(v) {
+  const n = Number(v);
+  if (n > 0) store.set("mb_rate_pref", String(Math.round(n)));
+}
+
+function entryBossCount(e) { return Math.max(0, Number(e.bossCount) || 0); }
+function entryCrystalCount(e) {
+  const c = Number(e.crystalCount);
+  return c > 0 ? c : Math.max(1, entryBossCount(e));
+}
+function entriesThisWeek() {
+  const start = weekStartStr();
+  return getAllEntries().filter(function (e) {
+    return e.cat === "결정석" && String(e.date || "") >= start;
+  });
+}
+function weekStats() {
+  let weekly = 0, sold = 0;
+  entriesThisWeek().forEach(function (e) {
+    weekly += entryBossCount(e);
+    sold += entryCrystalCount(e);
+  });
+  return { weekly: weekly, sold: sold };
+}
+function charWeekCount(name) {
+  return entriesThisWeek()
+    .filter(function (e) { return (e.charName || "본캐") === name; })
+    .reduce(function (a, e) { return a + entryBossCount(e); }, 0);
+}
+
+/* ------------------------------------------------------------ 렌더 */
+function renderAll() {
+  const chars = getAllChars();
+  const allEntries = getAllEntries();
+  const rate = getRate();
+  const rateInput = $("rateInput");
+  if (rateInput && document.activeElement !== rateInput) rateInput.value = String(rate);
+
+  /* 기간 목록 */
+  const months = {};
+  months[monthStr()] = true;
+  allEntries.forEach(function (e) {
+    if (e.date && String(e.date).length >= 7) months[String(e.date).slice(0, 7)] = true;
+  });
+  if (!months[curMonth] && curMonth !== "ALL") {
+    curMonth = monthStr();
+    session.set("mb_month", curMonth);
+  }
+  const mSelect = $("monthFilter");
+  if (mSelect) {
+    mSelect.innerHTML = "";
+    const allOpt = document.createElement("option");
+    allOpt.value = "ALL";
+    allOpt.textContent = "전체 누적";
+    mSelect.appendChild(allOpt);
+    Object.keys(months).sort().reverse().forEach(function (m) {
+      const o = document.createElement("option");
+      o.value = m;
+      o.textContent = m.slice(0, 4) + "년 " + Number(m.slice(5, 7)) + "월";
+      mSelect.appendChild(o);
+    });
+    mSelect.value = curMonth;
+  }
+
+  const totalLabel = $("totalLabel");
+  if (totalLabel) {
+    totalLabel.textContent = curMonth === "ALL" ? "전체 누적 합계" : Number(curMonth.slice(5, 7)) + "월 합계";
+  }
+
+  /* 집계 */
+  const monthEntries = curMonth === "ALL" ? allEntries : allEntries.filter(function (e) {
+    return String(e.date || "").indexOf(curMonth) === 0;
+  });
+  const charEntries = curCharFilter === "전체" ? monthEntries : monthEntries.filter(function (e) {
+    return (e.charName || "본캐") === curCharFilter;
+  });
+
+  let sumMeso = 0, sumWon = 0;
+  const catSums = { "결정석": 0, "칠흑": 0, "광휘": 0, "연마석·시드링": 0 };
+  charEntries.forEach(function (e) {
+    const m = Number(e.netMeso) || 0;
+    sumMeso += m;
+    sumWon += m * rate;
+    if (catSums[e.cat] !== undefined) catSums[e.cat] += m;
+  });
+
+  const totalMeso = $("totalMeso");
+  if (totalMeso) totalMeso.textContent = fmtMeso(sumMeso) + " 메소";
+  const totalWon = $("totalWon");
+  if (totalWon) {
+    totalWon.textContent = fmtWon(sumWon);
+    totalWon.title = "억당 " + rate.toLocaleString("ko-KR") + "원 기준 · 참고용 환산";
+  }
+
+  const ws = weekStats();
+  const grid = $("summaryGrid");
+  if (grid) {
+    grid.innerHTML = "";
+    const pills = [
+      { label: "결정석", value: fmtMeso(catSums["결정석"]) },
+      { label: "칠흑", value: fmtMeso(catSums["칠흑"]) },
+      { label: "광휘", value: fmtMeso(catSums["광휘"]) },
+      { label: "연마석·시드링", value: fmtMeso(catSums["연마석·시드링"]) },
+      {
+        label: "주간 판매량",
+        value: ws.sold + " / " + SELL_LIMIT,
+        tip: "메이플ID당 주 90개 판매 한도",
+        cls: ws.sold >= SELL_LIMIT ? " warn" : (ws.sold > 0 ? " hot" : "")
+      }
+    ];
+    pills.forEach(function (p) {
+      const d = document.createElement("div");
+      d.className = "pill" + (p.cls || "");
+      if (p.tip) d.title = p.tip;
+      d.innerHTML = '<div class="pill-label">' + escapeHtml(p.label) + '</div><div class="pill-value">' + escapeHtml(p.value) + '</div>';
+      grid.appendChild(d);
+    });
+  }
+
+  renderCharStrip(chars, ws);
+  renderFilters();
+  renderEntries(charEntries);
+}
+
+function renderCharStrip(chars, ws) {
+  const strip = $("charStrip");
+  if (!strip) return;
+  strip.innerHTML = "";
+
+  const allCard = document.createElement("div");
+  allCard.className = "char-card" + (curCharFilter === "전체" ? " active" : "");
+  allCard.innerHTML =
+    '<button class="char-main" type="button" data-act="char-filter" data-name="전체" aria-pressed="' +
+      (curCharFilter === "전체" ? "true" : "false") + '">' +
+      '<div class="char-top"><div class="char-name">전체 캐릭터</div>' +
+      '<span class="char-badge">' + chars.length + '캐릭</span></div>' +
+      '<div class="char-sub">이번 주 ' + ws.weekly + '마리 · 판매 ' + ws.sold + '/' + SELL_LIMIT + '</div>' +
+    '</button>' +
+    '<button class="quick-btn setup" type="button" data-act="open-char">+ 캐릭터 · 고정 보스</button>';
+  strip.appendChild(allCard);
+
+  chars.forEach(function (ch) {
+    const weekCount = charWeekCount(ch.name);
+    const preset = Array.isArray(ch.preset) ? ch.preset : [];
+    const presetMeso = round2(preset.reduce(function (s, p) {
+      return s + (Number(p.fullMeso) || 0) / (Number(p.party) || 1);
+    }, 0));
+
+    const card = document.createElement("div");
+    card.className = "char-card" + (curCharFilter === ch.name ? " active" : "");
+
+    const main = document.createElement("button");
+    main.type = "button";
+    main.className = "char-main";
+    main.setAttribute("data-act", "char-filter");
+    main.setAttribute("data-name", ch.name);
+    main.setAttribute("aria-pressed", curCharFilter === ch.name ? "true" : "false");
+    main.innerHTML =
+      '<div class="char-top"><div class="char-name">' + escapeHtml(ch.name) + '</div>' +
+      '<span class="char-badge' + (weekCount >= WEEKLY_LIMIT ? " full" : "") + '">' + weekCount + "/" + WEEKLY_LIMIT + '</span></div>' +
+      '<div class="char-sub">' + (preset.length
+        ? "고정 " + preset.length + "종 · " + fmtMeso(presetMeso)
+        : "고정 보스 미설정") + '</div>';
+    card.appendChild(main);
+
+    const qBtn = document.createElement("button");
+    qBtn.type = "button";
+    if (preset.length) {
+      qBtn.className = "quick-btn";
+      qBtn.textContent = "⚡ 정산 +" + fmtMeso(presetMeso);
+      qBtn.title = "고정 보스 " + preset.length + "종을 이번 주 기록으로 한 번에 정산";
+      qBtn.setAttribute("data-act", "quick");
+      qBtn.setAttribute("data-id", ch.id);
+    } else {
+      qBtn.className = "quick-btn setup";
+      qBtn.textContent = "고정 보스 설정";
+      qBtn.setAttribute("data-act", "open-preset");
+      qBtn.setAttribute("data-id", ch.id);
+    }
+    card.appendChild(qBtn);
+    strip.appendChild(card);
+  });
+}
+
+function renderFilters() {
+  const bar = $("filterBar");
+  if (!bar) return;
+  bar.innerHTML = "";
+  CAT_FILTERS.forEach(function (f) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (curFilter === f ? " active" : "");
+    b.textContent = f;
+    b.setAttribute("data-act", "filter");
+    b.setAttribute("data-cat", f);
+    b.setAttribute("aria-pressed", curFilter === f ? "true" : "false");
+    bar.appendChild(b);
+  });
+}
+
+function renderEntries(entries) {
+  const el = $("entryList");
+  if (!el) return;
+  const filtered = curFilter === "전체" ? entries : entries.filter(function (e) { return e.cat === curFilter; });
+  const note = $("listNote");
+  if (note) note.textContent = filtered.length ? filtered.length + "건 · " + (curMonth === "ALL" ? "전체 누적" : Number(curMonth.slice(5, 7)) + "월") : "";
+
+  if (!filtered.length) {
+    el.innerHTML =
+      '<div class="empty"><strong>아직 기록된 수익이 없어요</strong>' +
+      '캐릭터 카드의 [고정 보스 설정]으로 매주 루틴을 저장하거나,<br class="only-pc"> [+ 수익 기록]으로 오늘 번 메소를 적어 보세요.' +
+      '<div><button class="btn primary" type="button" data-act="open-add">+ 첫 기록 남기기</button></div></div>';
+    return;
+  }
+
+  const rate = getRate();
+  el.innerHTML = "";
+  filtered.forEach(function (x) {
+    const cls = x.cat === "칠흑" ? "dark" : x.cat === "광휘" ? "radiant" : x.cat === "연마석·시드링" ? "stone" : "";
+    const meso = Number(x.netMeso) || 0;
+    const row = document.createElement("div");
+    row.className = "entry";
+    row.innerHTML =
+      '<div class="entry-main">' +
+        '<div class="entry-tags">' +
+          '<span class="tag char">' + escapeHtml(x.charName || "본캐") + '</span>' +
+          '<span class="tag ' + cls + '">' + escapeHtml(x.cat || "결정석") + '</span>' +
+        '</div>' +
+        '<div class="entry-title">' + escapeHtml(x.title || "기록") + '</div>' +
+        '<div class="entry-meta">' + escapeHtml(x.date || "") + (x.meta ? " · " + escapeHtml(x.meta) : "") + '</div>' +
+      '</div>' +
+      '<div class="entry-right">' +
+        '<div class="entry-amount">' +
+          '<div class="entry-meso">+' + fmtMeso(meso) + '</div>' +
+          '<div class="entry-won" title="' + fmtWon(meso * rate) + '">' + fmtWonShort(meso * rate) + '</div>' +
+        '</div>' +
+        '<button class="del-btn" type="button" data-act="del-entry" data-key="' + escapeHtml(x._key) + '" aria-label="이 기록 삭제" title="삭제">✕</button>' +
+      '</div>';
+    el.appendChild(row);
+  });
+}
+
+/* ------------------------------------------------------------ 토스트 */
+let toastTimer = null;
+function showToast(msg) {
+  const t = $("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+}
+
+/* ------------------------------------------------------------ 탭 */
+const TABS = ["calc", "price", "guide"];
+function setTab(name, opts) {
+  if (TABS.indexOf(name) === -1) name = "calc";
+  TABS.forEach(function (t) {
+    const tab = $("tab-" + t);
+    const panel = $("panel-" + t);
+    const on = t === name;
+    if (tab) {
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.tabIndex = on ? 0 : -1;
+    }
+    if (panel) panel.hidden = !on;
+  });
+  if (name === "price") applyPriceFilter();
+  if (!opts || opts.scroll !== false) window.scrollTo({ top: 0, behavior: "smooth" });
+  if (opts && opts.hash) {
+    try { history.replaceState(null, "", "#" + name); } catch (e) { location.hash = name; }
+  }
+}
+
+/* ------------------------------------------------------------ 시트 열고 닫기 */
+function openSheet(el) {
+  if (!el) return;
+  lastFocus = document.activeElement;
+  el.classList.add("open");
+  document.body.classList.add("modal-open");
+  const box = el.querySelector(".sheet");
+  if (box) {
+    box.setAttribute("tabindex", "-1");
+    setTimeout(function () { try { box.focus({ preventScroll: true }); } catch (e) {} }, 30);
+  }
+}
+function closeSheet(el) {
+  if (!el) return;
+  el.classList.remove("open");
+  if (!document.querySelector(".sheet-backdrop.open")) document.body.classList.remove("modal-open");
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+}
+
+/* ------------------------------------------------------------ 수익 기록 시트 */
+function openAddSheet() {
+  const rate = getRate();
+  $("inDate").value = dateStr();
+  $("inRate").value = String(rate);
+
+  const chars = getAllChars();
+  const sel = $("inChar");
+  sel.innerHTML = "";
+  chars.forEach(function (c) {
+    const o = document.createElement("option");
+    o.value = c.name;
+    o.textContent = c.name;
+    sel.appendChild(o);
+  });
+  if (curCharFilter !== "전체") sel.value = curCharFilter;
+
+  selectedDrops = [];
+  selectedCrystals = [];
+  $("inTitle").value = "";
+  $("inMeso").value = "";
+  $("previewLine").classList.remove("show");
+  setInputMode("direct");
+  switchDropTab("dark");
+  openSheet($("addSheet"));
+}
+
+function switchDropTab(tab) {
+  curDropTab = tab;
+  document.querySelectorAll(".drop-tab").forEach(function (b) {
+    b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+  });
+  const bar = $("crystalPartyBar");
+  if (bar) bar.style.display = tab === "crystal" ? "flex" : "none";
+  const hint = $("crystalHint");
+  if (hint) hint.style.display = tab === "crystal" ? "block" : "none";
+  if (tab === "crystal") $("inFee").value = "0";
+  else if ($("inFee").value === "0") $("inFee").value = "0.05";
+  renderDropChips();
+  updatePreview();
+}
+
+function setCrystalParty(n) {
+  crystalParty = n;
+  document.querySelectorAll("#crystalPartyBar .party-btn").forEach(function (b) {
+    b.classList.toggle("active", Number(b.getAttribute("data-n")) === n);
+  });
+}
+
+function renderDropChips() {
+  const box = $("dropChips");
+  if (!box) return;
+  box.innerHTML = "";
+
+  if (curDropTab === "crystal") {
+    box.className = "boss-list";
+    BOSS_CRYSTALS.forEach(function (boss) {
+      const row = document.createElement("div");
+      row.className = "boss-item";
+
+      const nm = document.createElement("div");
+      nm.className = "boss-name";
+      nm.appendChild(document.createTextNode(boss.name));
+      if (boss.monthly) {
+        const m = document.createElement("span");
+        m.className = "monthly-chip";
+        m.textContent = "월간";
+        nm.appendChild(m);
+      }
+
+      const diffs = document.createElement("div");
+      diffs.className = "boss-diffs";
+      boss.diffs.forEach(function (df) {
+        const idx = selectedCrystals.findIndex(function (x) { return x.name === boss.name && x.diff === df.d; });
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "diff-btn" + (idx >= 0 ? " selected" : "");
+        b.textContent = idx >= 0 && selectedCrystals[idx].party > 1
+          ? df.d + " (" + selectedCrystals[idx].party + "인)"
+          : df.d;
+        b.title = boss.name + " " + df.d + " · 전체 " + fmtMeso(df.v) +
+          (idx >= 0 ? " · " + selectedCrystals[idx].party + "인 몫 " + fmtMeso(df.v / selectedCrystals[idx].party) : "");
+        b.setAttribute("data-act", "pick-crystal");
+        b.setAttribute("data-boss", boss.name);
+        b.setAttribute("data-diff", df.d);
+        b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+        diffs.appendChild(b);
+      });
+
+      row.appendChild(nm);
+      row.appendChild(diffs);
+      box.appendChild(row);
+    });
+    updateCrystalHint();
+    return;
+  }
+
+  box.className = "drop-chips";
+  (DROPS[curDropTab] || []).forEach(function (name) {
+    const sel = selectedDrops.some(function (x) { return x.name === name; });
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "drop-chip" + (sel ? " selected" : "");
+    b.textContent = name;
+    b.setAttribute("data-act", "pick-drop");
+    b.setAttribute("data-name", name);
+    b.setAttribute("aria-pressed", sel ? "true" : "false");
+    box.appendChild(b);
+  });
+}
+
+function toggleDrop(name) {
+  const i = selectedDrops.findIndex(function (x) { return x.name === name; });
+  if (i >= 0) selectedDrops.splice(i, 1);
+  else selectedDrops.push({ name: name, tab: curDropTab });
+  $("inTitle").value = selectedDrops.map(function (x) { return x.name; }).join(" + ");
+  renderDropChips();
+}
+
+function toggleCrystal(bossName, diffName) {
+  const boss = BOSS_CRYSTALS.find(function (b) { return b.name === bossName; });
+  if (!boss) return;
+  const df = boss.diffs.find(function (d) { return d.d === diffName; });
+  if (!df) return;
+  const idx = selectedCrystals.findIndex(function (x) { return x.name === bossName && x.diff === diffName; });
+  if (idx >= 0) {
+    selectedCrystals.splice(idx, 1);
+  } else {
+    selectedCrystals.push({
+      name: bossName,
+      diff: diffName,
+      fullMeso: df.v,
+      party: Math.min(crystalParty, df.max || 6),
+      monthly: !!boss.monthly
+    });
+  }
+  syncCrystalInputs();
+  renderDropChips();
+}
+
+function syncCrystalInputs() {
+  if (!selectedCrystals.length) {
+    $("inTitle").value = "";
+    $("inMeso").value = "";
+    updatePreview();
+    return;
+  }
+  let sum = 0;
+  const labels = selectedCrystals.map(function (x) {
+    sum += x.fullMeso / (x.party || 1);
+    return x.name + "(" + x.diff + (x.party > 1 ? " " + x.party + "인" : "") + ")";
+  });
+  $("inTitle").value = labels.join(" + ");
+  $("inMeso").value = String(Math.round(sum * 1000) / 1000);
+  updatePreview();
+}
+
+function updateCrystalHint() {
+  const el = $("crystalHint");
+  if (!el) return;
+  const charName = $("inChar").value || "본캐";
+  const used = charWeekCount(charName);
+  const left = Math.max(0, WEEKLY_LIMIT - used);
+  const pick = selectedCrystals.length;
+  const selSum = selectedCrystals.reduce(function (s, x) { return s + x.fullMeso / (x.party || 1); }, 0);
+  let text = "선택 " + pick + "개 · " + charName + " 이번 주 " + used + "/12마리 · 남은 판매 " + left + "마리";
+  if (pick > 0) text += " · " + fmtMeso(selSum);
+  if (pick > left) text += " · 주간 한도를 넘어요";
+  el.textContent = text;
+  el.style.color = pick > left ? "var(--red)" : "";
+}
+
+function setInputMode(mode) {
+  inputMode = mode;
+  const direct = $("modeDirectBtn"), split = $("modeSplitBtn");
+  if (direct) direct.classList.toggle("active", mode === "direct");
+  if (split) split.classList.toggle("active", mode === "split");
+  const fields = $("splitFields");
+  if (fields) fields.style.display = mode === "split" ? "flex" : "none";
+  $("mesoLabel").textContent = mode === "split" ? "총 판매가 (억 메소)" : "내 수령 메소 (억)";
+  $("inMeso").placeholder = mode === "split" ? "예: 180" : "예: 35.5";
+  updatePreview();
+}
+
+function netMesoFromInputs() {
+  const meso = Number($("inMeso").value) || 0;
+  if (inputMode === "split") {
+    const party = Number($("inParty").value) || 1;
+    const fee = Number($("inFee").value) || 0;
+    return round2((meso * (1 - fee)) / party);
+  }
+  return round2(meso);
+}
+
+function updatePreview() {
+  const meso = Number($("inMeso").value) || 0;
+  const rate = Number($("inRate").value) || 0;
+  const line = $("previewLine");
+  if (!line) return;
+  if (meso > 0) {
+    const net = netMesoFromInputs();
+    line.classList.add("show");
+    line.textContent = "내 실수령 " + fmtMeso(net) + " 메소 · " + fmtWon(net * rate);
+  } else {
+    line.classList.remove("show");
+  }
+}
+
+function saveEntry() {
+  const charName = $("inChar").value || "본캐";
+  const title = $("inTitle").value.trim();
+  const rawMeso = Number($("inMeso").value) || 0;
+  const rate = Number($("inRate").value) || getRate();
+  const date = $("inDate").value || dateStr();
+
+  if (!title) { showToast("품목이나 내용을 먼저 입력해 주세요"); return; }
+  if (!(rawMeso > 0)) { showToast("금액을 입력해 주세요"); return; }
+  setRate(rate);
+
+  const netMeso = netMesoFromInputs();
+  let meta = "";
+  if (inputMode === "split") {
+    const party = Number($("inParty").value) || 1;
+    const fee = Number($("inFee").value) || 0;
+    const parts = [];
+    if (party > 1) parts.push(rawMeso + "억 · " + party + "인 분배");
+    if (fee > 0) parts.push("수수료 " + Math.round(fee * 100) + "%");
+    meta = parts.join(" · ");
+  }
+
+  const firstTab = selectedDrops.length ? selectedDrops[0].tab : curDropTab;
+  const cat = CAT_LABEL[firstTab] || "결정석";
+  let bossCount = 0, crystalCount = 0;
+  if (cat === "결정석") {
+    if (selectedCrystals.length) {
+      bossCount = selectedCrystals.filter(function (c) { return !c.monthly; }).length;
+      crystalCount = selectedCrystals.length;
+    } else {
+      bossCount = 1;
+      crystalCount = 1;
+    }
+  }
+
+  const before = charWeekCount(charName);
+  const id = Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+  const entry = {
+    id: id, date: date, cat: cat, charName: charName, title: title,
+    netMeso: netMeso, won: Math.round(netMeso * rate), meta: meta,
+    bossCount: bossCount, crystalCount: crystalCount
+  };
+  if (!store.set("mb_entry_" + id, JSON.stringify(entry))) return;
+
+  selectedDrops = [];
+  selectedCrystals = [];
+  $("inTitle").value = "";
+  $("inMeso").value = "";
+  $("previewLine").classList.remove("show");
+  closeSheet($("addSheet"));
+  renderAll();
+
+  if (cat === "결정석" && bossCount > 0 && before + bossCount > WEEKLY_LIMIT) {
+    showToast("저장했어요 · " + charName + " 주간 " + (before + bossCount) + "/12마리, 한도를 넘었어요");
+  } else {
+    showToast("저장했어요 · " + fmtMeso(netMeso));
+  }
+}
+
+function quickAddPreset(charId) {
+  const ch = getAllChars().find(function (c) { return c.id === charId; });
+  if (!ch) return;
+  const preset = Array.isArray(ch.preset) ? ch.preset : [];
+  if (!preset.length) { openCharSheet(charId); return; }
+
+  const now = Date.now();
+  if (quickLock[charId] && now - quickLock[charId] < 1500) { showToast("방금 정산했어요"); return; }
+  quickLock[charId] = now;
+
+  const rate = getRate();
+  const netMeso = round2(preset.reduce(function (s, p) {
+    return s + (Number(p.fullMeso) || 0) / (Number(p.party) || 1);
+  }, 0));
+  const weekly = preset.filter(function (p) { return !p.monthly; });
+  const names = preset.slice(0, 3).map(function (p) {
+    return p.name + "(" + p.diff + (Number(p.party) > 1 ? " " + p.party + "인" : "") + ")";
+  }).join(" · ");
+  const title = "주간 루틴 " + preset.length + "종 (" + names + (preset.length > 3 ? " 외" : "") + ")";
+  const id = Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+
+  const ok = store.set("mb_entry_" + id, JSON.stringify({
+    id: id, date: dateStr(), cat: "결정석", charName: ch.name, title: title,
+    netMeso: netMeso, won: Math.round(netMeso * rate), meta: "고정 루틴",
+    bossCount: weekly.length, crystalCount: preset.length
+  }));
+  if (!ok) return;
+
+  if (curCharFilter !== "전체" && curCharFilter !== ch.name) {
+    curCharFilter = ch.name;
+    session.set("mb_char_filter", ch.name);
+  }
+  renderAll();
+  const used = charWeekCount(ch.name);
+  showToast("✅ " + ch.name + " +" + fmtMeso(netMeso) + " · 이번 주 " + used + "/12");
+}
+
+function delEntry(key) {
+  if (!window.confirm("이 기록을 삭제할까요?")) return;
+  store.del(key);
+  renderAll();
+  showToast("기록을 삭제했어요");
+}
+
+/* ------------------------------------------------------------ 캐릭터 관리 시트 */
+function openCharSheet(targetCharId) {
+  editingCharId = null;
+  const ed = $("presetEditor");
+  if (ed) ed.style.display = "none";
+  renderCharManageList();
+  openSheet($("charSheet"));
+  if (targetCharId) startEditPreset(targetCharId);
+}
+function closeCharSheet() {
+  closeSheet($("charSheet"));
+  renderAll();
+}
+
+function renderCharManageList() {
+  const chars = getAllChars();
+  const box = $("charManageList");
+  if (!box) return;
+  box.innerHTML = "";
+  chars.forEach(function (c) {
+    const presetCount = Array.isArray(c.preset) ? c.preset.length : 0;
+    const row = document.createElement("div");
+    row.className = "char-manage-row";
+    row.innerHTML =
+      '<div style="min-width:0;">' +
+        '<strong style="font-size:13.5px;">' + escapeHtml(c.name) + '</strong>' +
+        '<span style="font-size:11.5px; color:var(--ink-3); margin-left:6px;">고정 ' + presetCount + '종</span>' +
+      '</div>' +
+      '<div style="display:flex; gap:5px; flex:0 0 auto;">' +
+        '<button class="btn small" type="button" data-act="edit-preset" data-id="' + escapeHtml(c.id) + '">고정 보스</button>' +
+        (chars.length > 1
+          ? '<button class="btn small ghost danger" type="button" data-act="del-char" data-key="' + escapeHtml(c._key) + '">삭제</button>'
+          : '') +
+      '</div>';
+    box.appendChild(row);
+  });
+}
+
+function addCharacter() {
+  const input = $("newCharName");
+  const name = input.value.trim();
+  if (!name) { showToast("캐릭터 이름을 입력해 주세요"); input.focus(); return; }
+  if (name.length > 20) { showToast("이름은 20자까지 쓸 수 있어요"); return; }
+  if (getAllChars().some(function (c) { return c.name === name; })) {
+    showToast("같은 이름의 캐릭터가 이미 있어요");
+    return;
+  }
+  const chars = getAllChars();
+  const id = "c" + Date.now();
+  store.set("mb_char_" + id, JSON.stringify({ id: id, name: name, preset: [], order: chars.length + 1 }));
+  input.value = "";
+  renderCharManageList();
+  startEditPreset(id);
+  renderAll();
+}
+
+function deleteCharacter(key) {
+  const target = getAllChars().find(function (c) { return c._key === key; });
+  if (!window.confirm("이 캐릭터를 삭제할까요?\n캐릭터의 수익 기록은 그대로 남습니다.")) return;
+  store.del(key);
+  if (target && curCharFilter === target.name) {
+    curCharFilter = "전체";
+    session.set("mb_char_filter", curCharFilter);
+  }
+  editingCharId = null;
+  const ed = $("presetEditor");
+  if (ed) ed.style.display = "none";
+  renderCharManageList();
+  renderAll();
+  showToast("캐릭터를 삭제했어요");
+}
+
+function startEditPreset(charId) {
+  const ch = getAllChars().find(function (x) { return x.id === charId; });
+  if (!ch) return;
+  editingCharId = charId;
+  editingPreset = Array.isArray(ch.preset) ? JSON.parse(JSON.stringify(ch.preset)) : [];
+  $("presetEditorTitle").textContent = ch.name + " · 고정 주간 보스";
+  $("presetEditor").style.display = "block";
+  renderPresetBossList();
+  const body = $("charSheet").querySelector(".sheet-body");
+  if (body) body.scrollTop = body.scrollHeight;
+}
+
+function setPresetParty(n) {
+  presetParty = n;
+  document.querySelectorAll("#presetEditor .party-btn").forEach(function (b) {
+    b.classList.toggle("active", Number(b.getAttribute("data-n")) === n);
+  });
+}
+
+function renderPresetBossList() {
+  const sum = round2(editingPreset.reduce(function (s, p) {
+    return s + (Number(p.fullMeso) || 0) / (Number(p.party) || 1);
+  }, 0));
+  const weeklyCount = editingPreset.filter(function (p) { return !p.monthly; }).length;
+  $("presetSummaryTag").textContent = weeklyCount + "/" + WEEKLY_LIMIT + " · " + fmtMeso(sum);
+
+  const box = $("presetBossList");
+  if (!box) return;
+  box.innerHTML = "";
+  BOSS_CRYSTALS.forEach(function (boss) {
+    const row = document.createElement("div");
+    row.className = "boss-item";
+    const nm = document.createElement("div");
+    nm.className = "boss-name";
+    nm.appendChild(document.createTextNode(boss.name));
+    if (boss.monthly) {
+      const m = document.createElement("span");
+      m.className = "monthly-chip";
+      m.textContent = "월간";
+      nm.appendChild(m);
+    }
+    const diffs = document.createElement("div");
+    diffs.className = "boss-diffs";
+    boss.diffs.forEach(function (df) {
+      const idx = editingPreset.findIndex(function (x) { return x.name === boss.name && x.diff === df.d; });
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "diff-btn" + (idx >= 0 ? " selected" : "");
+      b.textContent = idx >= 0 && editingPreset[idx].party > 1
+        ? df.d + " (" + editingPreset[idx].party + "인)"
+        : df.d;
+      b.title = boss.name + " " + df.d + " · 전체 " + fmtMeso(df.v);
+      b.setAttribute("data-act", "pick-preset");
+      b.setAttribute("data-boss", boss.name);
+      b.setAttribute("data-diff", df.d);
+      b.setAttribute("aria-pressed", idx >= 0 ? "true" : "false");
+      diffs.appendChild(b);
+    });
+    row.appendChild(nm);
+    row.appendChild(diffs);
+    box.appendChild(row);
+  });
+}
+
+function togglePreset(bossName, diffName) {
+  const boss = BOSS_CRYSTALS.find(function (b) { return b.name === bossName; });
+  if (!boss) return;
+  const df = boss.diffs.find(function (d) { return d.d === diffName; });
+  if (!df) return;
+  const idx = editingPreset.findIndex(function (x) { return x.name === bossName && x.diff === diffName; });
+  if (idx >= 0) editingPreset.splice(idx, 1);
+  else editingPreset.push({
+    name: bossName, diff: diffName, fullMeso: df.v,
+    party: Math.min(presetParty, df.max || 6), monthly: !!boss.monthly
+  });
+  renderPresetBossList();
+}
+
+function savePreset() {
+  if (!editingCharId) return;
+  const chars = getAllChars();
+  const ch = chars.find(function (x) { return x.id === editingCharId; });
+  if (!ch) return;
+  const key = ch._key;
+  delete ch._key;
+  ch.preset = editingPreset;
+  store.set(key, JSON.stringify(ch));
+  $("presetEditor").style.display = "none";
+  editingCharId = null;
+  renderCharManageList();
+  renderAll();
+  showToast("고정 보스를 저장했어요");
+}
+
+/* ------------------------------------------------------------ 가격표 */
+function applyPriceFilter() {
+  const body = $("priceBody");
+  if (!body) return;
+  const q = ($("priceSearch").value || "").trim().toLowerCase();
+  const rows = body.querySelectorAll("tr");
+  let shown = 0;
+  rows.forEach(function (tr) {
+    const hay = tr.getAttribute("data-search") || "";
+    const diff = tr.getAttribute("data-diff") || "";
+    const ok = (!q || hay.indexOf(q) !== -1) && (priceDiff === "전체" || diff === priceDiff);
+    tr.hidden = !ok;
+    if (ok) shown++;
+  });
+  $("priceCount").textContent = shown + " / " + rows.length + "개";
+}
+
+function pickPriceBoss(name, diff) {
+  setTab("calc");
+  openAddSheet();
+  switchDropTab("crystal");
+  const boss = BOSS_CRYSTALS.find(function (b) { return b.name === name; });
+  if (!boss) return;
+  const df = boss.diffs.find(function (d) { return d.d === diff; });
+  if (!df) return;
+  selectedCrystals = [{
+    name: name, diff: diff, fullMeso: df.v, party: 1, monthly: !!boss.monthly
+  }];
+  syncCrystalInputs();
+  renderDropChips();
+}
+
+/* ------------------------------------------------------------ 백업 · 복원 */
+function backupData() {
+  const data = {
+    app: "maple-boss", version: 1, exportedAt: new Date().toISOString(),
+    settings: { rate: getRate() }, chars: {}, entries: {}
+  };
+  store.keys().forEach(function (k) {
+    try {
+      if (k.indexOf("mb_char_") === 0) data.chars[k] = JSON.parse(store.get(k));
+      else if (k.indexOf("mb_entry_") === 0) data.entries[k] = JSON.parse(store.get(k));
+    } catch (e) {}
+  });
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "maple-boss-" + dateStr() + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  const n = Object.keys(data.entries).length;
+  showToast(n + "건을 백업 파일로 내려받았어요");
+}
+
+function restoreData(file) {
+  const reader = new FileReader();
+  reader.onload = function () {
+    let data;
+    try { data = JSON.parse(String(reader.result)); }
+    catch (e) { showToast("백업 파일을 읽지 못했어요 (JSON 형식 확인)"); return; }
+    const chars = data && data.chars ? data.chars : {};
+    const entries = data && data.entries ? data.entries : {};
+    let added = 0, skipped = 0;
+    Object.keys(chars).forEach(function (k) {
+      if (k.indexOf("mb_char_") !== 0) return;
+      if (store.get(k)) { skipped++; return; }
+      if (store.set(k, JSON.stringify(chars[k]))) added++;
+    });
+    Object.keys(entries).forEach(function (k) {
+      if (k.indexOf("mb_entry_") !== 0) return;
+      if (store.get(k)) { skipped++; return; }
+      if (store.set(k, JSON.stringify(entries[k]))) added++;
+    });
+    if (data && data.settings && Number(data.settings.rate) > 0) setRate(data.settings.rate);
+    renderAll();
+    showToast("복원 완료 · " + added + "건 추가" + (skipped ? ", " + skipped + "건은 이미 있어 건너뜀" : ""));
+  };
+  reader.onerror = function () { showToast("파일을 읽지 못했어요"); };
+  reader.readAsText(file, "utf-8");
+}
+
+/* ------------------------------------------------------------ 테마 */
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  const btn = $("themeBtn");
+  if (btn) {
+    btn.textContent = t === "dark" ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", t === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+  }
+}
+function initTheme() {
+  let t = store.get("mb_theme");
+  if (t !== "dark" && t !== "light") {
+    t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  applyTheme(t);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "dark" ? "light" : "dark";
+  store.set("mb_theme", next);
+  applyTheme(next);
+}
+
+/* ------------------------------------------------------------ 이벤트 */
+function bindEvents() {
+  /* 상단 탭 */
+  const tabButtons = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  tabButtons.forEach(function (btn, i) {
+    btn.addEventListener("click", function () {
+      setTab(btn.getAttribute("data-tab"), { hash: true });
+    });
+    btn.addEventListener("keydown", function (e) {
+      let idx = -1;
+      if (e.key === "ArrowRight") idx = (i + 1) % tabButtons.length;
+      if (e.key === "ArrowLeft") idx = (i - 1 + tabButtons.length) % tabButtons.length;
+      if (e.key === "Home") idx = 0;
+      if (e.key === "End") idx = tabButtons.length - 1;
+      if (idx >= 0) {
+        e.preventDefault();
+        tabButtons[idx].focus();
+        setTab(tabButtons[idx].getAttribute("data-tab"), { hash: true });
+      }
+    });
+  });
+
+  /* 해시 링크 */
+  Array.prototype.slice.call(document.querySelectorAll("[data-tab-link]")).forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      const target = a.getAttribute("href") || "";
+      const tab = a.getAttribute("data-tab-link");
+      setTab(tab, { hash: true, scroll: false });
+      if (target.length > 1 && target !== "#" + tab) {
+        const el = document.querySelector(target);
+        if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  /* 위임 클릭 */
+  document.addEventListener("click", function (e) {
+    const el = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    const act = el.getAttribute("data-act");
+
+    switch (act) {
+      case "open-add": openAddSheet(); break;
+      case "open-char": openCharSheet(); break;
+      case "close-add": closeSheet($("addSheet")); break;
+      case "close-char": closeCharSheet(); break;
+      case "go-calc": setTab("calc", { hash: true }); break;
+
+      case "char-filter":
+        curCharFilter = el.getAttribute("data-name") || "전체";
+        session.set("mb_char_filter", curCharFilter);
+        renderAll();
+        break;
+
+      case "filter":
+        curFilter = el.getAttribute("data-cat") || "전체";
+        session.set("mb_filter", curFilter);
+        renderAll();
+        break;
+
+      case "quick": quickAddPreset(el.getAttribute("data-id")); break;
+      case "del-entry": delEntry(el.getAttribute("data-key")); break;
+
+      case "open-preset": openCharSheet(el.getAttribute("data-id")); break;
+      case "edit-preset": startEditPreset(el.getAttribute("data-id")); break;
+      case "del-char": deleteCharacter(el.getAttribute("data-key")); break;
+      case "add-char": addCharacter(); break;
+      case "save-preset": savePreset(); break;
+
+      case "drop-tab": switchDropTab(el.getAttribute("data-tab")); break;
+      case "pick-drop": toggleDrop(el.getAttribute("data-name")); break;
+      case "pick-crystal": toggleCrystal(el.getAttribute("data-boss"), el.getAttribute("data-diff")); break;
+      case "pick-preset": togglePreset(el.getAttribute("data-boss"), el.getAttribute("data-diff")); break;
+      case "crystal-party": setCrystalParty(Number(el.getAttribute("data-n")) || 1); break;
+      case "preset-party": setPresetParty(Number(el.getAttribute("data-n")) || 1); break;
+      case "mode": setInputMode(el.getAttribute("data-mode")); break;
+      case "save-entry": saveEntry(); break;
+      case "pick-price": pickPriceBoss(el.getAttribute("data-boss"), el.getAttribute("data-diff")); break;
+    }
+  });
+
+  /* 시트 바깥 클릭 · ESC */
+  Array.prototype.slice.call(document.querySelectorAll(".sheet-backdrop")).forEach(function (bd) {
+    bd.addEventListener("mousedown", function (e) { if (e.target === bd) closeSheet(bd); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      const open = document.querySelector(".sheet-backdrop.open");
+      if (open) {
+        if (open.id === "charSheet") closeCharSheet();
+        else closeSheet(open);
+      }
+    }
+  });
+
+  /* 월 · 시세 · 입력 */
+  $("monthFilter").addEventListener("change", function () {
+    curMonth = this.value;
+    session.set("mb_month", curMonth);
+    renderAll();
+  });
+
+  let rateTimer = null;
+  $("rateInput").addEventListener("input", function () {
+    const v = Number(this.value);
+    clearTimeout(rateTimer);
+    if (!(v > 0)) return;
+    rateTimer = setTimeout(function () { setRate(v); renderAll(); }, 220);
+  });
+  $("rateInput").addEventListener("blur", function () {
+    const v = Number(this.value);
+    if (v > 0) { setRate(v); renderAll(); }
+    else { this.value = String(getRate()); }
+  });
+
+  $("inChar").addEventListener("change", updateCrystalHint);
+  ["inMeso", "inRate", "inParty", "inFee"].forEach(function (id) {
+    const el = $(id);
+    if (el) el.addEventListener("input", updatePreview);
+    if (el) el.addEventListener("change", updatePreview);
+  });
+
+  $("newCharName").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); addCharacter(); }
+  });
+
+  $("priceSearch").addEventListener("input", applyPriceFilter);
+  Array.prototype.slice.call(document.querySelectorAll("#diffFilter [data-diff]")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      priceDiff = b.getAttribute("data-diff");
+      document.querySelectorAll("#diffFilter [data-diff]").forEach(function (x) {
+        const on = x === b;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      applyPriceFilter();
+    });
+  });
+
+  $("backupBtn").addEventListener("click", backupData);
+  $("restoreBtn").addEventListener("click", function () { $("restoreFile").click(); });
+  $("restoreFile").addEventListener("change", function () {
+    const f = this.files && this.files[0];
+    if (f) restoreData(f);
+    this.value = "";
+  });
+
+  $("themeBtn").addEventListener("click", toggleTheme);
+
+  window.addEventListener("scroll", function () {
+    const head = $("siteHead");
+    if (head) head.classList.toggle("scrolled", window.scrollY > 6);
+  }, { passive: true });
+}
+
+/* ------------------------------------------------------------ 시작 */
+function init() {
+  initTheme();
+  bindEvents();
+
+  const hash = String(location.hash || "").replace("#", "");
+  if (hash === "price" || hash === "guide") {
+    setTab(hash, { scroll: false });
+  } else if (hash === "privacy") {
+    setTab("guide", { scroll: false });
+    const el = $("privacy");
+    if (el) setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 60);
+  } else {
+    setTab("calc", { scroll: false });
+  }
+
+  renderAll();
+  applyPriceFilter();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
