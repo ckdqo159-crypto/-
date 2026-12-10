@@ -3028,7 +3028,7 @@
           </div>
           <div class="field-col">
             <label for="gqFever">피버타임</label>
-            <label class="note" style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;"><input type="checkbox" id="gqFever" checked> 10회마다 티켓 2배</label>
+            <label class="note" style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;"><input type="checkbox" id="gqFever" checked style="accent-color:var(--accent);width:16px;height:16px;"> 10회마다 티켓 2배</label>
           </div>
           <div class="field-col">
             <label for="gqTickets">1회당 기대 티켓</label>
@@ -7660,6 +7660,11 @@ function gachaSyncTickets() {
 }
 function gachaPct(v) { return (Math.round(v * 1000) / 10) + "%"; }
 function gachaAmt(v) { return (Math.round((Number(v) || 0) * 100) / 100).toLocaleString("ko-KR"); }
+/* 실지출이 음수면 이익으로 읽히게 */
+function gachaOutlay(v) {
+  const n = Number(v) || 0;
+  return n < 0 ? "이익 " + fmtWon(-n) : fmtWon(n);
+}
 function gachaView(kind) {
   const berry = kind !== "boutique";
   if ($("gachaBerry")) $("gachaBerry").hidden = !berry;
@@ -7707,7 +7712,7 @@ function gachaPaint() {
     ? gachaAmt(rb.nBlack) + " · " + gachaAmt(rb.nNormal) + " · " + gachaAmt(rb.nItem) : "-";
   if ($("gbMeso")) $("gbMeso").textContent = rb.mesoEok > 0 ? fmtMeso(rb.mesoEok) : "-";
   if ($("gbBack")) $("gbBack").textContent = rb.back > 0 ? fmtWon(rb.back) : "-";
-  if ($("gbLoss")) $("gbLoss").textContent = rb.priced ? fmtWon(rb.loss) : "-";
+  if ($("gbLoss")) $("gbLoss").textContent = rb.priced ? gachaOutlay(rb.loss) : "-";
   if ($("gbBreak")) {
     $("gbBreak").textContent = rb.breakEven == null ? "-"
       : (rb.breakEven <= 0 ? "이미 본전" : fmtMeso(Math.round(rb.breakEven * 100) / 100));
@@ -7727,7 +7732,7 @@ function gachaPaint() {
     ? Math.round(rq.perTicketCash).toLocaleString("ko-KR") + " C · " + fmtWon(rq.perTicketCash * rq.charge) : "-";
   if ($("gqMeso")) $("gqMeso").textContent = rq.mesoEok > 0 ? fmtMeso(rq.mesoEok) : "-";
   if ($("gqBack")) $("gqBack").textContent = rq.back > 0 ? fmtWon(rq.back) : "-";
-  if ($("gqLoss")) $("gqLoss").textContent = rq.priced ? fmtWon(rq.loss) : "-";
+  if ($("gqLoss")) $("gqLoss").textContent = rq.priced ? gachaOutlay(rq.loss) : "-";
   if ($("gqBreak")) {
     $("gqBreak").textContent = rq.breakEven == null ? "-"
       : (rq.breakEven <= 0 ? "이미 본전" : fmtMeso(Math.round(rq.breakEven * 100) / 100));

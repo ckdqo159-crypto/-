@@ -799,6 +799,8 @@ ok(gachaBoutiqueCompute({ count: 10, tickets: 3.28, need: 0, price: 10, charge: 
 ok(near(gachaBoutiqueCompute({ count: 10, tickets: 3.28, fever: false, need: 180, price: 10, charge: 93, mesoRate: 1600, fee: 5 }).tickets, 32.8, 1e-9),
   "부티크: 직접 넣은 기대 티켓을 그대로 사용");
 
+ok(gachaPct(0.1764) === "17.6%" && gachaOutlay(-2507).indexOf("이익") === 0 && gachaOutlay(2507).indexOf("이익") < 0,
+  "가챠: 음수 실지출은 이익으로 표기", gachaOutlay(-2507));
 ok(BOUTIQUE_EXCHANGE.length >= 20, "부티크: 교환 목록 20종 이상", BOUTIQUE_EXCHANGE.length);
 ok(BOUTIQUE_EXCHANGE.some(function (x) { return x.name === "부티크 헤어 쿠폰" && x.need === 180; }), "부티크: 헤어 쿠폰 180티켓");
 ok(BOUTIQUE_EXCHANGE.some(function (x) { return x.name === "커스텀 스킨 쿠폰" && x.need === 130; }), "부티크: 스킨 쿠폰 130티켓");
