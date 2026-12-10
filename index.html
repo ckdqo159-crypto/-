@@ -8121,8 +8121,8 @@ function expApply(level, pct, gain) {
 }
 function expReachText(r, gain) {
   if (gain <= 0) return "-";
-  if (r.level > r.start) return r.level + "레벨 (" + r.pct.toFixed(2) + "%)";
-  return r.level + "레벨 " + r.pct.toFixed(2) + "%";
+  if (r.level > r.start) return r.level + "레벨 (+" + (r.level - r.start) + ") · " + r.pct.toFixed(2) + "%";
+  return "레벨업 없음 (" + r.pct.toFixed(2) + "%)";
 }
 function fmtEok(n) {
   const v = Number(n) || 0;
