@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>메이플 유틸리티 10종 · 보스 수익·재획·스타포스·경험치·MVP작</title>
-<meta name="description" content="보스 결정석 수익, 재획(사냥) 수익, 주보캐 효율, 스타포스 기대 비용과 직접 강화 시뮬레이터, 레벨별 경험치 계산기, MVP작 회수율 계산기, 실시간 사냥 측정, 패링·쿠폰 타이머를 한 화면에. 2026-10-22 결정석 가격표와 최신 확률 반영, 설치·회원가입 없이 무료.">
+<title>메이플 유틸리티 20종 · 스타포스·보스 수익·경험치·잠재능력·분배금</title>
+<meta name="description" content="스타포스 기대 비용(흔적 복구 최적화·이벤트 9종), 보스 결정석 수익과 분배금, 재획 수익, 주보캐 효율, 경험치 계산(몬스터파크·에픽던전·딸기농장·EXP쿠폰·성장의 비약·잠수맵), 잠재능력(큐브) 등급업 기대값, 직작 비용, MVP작 회수율, 실시간 사냥 측정과 패링 타이머를 한 화면에. 설치·회원가입 없이 무료.">
 <meta name="keywords" content="메이플 계산기, 메이플 보스 수익, 메이플 결정석 가격표, 보스 결정석, 결정석 시세, 주간 보스 12마리, 메이플ID당 90개, 메이플 수익 계산기, 재획 수익 계산기, 사냥 수익, 메획, 아획, 솔 에르다 조각, 주보캐, 주보캐 효율, 스타포스 계산기, 스타포스 시뮬레이터, 스타포스 기댓값, 스타포스 비용, 파괴방지, 메이플 경험치 계산기, 레벨업 경험치, 하이퍼버닝, 버닝비욘드, MVP작, MVP 등급, 메소마켓, 재획 일지, 최초의 대적자, 대적자 패링 타이밍, 패링 타이머, 보스 타이머, 힘의 순환, 칠흑, 광휘, 연마석, 시드링, 검은 마법사 결정석, 파티 분배, 경매장 수수료">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="메이플 보스 수익">
@@ -17,9 +17,7 @@
   (function () {
     try {
       var t = localStorage.getItem("mb_theme");
-      if (t !== "dark" && t !== "light") {
-        t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
-      }
+      if (t !== "dark" && t !== "light") { t = "dark"; }
       document.documentElement.setAttribute("data-theme", t);
     } catch (e) {}
   })();
@@ -328,11 +326,62 @@
   .icon-btn:hover { background: var(--surface-2); }
   .icon-btn:active { transform: scale(.94); }
 
-  @media (max-width: 760px) {
+  /* 카테고리 드롭다운 내비게이션 */
+  .nav { display: flex; align-items: center; gap: 2px; }
+  .nav-item { position: relative; }
+  .nav-btn {
+    border: 0; background: transparent; padding: 8px 12px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 700; color: var(--ink-2); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    transition: background .15s ease, color .15s ease;
+  }
+  .nav-btn:hover { color: var(--ink); background: var(--surface-2); }
+  .nav-item.active > .nav-btn { color: var(--ink); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .caret { font-size: 10px; opacity: .6; transform: translateY(1px); }
+  .nav-menu {
+    position: absolute; top: calc(100% + 8px); left: 0; min-width: 208px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: var(--shadow-md); padding: 6px; display: none; z-index: 80;
+  }
+  .nav-item.open .nav-menu { display: block; }
+  .nav-menu a {
+    display: block; padding: 9px 11px; border-radius: 9px;
+    color: var(--ink-2); font-size: 13.5px; font-weight: 600; text-decoration: none;
+  }
+  .nav-menu a:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+  .nav-menu a.active { background: var(--accent-soft); color: var(--accent-ink); }
+  .nav-toggle { display: none; }
+  .subnav-wrap { border-top: 1px solid var(--line); background: var(--bg-soft); }
+  .subnav {
+    max-width: var(--maxw); margin: 0 auto; padding: 7px 18px;
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .subnav::-webkit-scrollbar { display: none; }
+  .sub-tab {
+    flex: 0 0 auto; border: 1px solid transparent; background: transparent;
+    padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    color: var(--ink-3); cursor: pointer; white-space: nowrap;
+  }
+  .sub-tab:hover { color: var(--ink); background: var(--surface-2); }
+  .sub-tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-ink); border-color: color-mix(in srgb, var(--accent) 26%, transparent); }
+
+  @media (max-width: 900px) {
     .head-inner { gap: 8px 10px; padding: 8px 14px; }
-    .tabs { order: 3; width: 100%; justify-content: space-between; }
-    .tab { padding: 8px 10px; font-size: 12.5px; flex: 1 1 auto; text-align: center; }
     .brand-text small { display: none; }
+    .nav-toggle { display: grid; }
+    .nav {
+      display: none; position: absolute; left: 0; right: 0; top: 100%;
+      flex-direction: column; align-items: stretch; gap: 2px;
+      background: var(--surface); border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-md); padding: 10px 12px 14px; max-height: 74vh; overflow-y: auto;
+    }
+    .nav.open { display: flex; }
+    .nav-item { width: 100%; }
+    .nav-btn { width: 100%; justify-content: space-between; padding: 11px 12px; font-size: 14.5px; }
+    .nav-menu { position: static; display: none; border: 0; box-shadow: none; padding: 2px 0 8px 8px; min-width: 0; }
+    .nav-item.open .nav-menu { display: block; }
+    .nav-menu a { padding: 10px 12px; font-size: 14px; }
+    .subnav { padding: 6px 14px; }
   }
 
   /* ==========================================================================
@@ -1033,6 +1082,14 @@
   .switch { display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; padding: 4px 0; cursor: pointer; }
   .switch input { margin: 2px 0 0; width: 15px; height: 15px; flex: 0 0 auto; accent-color: var(--accent); }
   .switch small { display: block; color: var(--ink-3); font-weight: 600; font-size: 11px; }
+  .radio-list { display: grid; gap: 2px; }
+  .radio-line {
+    display: flex; align-items: flex-start; gap: 7px; padding: 4px 2px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 600; color: var(--ink-2); line-height: 1.45; cursor: pointer;
+  }
+  .radio-line:hover { background: var(--surface-2); }
+  .radio-line input { margin: 2px 0 0; width: 15px; height: 15px; flex: 0 0 auto; accent-color: var(--accent); }
+  .chip:disabled { opacity: .45; cursor: not-allowed; }
   .mini-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
   .mini-table th, .mini-table td {
     padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right;
@@ -1244,7 +1301,7 @@
     결정석 가격표와 이용 가이드는 지금도 그대로 볼 수 있습니다.
   </div>
   <style>
-    .tabs, #panel-calc, #panel-hunt, #panel-weekly, #panel-starforce, #panel-exp, #panel-mvp, #panel-huntlive, #panel-bosstimer { display: none !important; }
+    .nav, .subnav-wrap, #panel-calc, #panel-hunt, #panel-weekly, #panel-starforce, #panel-exp, #panel-mvp, #panel-huntlive, #panel-bosstimer, #panel-dist, #panel-cube, #panel-craft, #panel-field, #panel-expopt, #panel-mp, #panel-epic, #panel-berry, #panel-coupon, #panel-elixir, #panel-afk, #panel-picker, #panel-fortune { display: none !important; }
     #panel-price, #panel-guide { display: block !important; }
   </style>
 </noscript>
@@ -1255,26 +1312,68 @@
       <span class="brand-mark" aria-hidden="true">🍁</span>
       <span class="brand-text">
         <strong>메이플 보스 수익</strong>
-        <small>보스 · 재획 · 스타포스 · 경험치 · MVP작</small>
+        <small>스타포스 · 수익 · 경험치 · 잠재능력</small>
       </span>
     </a>
 
-    <div class="tabs" role="tablist" aria-label="메뉴">
-      <button class="tab" type="button" role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="true" data-tab="calc">💰 보스 수익</button>
-      <button class="tab" type="button" role="tab" id="tab-price" aria-controls="panel-price" aria-selected="false" tabindex="-1" data-tab="price">📊 결정석 가격표</button>
-      <button class="tab" type="button" role="tab" id="tab-hunt" aria-controls="panel-hunt" aria-selected="false" tabindex="-1" data-tab="hunt">🌿 재획 수익</button>
-      <button class="tab" type="button" role="tab" id="tab-weekly" aria-controls="panel-weekly" aria-selected="false" tabindex="-1" data-tab="weekly">🗓 주보캐 효율</button>
-      <button class="tab" type="button" role="tab" id="tab-starforce" aria-controls="panel-starforce" aria-selected="false" tabindex="-1" data-tab="starforce">⭐ 스타포스</button>
-      <button class="tab" type="button" role="tab" id="tab-exp" aria-controls="panel-exp" aria-selected="false" tabindex="-1" data-tab="exp">📈 경험치</button>
-      <button class="tab" type="button" role="tab" id="tab-mvp" aria-controls="panel-mvp" aria-selected="false" tabindex="-1" data-tab="mvp">🏅 MVP작</button>
-      <button class="tab" type="button" role="tab" id="tab-huntlive" aria-controls="panel-huntlive" aria-selected="false" tabindex="-1" data-tab="huntlive">📺 실시간 측정</button>
-      <button class="tab" type="button" role="tab" id="tab-bosstimer" aria-controls="panel-bosstimer" aria-selected="false" tabindex="-1" data-tab="bosstimer">⏱️ 자동 패링</button>
-      <button class="tab" type="button" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" tabindex="-1" data-tab="guide">📖 가이드 &amp; FAQ</button>
-    </div>
+    <nav class="nav" id="navBar" aria-label="메뉴">
+      <div class="nav-item" data-group="money">
+        <button class="nav-btn" type="button" aria-expanded="false">수익<span class="caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu" role="menu">
+          <a href="#calc" role="menuitem" data-tab-link="calc">보스 수익</a>
+          <a href="#price" role="menuitem" data-tab-link="price">결정석 가격표</a>
+          <a href="#weekly" role="menuitem" data-tab-link="weekly">주보캐 효율</a>
+          <a href="#hunt" role="menuitem" data-tab-link="hunt">재획 수익</a>
+          <a href="#mvp" role="menuitem" data-tab-link="mvp">MVP작</a>
+          <a href="#dist" role="menuitem" data-tab-link="dist">분배금 계산기</a>
+        </div>
+      </div>
+      <div class="nav-item" data-group="star">
+        <button class="nav-btn" type="button" aria-expanded="false">스타포스<span class="caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu" role="menu">
+          <a href="#starforce" role="menuitem" data-tab-link="starforce">스타포스 기댓값</a>
+          <a href="#cube" role="menuitem" data-tab-link="cube">잠재능력(큐브)</a>
+          <a href="#craft" role="menuitem" data-tab-link="craft">직작 비용</a>
+        </div>
+      </div>
+      <div class="nav-item" data-group="exp">
+        <button class="nav-btn" type="button" aria-expanded="false">경험치<span class="caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu" role="menu">
+          <a href="#exp" role="menuitem" data-tab-link="exp">경험치 계산기</a>
+          <a href="#field" role="menuitem" data-tab-link="field">사냥터 효율</a>
+          <a href="#expopt" role="menuitem" data-tab-link="expopt">경험치 최적화</a>
+          <a href="#mp" role="menuitem" data-tab-link="mp">몬스터파크</a>
+          <a href="#epic" role="menuitem" data-tab-link="epic">에픽던전</a>
+          <a href="#berry" role="menuitem" data-tab-link="berry">딸기 농장</a>
+          <a href="#coupon" role="menuitem" data-tab-link="coupon">EXP 쿠폰</a>
+          <a href="#elixir" role="menuitem" data-tab-link="elixir">성장의 비약</a>
+          <a href="#afk" role="menuitem" data-tab-link="afk">잠수맵</a>
+        </div>
+      </div>
+      <div class="nav-item" data-group="util">
+        <button class="nav-btn" type="button" aria-expanded="false">유틸<span class="caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu" role="menu">
+          <a href="#huntlive" role="menuitem" data-tab-link="huntlive">실시간 측정</a>
+          <a href="#bosstimer" role="menuitem" data-tab-link="bosstimer">자동 패링</a>
+          <a href="#picker" role="menuitem" data-tab-link="picker">이벤트 추첨기</a>
+          <a href="#fortune" role="menuitem" data-tab-link="fortune">메이플 운세</a>
+        </div>
+      </div>
+      <div class="nav-item" data-group="guide">
+        <button class="nav-btn" type="button" aria-expanded="false">가이드<span class="caret" aria-hidden="true">▾</span></button>
+        <div class="nav-menu" role="menu">
+          <a href="#guide" role="menuitem" data-tab-link="guide">가이드 &amp; FAQ</a>
+        </div>
+      </div>
+    </nav>
 
     <div class="head-tools">
+      <button class="icon-btn nav-toggle" type="button" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navBar">☰</button>
       <button class="icon-btn" type="button" id="themeBtn" aria-label="다크 모드로 전환" title="다크 / 라이트 모드">🌙</button>
     </div>
+  </div>
+  <div class="subnav-wrap">
+    <div class="subnav" id="subNav" role="tablist" aria-label="하위 메뉴"></div>
   </div>
 </header>
 
@@ -2183,9 +2282,9 @@
        ==================================================================== -->
   <section class="tab-panel" id="panel-starforce" role="tabpanel" aria-labelledby="tab-starforce" tabindex="0" hidden>
     <div class="price-head">
-      <p class="eyebrow">2025-03-20 개편 · 2026-07-30 확률 기준</p>
-      <h2>스타포스 비용 기댓값 계산기</h2>
-      <p class="lead">실패해도 단계가 내려가지 않고, <strong>15성부터 파괴</strong>되는 현행 KMS 규칙으로 평균 비용과 평균 파괴 횟수를 계산합니다. 파괴방지·스타캐치·MVP·썬데이 이벤트를 켜고 끄며 비교해 보세요.</p>
+      <p class="eyebrow">KMS 현행 확률 · 흔적 복구 최적화</p>
+      <h2>스타포스 기대 비용 계산기</h2>
+      <p class="lead">실패해도 단계가 내려가지 않고 15성부터 파괴되는 현행 KMS 규칙으로, <strong>평균 비용·평균 파괴 횟수</strong>를 정확한 기대값(연립방정식)으로 계산합니다. 흔적 복구 비용과 12성부터 다시 올리는 비용을 비교해 <strong>유리한 복구 구간을 자동 선택</strong>합니다.</p>
     </div>
 
     <div class="subtabs" role="tablist" aria-label="스타포스 도구">
@@ -2202,7 +2301,10 @@
             <div class="field-col">
               <label for="sfLevel">장비 레벨</label>
               <select class="select" id="sfLevel">
+                <option value="130">130제</option>
+                <option value="135">135제</option>
                 <option value="140">140제 (루타비스·보스 장신구)</option>
+                <option value="145">145제</option>
                 <option value="150">150제 (타일런트·카루타)</option>
                 <option value="160" selected>160제 (앱솔랩스·칠흑 일부)</option>
                 <option value="200">200제 (아케인셰이드·칠흑)</option>
@@ -2211,33 +2313,31 @@
             </div>
             <div class="field-col">
               <label for="sfSpare">파괴 시 스페어 시세</label>
-              <div class="input-suffix"><input class="input" id="sfSpare" type="number" min="0" step="1" inputmode="decimal" value="0"><span>억</span></div>
+              <div class="input-suffix"><input class="input" id="sfSpare" type="number" min="0" step="0.1" inputmode="decimal" value="0"><span>억</span></div>
             </div>
             <div class="field-col">
               <label for="sfStart">현재 성</label>
-              <div class="input-suffix"><input class="input" id="sfStart" type="number" min="0" max="29" step="1" inputmode="numeric" value="0"><span>성</span></div>
+              <div class="input-suffix"><input class="input" id="sfStart" type="number" min="0" max="29" step="1" inputmode="numeric" value="17"><span>성</span></div>
             </div>
             <div class="field-col">
               <label for="sfTarget">목표 성</label>
-              <div class="input-suffix"><input class="input" id="sfTarget" type="number" min="1" max="30" step="1" inputmode="numeric" value="17"><span>성</span></div>
+              <div class="input-suffix"><input class="input" id="sfTarget" type="number" min="1" max="30" step="1" inputmode="numeric" value="22"><span>성</span></div>
             </div>
           </div>
           <div class="preset-row" id="sfPresets" style="margin-top:10px;" role="group" aria-label="목표 프리셋">
+            <button class="chip" type="button" data-sf-preset="0-15">0 → 15성</button>
             <button class="chip" type="button" data-sf-preset="0-17">0 → 17성</button>
             <button class="chip" type="button" data-sf-preset="12-17">12 → 17성</button>
-            <button class="chip" type="button" data-sf-preset="15-17">15 → 17성</button>
             <button class="chip" type="button" data-sf-preset="17-22">17 → 22성</button>
+            <button class="chip" type="button" data-sf-preset="15-22">15 → 22성</button>
             <button class="chip" type="button" data-sf-preset="22-23">22 → 23성</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title">② 조건과 이벤트</div>
-          <label class="switch"><input type="checkbox" id="sfStarCatch" checked><span>스타캐치 상시 적용 <small>2026-07-30 스타캐치가 삭제되고 성공 확률 5% 상향이 상시 적용됩니다. 끄면 삭제 전 ‘스타캐치 없이’ 확률로 비교합니다.</small></span></label>
-          <label class="switch"><input type="checkbox" id="sfGuard15"><span>파괴방지 15 → 16성 <small>기본 비용의 200%를 더 내고 파괴를 막습니다(할인 미적용).</small></span></label>
-          <label class="switch"><input type="checkbox" id="sfGuard16"><span>파괴방지 16 → 17성</span></label>
-          <label class="switch"><input type="checkbox" id="sfGuard17"><span>파괴방지 17 → 18성</span></label>
-          <div class="field-grid" style="margin-top:8px;">
+          <div class="card-title">② 스타포스 이벤트</div>
+          <div class="radio-list" id="sfEventList" role="radiogroup" aria-label="스타포스 이벤트"></div>
+          <div class="field-grid" style="margin-top:10px;">
             <div class="field-col">
               <label for="sfMvp">MVP 할인</label>
               <select class="select" id="sfMvp">
@@ -2252,11 +2352,25 @@
               <div class="input-suffix"><input class="input js-rate" id="sfRate" type="number" min="0" step="50" inputmode="numeric"><span>원</span></div>
             </div>
           </div>
-          <label class="switch"><input type="checkbox" id="sfPc"><span>PC방 5% 할인</span></label>
-          <label class="switch"><input type="checkbox" id="sfDiscount30"><span>썬데이 · 강화 비용 30% 할인</span></label>
-          <label class="switch"><input type="checkbox" id="sfEvent100"><span>5 · 10 · 15성 100% 성공 이벤트 <small>2025년 7월 이후 시행되지 않은 이벤트입니다. 비교용으로만 켜세요.</small></span></label>
-          <label class="switch"><input type="checkbox" id="sfShining"><span>샤이닝 스타포스(샤타포스) <small>비용 30% 할인 + 21성 이하 파괴 확률 30% 감소 + 흔적 복구 20% 할인을 한 번에 적용합니다.</small></span></label>
-          <p class="note note-block">MVP·PC방 할인은 17성 이하 강화에만 적용되고, 파괴방지 추가 비용에는 할인이 붙지 않습니다.</p>
+          <label class="switch"><input type="checkbox" id="sfPc"><span>PC방 5% 할인 <small>17성 이하 강화 비용에만 적용됩니다.</small></span></label>
+          <label class="switch"><input type="checkbox" id="sfStarCatch" checked><span>스타캐치 상시 적용 <small>스타캐치가 삭제되고 성공 확률 5%가 상시 올라간 현행 확률입니다. 끄면 삭제 전 확률로 비교합니다.</small></span></label>
+        </div>
+
+        <div class="card">
+          <div class="card-title">③ 파괴방지 <span class="hint">15 · 16 · 17성</span></div>
+          <div class="preset-row" id="sfGuardRow" role="group" aria-label="파괴방지">
+            <button class="chip" type="button" data-sf-guard="15">15성</button>
+            <button class="chip" type="button" data-sf-guard="16">16성</button>
+            <button class="chip" type="button" data-sf-guard="17">17성</button>
+          </div>
+          <p class="note note-block">파괴방지는 기본 비용의 200%를 더 내고 파괴를 막습니다. 100% 성공 구간에는 적용되지 않습니다.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">④ 흔적 복구 <span class="hint">15 ~ 22성</span></div>
+          <label class="switch"><input type="checkbox" id="sfAutoRestore" checked><span>흔적 복구 최적화 <small>복구 비용과 12성부터 다시 올리는 기대 비용을 비교해 유리한 구간만 자동으로 복구합니다.</small></span></label>
+          <div class="preset-row" id="sfRestoreStars" role="group" aria-label="흔적 복구 구간"></div>
+          <p class="note note-block" id="sfRestoreHint">파괴되면 흔적 복구를 하지 않는 경우 스페어 1개 값과 12성부터 다시 올리는 비용이 듭니다. 스페어 시세가 0이면 12성부터 다시 오르는 강화비용만 반영됩니다.</p>
         </div>
       </div>
 
@@ -2265,18 +2379,30 @@
           <div class="card-title">기대값</div>
           <div class="result-box">
             <div class="result-main">
-              <span class="label" id="sfCostLabel">0 → 17성 기대 비용</span>
+              <span class="label" id="sfCostLabel">17 → 22성 기대 비용</span>
               <span class="value" id="sfCostEok">-</span>
               <span class="won" id="sfCostWon"></span>
             </div>
             <div class="kv-list">
+              <div class="kv"><span class="k" id="sfOptCostK">흔적 복구 최적화</span><span class="v" id="sfOptCost">-</span></div>
               <div class="kv"><span class="k">평균 강화 시도</span><span class="v" id="sfAttempts">-</span></div>
               <div class="kv"><span class="k">평균 파괴 횟수</span><span class="v" id="sfBooms">-</span></div>
               <div class="kv"><span class="k">파괴 없이 도달</span><span class="v" id="sfNoBoom">-</span></div>
               <div class="kv"><span class="k">파괴 복구 몫</span><span class="v" id="sfRecovery">-</span></div>
             </div>
           </div>
-          <p class="note note-block" id="sfNote">파괴되면 공식 흔적 복구표의 메소와 스페어 1~4개로 파괴 직전 성(최대 22성)으로 돌아간다고 가정합니다. 스페어 시세를 0으로 두면 복구 메소만 반영됩니다.</p>
+          <p class="note note-block" id="sfNote">메수라이브(mesu.live) 스타포스 시뮬레이터와 같은 확률표·비용식·복구 규칙을 쓰는 정확한 기대값입니다.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">흔적 복구 유무 비교 <span class="hint">구간별 · 최적화가 고른 구간</span></div>
+          <div class="table-scroll">
+            <table class="mini-table">
+              <thead><tr><th scope="col">파괴 성</th><th scope="col">복구 안 할 때</th><th scope="col">흔적 복구 비용</th><th scope="col">적용</th></tr></thead>
+              <tbody id="sfCompareBody"><tr><td colspan="4" class="note">값을 바꾸면 표가 갱신됩니다.</td></tr></tbody>
+            </table>
+          </div>
+          <p class="note note-block">‘복구 안 할 때’는 스페어 1개 값 + 12성부터 그 성까지 다시 올리는 기대 비용입니다. 흔적 복구 비용이 더 싼 구간은 자동으로 복구합니다.</p>
         </div>
 
         <div class="card">
@@ -2287,7 +2413,7 @@
               <tbody id="sfTableBody"><tr><td colspan="6" class="note">값을 바꾸면 표가 갱신됩니다.</td></tr></tbody>
             </table>
           </div>
-          <p class="note note-block">누적은 그 구간까지의 강화 비용·복구 비용 기대값 합계입니다. 23성 이상에서 파괴되면 22성으로 복구한 뒤 다시 올라오는 비용까지 포함합니다.</p>
+          <p class="note note-block">누적은 그 구간까지의 강화 비용·복구 비용 기대값 합계입니다. 파괴되면 설정에 따라 흔적 복구 또는 12성부터 다시 올립니다.</p>
         </div>
       </div>
     </div>
@@ -2305,7 +2431,7 @@
               <button class="btn" type="button" id="sfSimAuto">목표까지 자동</button>
               <button class="btn ghost" type="button" id="sfSimReset">초기화</button>
             </div>
-            <p class="note note-block">위 <b>[기대값 계산]</b> 탭의 장비·목표·이벤트·할인 설정을 그대로 씁니다. 설정을 바꾸면 시뮬레이터가 처음부터 다시 시작됩니다.</p>
+            <p class="note note-block">위 <b>[기대값 계산]</b> 탭의 장비·목표·이벤트·흔적 복구 설정을 그대로 씁니다. 설정을 바꾸면 시뮬레이터가 처음부터 다시 시작됩니다.</p>
           </div>
 
           <div class="card">
@@ -2824,6 +2950,730 @@
   <!-- ====================================================================
        탭 10 · 이용 가이드 & FAQ
        ==================================================================== -->
+  <section class="tab-panel" id="panel-field" role="tabpanel" aria-labelledby="tab-field" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">사냥터 효율</p>
+      <h2>사냥터 경험치 효율 계산기</h2>
+      <p class="lead">몬스터 경험치와 시간당 처치 수를 넣으면 시간당·하루 경험치와 다음 레벨까지 걸리는 시간을 계산합니다. 경험치 추가 획득(도핑·반지·버닝)도 반영됩니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>캐릭터 레벨</label>
+<select class="select" id="fieldLevel"></select>
+            </div>
+            <div class="field-col">
+              <label>현재 경험치 (%)</label>
+<input class="input" id="fieldPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+            </div>
+            <div class="field-col">
+              <label>몬스터 1마리 경험치</label>
+<input class="input" id="fieldMobExp" type="number" min="0" step="1" inputmode="decimal" value="350000">
+            </div>
+            <div class="field-col">
+              <label>시간당 처치 마릿수</label>
+<input class="input" id="fieldKill" type="number" min="0" step="100" inputmode="decimal" value="18000">
+            </div>
+            <div class="field-col">
+              <label>경험치 추가 획득 (%)</label>
+<div class="input-suffix"><input class="input" id="fieldBonus" type="number" min="0" step="1" inputmode="decimal" value="0"><span>%</span></div>
+            </div>
+            <div class="field-col">
+              <label>하루 사냥 시간</label>
+<div class="input-suffix"><input class="input" id="fieldHours" type="number" min="0" step="0.5" inputmode="decimal" value="2"><span>시간</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">시간당 경험치</span>
+              <span class="value" id="fieldGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">하루 경험치</span><span class="v" id="fieldDay">-</span></div>
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="fieldPct">-</span></div>
+              <div class="kv"><span class="k">다음 레벨까지</span><span class="v" id="fieldEta">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="fieldNote">실제 사냥에서는 젠 주기·이동·보스 등으로 차이가 납니다. 참고용으로만 쓰세요.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-expopt" role="tabpanel" aria-labelledby="tab-expopt" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">일일 루틴</p>
+      <h2>경험치 최적화 계산기</h2>
+      <p class="lead">하루 사냥 시간과 일일 콘텐츠 경험치를 합쳐 하루 획득량과 목표 레벨까지 걸리는 날짜를 계산합니다. 몬스터파크·에픽던전 경험치는 현재 레벨 기준 표에서 자동으로 가져옵니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>캐릭터 레벨</label>
+<select class="select" id="expoptLevel"></select>
+            </div>
+            <div class="field-col">
+              <label>현재 경험치 (%)</label>
+<input class="input" id="expoptPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+            </div>
+            <div class="field-col">
+              <label>시간당 사냥 경험치 (억)</label>
+<div class="input-suffix"><input class="input" id="expoptHourly" type="number" min="0" step="0.1" inputmode="decimal" value="0"><span>억</span></div>
+            </div>
+            <div class="field-col">
+              <label>하루 사냥 시간</label>
+<div class="input-suffix"><input class="input" id="expoptHours" type="number" min="0" step="0.5" inputmode="decimal" value="1.5"><span>시간</span></div>
+            </div>
+            <div class="field-col">
+              <label>몬스터파크 (회/일)</label>
+<div class="input-suffix"><input class="input" id="expoptMp" type="number" min="0" step="1" inputmode="decimal" value="2"><span>회</span></div>
+            </div>
+            <div class="field-col">
+              <label>에픽던전 (회/일)</label>
+<div class="input-suffix"><input class="input" id="expoptEpic" type="number" min="0" step="1" inputmode="decimal" value="1"><span>회</span></div>
+            </div>
+            <div class="field-col">
+              <label>일일 퀘스트·기타 (억/일)</label>
+<div class="input-suffix"><input class="input" id="expoptDaily" type="number" min="0" step="0.1" inputmode="decimal" value="0"><span>억</span></div>
+            </div>
+            <div class="field-col">
+              <label>목표 레벨</label>
+<select class="select" id="expoptTarget"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">하루 총 경험치</span>
+              <span class="value" id="expoptGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">다음 레벨까지</span><span class="v" id="expoptNext">-</span></div>
+              <div class="kv"><span class="k">목표까지</span><span class="v" id="expoptGoal">-</span></div>
+              <div class="kv"><span class="k">사냥만 할 때</span><span class="v" id="expoptHuntOnly">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="expoptNote">몬스터파크는 현재 레벨의 추천 지역 1회, 에픽던전은 입장 가능한 가장 높은 던전 1회 기준입니다.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-mp" role="tabpanel" aria-labelledby="tab-mp" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">주간 콘텐츠</p>
+      <h2>몬스터파크 경험치 계산기</h2>
+      <p class="lead">지역별 1회 경험치(평일·일요일 1.5배·스페셜 썬데이 4배)를 반영해 이용 횟수만큼의 경험치와 도달 레벨을 계산합니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>캐릭터 레벨</label>
+<select class="select" id="mpLevel"></select>
+            </div>
+            <div class="field-col">
+              <label>현재 경험치 (%)</label>
+<input class="input" id="mpPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+            </div>
+            <div class="field-col">
+              <label>지역</label>
+<select class="select" id="mpRegion"></select>
+            </div>
+            <div class="field-col">
+              <label>구분</label>
+<select class="select" id="mpKind"><option value="normal">평일</option><option value="sunday">일요일 (1.5배)</option><option value="special">스페셜 썬데이 (4배)</option></select>
+            </div>
+            <div class="field-col">
+              <label>이용 횟수</label>
+<div class="input-suffix"><input class="input" id="mpCount" type="number" min="0" step="1" inputmode="decimal" value="1"><span>회</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">획득 경험치</span>
+              <span class="value" id="mpGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="mpPct">-</span></div>
+              <div class="kv"><span class="k">도달 레벨</span><span class="v" id="mpReach">-</span></div>
+              <div class="kv"><span class="k">주간 14회 기준</span><span class="v" id="mpWeek">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="mpNote">몬스터파크 경험치는 지역별로 고정이며 캐릭터 레벨과 무관합니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">지역별 1회 경험치 <span class="hint">평일 기준</span></div>
+          <div class="table-scroll">
+            <table class="mini-table">
+              <thead><tr><th scope="col">지역</th><th scope="col">입장 레벨</th><th scope="col">1회</th><th scope="col">일요일</th></tr></thead>
+              <tbody id="mpTableBody"><tr><td colspan="4" class="note">-</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-epic" role="tabpanel" aria-labelledby="tab-epic" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">일일 콘텐츠</p>
+      <h2>에픽던전 경험치 계산기</h2>
+      <p class="lead">하이마운틴·앵글러컴퍼니·악몽선경·아우룸레기스의 1회 경험치를 레벨 구간별로 계산합니다. 4배·8배 입장권은 각각 5배·9배로 적용됩니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>캐릭터 레벨</label>
+<select class="select" id="epicLevel"></select>
+            </div>
+            <div class="field-col">
+              <label>현재 경험치 (%)</label>
+<input class="input" id="epicPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+            </div>
+            <div class="field-col">
+              <label>던전</label>
+<select class="select" id="epicDungeon"></select>
+            </div>
+            <div class="field-col">
+              <label>배율</label>
+<select class="select" id="epicMult"><option value="1">기본</option><option value="5">4배 (실제 5배)</option><option value="9">8배 (실제 9배)</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">획득 경험치</span>
+              <span class="value" id="epicGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="epicPct">-</span></div>
+              <div class="kv"><span class="k">도달 레벨</span><span class="v" id="epicReach">-</span></div>
+              <div class="kv"><span class="k">주간 7회 기준</span><span class="v" id="epicWeek">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="epicNote">에픽던전은 260레벨부터 입장할 수 있고, 던전마다 최소 레벨이 다릅니다.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-berry" role="tabpanel" aria-labelledby="tab-berry" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">이벤트 콘텐츠</p>
+      <h2>딸기 농장 경험치 계산기</h2>
+      <p class="lead">황금 딸기·블루 베리·메카 베리·크림슨 메카 베리 농장의 1회 경험치를 레벨별로 계산합니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>캐릭터 레벨</label>
+<select class="select" id="berryLevel"></select>
+            </div>
+            <div class="field-col">
+              <label>현재 경험치 (%)</label>
+<input class="input" id="berryPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+            </div>
+            <div class="field-col">
+              <label>농장</label>
+<select class="select" id="berryFarm"></select>
+            </div>
+            <div class="field-col">
+              <label>이용 횟수</label>
+<div class="input-suffix"><input class="input" id="berryCount" type="number" min="0" step="1" inputmode="decimal" value="1"><span>회</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">획득 경험치</span>
+              <span class="value" id="berryGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="berryPct">-</span></div>
+              <div class="kv"><span class="k">도달 레벨</span><span class="v" id="berryReach">-</span></div>
+              <div class="kv"><span class="k">1회 기준</span><span class="v" id="berryOne">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="berryNote">농장별 입장 가능 레벨이 다릅니다(황금 딸기 101~259, 블루 베리 260~299, 메카·크림슨 280~299).</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-coupon" role="tabpanel" aria-labelledby="tab-coupon" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">성장 아이템</p>
+      <h2>EXP 쿠폰 계산기</h2>
+      <p class="lead">EXP 쿠폰·상급 EXP 쿠폰·퍼스널 EXP 쿠폰의 개수별 경험치를 레벨에 맞춰 계산합니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>캐릭터 레벨</label>
+<select class="select" id="couponLevel"></select>
+            </div>
+            <div class="field-col">
+              <label>현재 경험치 (%)</label>
+<input class="input" id="couponPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+            </div>
+            <div class="field-col">
+              <label>쿠폰 종류</label>
+<select class="select" id="couponType"></select>
+            </div>
+            <div class="field-col">
+              <label>사용 개수</label>
+<div class="input-suffix"><input class="input" id="couponCount" type="number" min="0" step="1" inputmode="decimal" value="10"><span>개</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">획득 경험치</span>
+              <span class="value" id="couponGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="couponPct">-</span></div>
+              <div class="kv"><span class="k">도달 레벨</span><span class="v" id="couponReach">-</span></div>
+              <div class="kv"><span class="k">1개당</span><span class="v" id="couponOne">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="couponNote">상급·퍼스널 EXP 쿠폰은 260레벨부터 사용할 수 있습니다.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-elixir" role="tabpanel" aria-labelledby="tab-elixir" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">성장 아이템</p>
+      <h2>성장의 비약 계산기</h2>
+      <p class="lead">성장의 비약은 현재 레벨의 필요 경험치 1회분(상한 레벨까지만)을 줍니다. 200·250레벨 달성의 비약은 고정 경험치입니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>캐릭터 레벨</label>
+<select class="select" id="elixirLevel"></select>
+            </div>
+            <div class="field-col">
+              <label>현재 경험치 (%)</label>
+<input class="input" id="elixirPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+            </div>
+            <div class="field-col">
+              <label>비약 종류</label>
+<select class="select" id="elixirType"></select>
+            </div>
+            <div class="field-col">
+              <label>사용 개수</label>
+<div class="input-suffix"><input class="input" id="elixirCount" type="number" min="0" step="1" inputmode="decimal" value="1"><span>개</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">획득 경험치</span>
+              <span class="value" id="elixirGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="elixirPct">-</span></div>
+              <div class="kv"><span class="k">도달 레벨</span><span class="v" id="elixirReach">-</span></div>
+              <div class="kv"><span class="k">1개당</span><span class="v" id="elixirOne">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="elixirNote">익스트림 성장의 비약은 고정 5억 7,111만 경험치입니다.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-afk" role="tabpanel" aria-labelledby="tab-afk" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">성장 아이템</p>
+      <h2>잠수맵 경험치 계산기</h2>
+      <p class="lead">VIP 사우나·MVP 리조트에서 시간당 얻는 경험치를 레벨별로 계산합니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>캐릭터 레벨</label>
+<select class="select" id="afkLevel"></select>
+            </div>
+            <div class="field-col">
+              <label>현재 경험치 (%)</label>
+<input class="input" id="afkPct" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="0">
+            </div>
+            <div class="field-col">
+              <label>이용 맵</label>
+<select class="select" id="afkMap"></select>
+            </div>
+            <div class="field-col">
+              <label>이용 시간 (시간)</label>
+<div class="input-suffix"><input class="input" id="afkHours" type="number" min="0" step="0.5" inputmode="decimal" value="1"><span>시간</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">획득 경험치</span>
+              <span class="value" id="afkGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">현재 레벨 진행률</span><span class="v" id="afkPct">-</span></div>
+              <div class="kv"><span class="k">도달 레벨</span><span class="v" id="afkReach">-</span></div>
+              <div class="kv"><span class="k">시간당</span><span class="v" id="afkHour">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="afkNote">표는 레벨별 시간당 획득 경험치 기준입니다. 실제 획득은 맵·이벤트에 따라 달라질 수 있습니다.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-cube" role="tabpanel" aria-labelledby="tab-cube" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">잠재능력</p>
+      <h2>잠재능력 등급업 기대값 계산기</h2>
+      <p class="lead">재설정 방식별 등급 상승 확률과 등급 상승 보장(천장) 횟수를 반영해, 목표 등급까지 필요한 평균 재설정 횟수와 메소를 계산합니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>재설정 방식</label>
+<select class="select" id="cubeMethod"></select>
+            </div>
+            <div class="field-col">
+              <label>현재 등급</label>
+<select class="select" id="cubeFrom"><option value="0">레어</option><option value="1">에픽</option><option value="2">유니크</option></select>
+            </div>
+            <div class="field-col">
+              <label>목표 등급</label>
+<select class="select" id="cubeTo"><option value="1">에픽</option><option value="2">유니크</option><option value="3">레전드리</option></select>
+            </div>
+            <div class="field-col">
+              <label>장비 레벨</label>
+<select class="select" id="cubeLevel"><option value="0">160 ~ 199제</option><option value="1">200 ~ 249제</option><option value="2">250 ~ 300제</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">평균 재설정 횟수</span>
+              <span class="value" id="cubeGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">평균 메소</span><span class="v" id="cubeMeso">-</span></div>
+              <div class="kv"><span class="k">천장 도달 횟수</span><span class="v" id="cubeMax">-</span></div>
+              <div class="kv"><span class="k">천장 도달 메소</span><span class="v" id="cubeMaxMeso">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="cubeNote">메소 재설정은 160~199제 425만 · 200~249제 450만 · 250~300제 500만 메소/회 기준입니다. 큐브는 횟수만 계산합니다(가격 입력 없음).</p>
+        </div>
+        <div class="card">
+          <div class="card-title">등급 상승 확률 <span class="hint">재설정 방식별</span></div>
+          <div class="table-scroll">
+            <table class="mini-table">
+              <thead><tr><th scope="col">방식</th><th scope="col">레어→에픽</th><th scope="col">에픽→유니크</th><th scope="col">유니크→레전드리</th></tr></thead>
+              <tbody id="cubeTableBody"><tr><td colspan="4" class="note">-</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-craft" role="tabpanel" aria-labelledby="tab-craft" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">직작</p>
+      <h2>직작 비용 계산기</h2>
+      <p class="lead">아이템 구매가·스타포스 기대 비용·잠재능력 등급업 기대 메소·주흔작 비용을 합쳐 직접 만드는 총비용을 계산합니다. 스타포스는 현행 확률·기본 조건(이벤트 없음, MVP 없음) 기준입니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>장비 레벨</label>
+<select class="select" id="craftLevel"><option value="160">160제</option><option value="200">200제</option><option value="250">250제</option></select>
+            </div>
+            <div class="field-col">
+              <label>현재 성</label>
+<div class="input-suffix"><input class="input" id="craftStart" type="number" min="0" step="1" inputmode="decimal" value="0"><span>성</span></div>
+            </div>
+            <div class="field-col">
+              <label>목표 성</label>
+<div class="input-suffix"><input class="input" id="craftTarget" type="number" min="0" step="1" inputmode="decimal" value="22"><span>성</span></div>
+            </div>
+            <div class="field-col">
+              <label>큐브 목표 등급</label>
+<select class="select" id="craftCube"><option value="0">안 함</option><option value="1">에픽</option><option value="2">유니크</option><option value="3">레전드리</option></select>
+            </div>
+            <div class="field-col">
+              <label>아이템 구매가 (억)</label>
+<div class="input-suffix"><input class="input" id="craftBuy" type="number" min="0" step="0.5" inputmode="decimal" value="0"><span>억</span></div>
+            </div>
+            <div class="field-col">
+              <label>주흔작·기타 (억)</label>
+<div class="input-suffix"><input class="input" id="craftEtc" type="number" min="0" step="0.5" inputmode="decimal" value="0"><span>억</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">총 예상 비용</span>
+              <span class="value" id="craftGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">스타포스 기대값</span><span class="v" id="craftSf">-</span></div>
+              <div class="kv"><span class="k">큐브 기대값</span><span class="v" id="craftCubeCost">-</span></div>
+              <div class="kv"><span class="k">아이템·기타</span><span class="v" id="craftOther">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="craftNote">경매장에서 완성품을 사는 것과 비교해 보세요. 스타포스 세부 조건은 [스타포스 기댓값] 탭에서 조정할 수 있습니다.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-dist" role="tabpanel" aria-labelledby="tab-dist" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">보스 수익</p>
+      <h2>분배금 계산기</h2>
+      <p class="lead">보스 결정석 가격을 파티 인원으로 나눈 1인 몫과, 판매 수수료를 뺀 실수령액을 계산합니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label>보스</label>
+<select class="select" id="distBoss"></select>
+            </div>
+            <div class="field-col">
+              <label>난이도</label>
+<select class="select" id="distDiff"></select>
+            </div>
+            <div class="field-col">
+              <label>파티 인원</label>
+<select class="select" id="distParty"><option value="1">1인 (솔로)</option><option value="2">2인</option><option value="3">3인</option><option value="4">4인</option><option value="5">5인</option><option value="6">6인</option></select>
+            </div>
+            <div class="field-col">
+              <label>판매 수수료</label>
+<select class="select" id="distFee"><option value="0">없음 (결정석)</option><option value="3">3% (MVP·PC방)</option><option value="5">5% (경매장)</option></select>
+            </div>
+            <div class="field-col">
+              <label>억당 시세</label>
+<div class="input-suffix"><input class="input js-rate" id="distRate" type="number" min="0" step="50" inputmode="numeric"><span>원</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">1인 몫</span>
+              <span class="value" id="distGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">결정석 가격</span><span class="v" id="distPrice">-</span></div>
+              <div class="kv"><span class="k">수수료 반영</span><span class="v" id="distNet">-</span></div>
+              <div class="kv"><span class="k">원화 환산</span><span class="v" id="distWon">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="distNote">결정석은 콜렉터에게 팔면 수수료가 없습니다. 2026-10-22 조정가 기준입니다.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-picker" role="tabpanel" aria-labelledby="tab-picker" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">유틸</p>
+      <h2>이벤트 추첨기</h2>
+      <p class="lead">길드 이벤트·경품 추첨에 쓰는 랜덤 뽑기입니다. 결과는 브라우저에서만 계산됩니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col" style="grid-column:1/-1;">
+              <label for="pickerNames">참가자 이름 (줄바꿈 또는 쉼표로 구분)</label>
+              <textarea class="input" id="pickerNames" rows="6" style="height:auto;padding:9px 11px;" placeholder="길드원1
+길드원2
+길드원3"></textarea>
+            </div>
+            <div class="field-col">
+              <label>뽑을 인원</label>
+<div class="input-suffix"><input class="input" id="pickerCount" type="number" min="0" step="1" inputmode="decimal" value="1"><span>명</span></div>
+            </div>
+          </div>
+          <div class="sim-btn-row" style="margin-top:10px;">
+            <button class="btn primary" type="button" id="pickerBtn">추첨</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">당첨자</span>
+              <span class="value" id="pickerGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">참가자 수</span><span class="v" id="pickerTotal">-</span></div>
+              <div class="kv"><span class="k">중복 제외</span><span class="v" id="pickerMode">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="pickerNote">추첨은 공정성을 보장하지 않는 재미용 도구입니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">결과</div>
+<div id="pickerResult" class="note" style="line-height:1.9;">참가자를 넣고 [추첨]을 눌러 주세요.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="tab-panel" id="panel-fortune" role="tabpanel" aria-labelledby="tab-fortune" tabindex="0" hidden>
+    <div class="price-head">
+      <p class="eyebrow">유틸</p>
+      <h2>메이플 운세</h2>
+      <p class="lead">닉네임과 날짜로 오늘의 메이플 운세를 봅니다. 같은 날 같은 닉네임은 항상 같은 결과가 나옵니다.</p>
+    </div>
+    <div class="tool-grid">
+      <div>
+        <div class="card">
+          <div class="card-title">입력</div>
+          <div class="field-grid">
+            <div class="field-col">
+              <label for="fortuneName">닉네임</label>
+              <input class="input" id="fortuneName" type="text" placeholder="닉네임" autocomplete="off">
+            </div>
+          </div>
+          <div class="sim-btn-row" style="margin-top:10px;">
+            <button class="btn primary" type="button" id="fortuneBtn">운세 보기</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-title">결과</div>
+          <div class="result-box">
+            <div class="result-main">
+              <span class="label">오늘의 한 줄</span>
+              <span class="value" id="fortuneGain">-</span>
+            </div>
+            <div class="kv-list">
+              <div class="kv"><span class="k">오늘의 사냥운</span><span class="v" id="fortuneHunt">-</span></div>
+              <div class="kv"><span class="k">오늘의 강화운</span><span class="v" id="fortuneStar">-</span></div>
+              <div class="kv"><span class="k">행운 아이템</span><span class="v" id="fortuneItem">-</span></div>
+            </div>
+          </div>
+          <p class="note note-block" id="fortuneNote">재미로 보는 운세입니다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">오늘의 운세</div>
+<div id="fortuneResult" class="note" style="line-height:1.9;">닉네임을 넣고 [운세 보기]를 눌러 주세요.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="tab-panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden>
     <div class="price-head">
       <p class="eyebrow">이용 가이드</p>
@@ -3033,13 +3883,26 @@
         <ul>
           <li><a href="#calc" data-tab-link="calc">보스 수익 계산기</a></li>
           <li><a href="#price" data-tab-link="price">결정석 가격표</a></li>
-          <li><a href="#hunt" data-tab-link="hunt">재획 수익 계산기</a></li>
           <li><a href="#weekly" data-tab-link="weekly">주보캐 효율</a></li>
-          <li><a href="#starforce" data-tab-link="starforce">스타포스 기댓값</a></li>
-          <li><a href="#exp" data-tab-link="exp">경험치 계산기</a></li>
+          <li><a href="#hunt" data-tab-link="hunt">재획 수익 계산기</a></li>
           <li><a href="#mvp" data-tab-link="mvp">MVP작 계산기</a></li>
+          <li><a href="#dist" data-tab-link="dist">분배금 계산기</a></li>
+          <li><a href="#starforce" data-tab-link="starforce">스타포스 기댓값</a></li>
+          <li><a href="#cube" data-tab-link="cube">잠재능력(큐브) 기대값</a></li>
+          <li><a href="#craft" data-tab-link="craft">직작 비용 계산기</a></li>
+          <li><a href="#exp" data-tab-link="exp">경험치 계산기</a></li>
+          <li><a href="#field" data-tab-link="field">사냥터 효율</a></li>
+          <li><a href="#expopt" data-tab-link="expopt">경험치 최적화</a></li>
+          <li><a href="#mp" data-tab-link="mp">몬스터파크 경험치</a></li>
+          <li><a href="#epic" data-tab-link="epic">에픽던전 경험치</a></li>
+          <li><a href="#berry" data-tab-link="berry">딸기 농장</a></li>
+          <li><a href="#coupon" data-tab-link="coupon">EXP 쿠폰</a></li>
+          <li><a href="#elixir" data-tab-link="elixir">성장의 비약</a></li>
+          <li><a href="#afk" data-tab-link="afk">잠수맵</a></li>
           <li><a href="#huntlive" data-tab-link="huntlive">실시간 사냥 측정</a></li>
           <li><a href="#bosstimer" data-tab-link="bosstimer">대적자 자동 패링</a></li>
+          <li><a href="#picker" data-tab-link="picker">이벤트 추첨기</a></li>
+          <li><a href="#fortune" data-tab-link="fortune">메이플 운세</a></li>
           <li><a href="#guide" data-tab-link="guide">이용 가이드 &amp; FAQ</a></li>
           <li><a href="#privacy" data-tab-link="guide">개인정보 처리방침</a></li>
         </ul>
@@ -3632,22 +4495,64 @@ function showToast(msg) {
   toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
 }
 
-/* ------------------------------------------------------------ 탭 */
-const TABS = ["calc", "price", "hunt", "weekly", "starforce", "exp", "mvp", "huntlive", "bosstimer", "guide"];
+/* ------------------------------------------------------------ 탭 (카테고리 + 하위 탭) */
+const TAB_GROUPS = [
+  { key: "money", label: "수익", tabs: [["calc", "보스 수익"], ["price", "결정석 가격표"], ["weekly", "주보캐 효율"], ["hunt", "재획 수익"], ["mvp", "MVP작"], ["dist", "분배금 계산기"]] },
+  { key: "star", label: "스타포스", tabs: [["starforce", "스타포스 기댓값"], ["cube", "잠재능력(큐브)"], ["craft", "직작 비용"]] },
+  { key: "exp", label: "경험치", tabs: [["exp", "경험치 계산"], ["field", "사냥터 효율"], ["expopt", "경험치 최적화"], ["mp", "몬스터파크"], ["epic", "에픽던전"], ["berry", "딸기 농장"], ["coupon", "EXP 쿠폰"], ["elixir", "성장의 비약"], ["afk", "잠수맵"]] },
+  { key: "util", label: "유틸", tabs: [["huntlive", "실시간 측정"], ["bosstimer", "자동 패링"], ["picker", "이벤트 추첨기"], ["fortune", "메이플 운세"]] },
+  { key: "guide", label: "가이드", tabs: [["guide", "가이드 & FAQ"]] }
+];
+const TAB_LABELS = {};
+const TABS = [];
+TAB_GROUPS.forEach(function (g) {
+  g.tabs.forEach(function (t) { if (TABS.indexOf(t[0]) === -1) { TABS.push(t[0]); TAB_LABELS[t[0]] = t[1]; } });
+});
+function tabGroupOf(name) {
+  for (let i = 0; i < TAB_GROUPS.length; i++) {
+    if (TAB_GROUPS[i].tabs.some(function (t) { return t[0] === name; })) return TAB_GROUPS[i];
+  }
+  return TAB_GROUPS[0];
+}
+let subNavKey = "";
+function buildSubNav(group, active) {
+  const box = $("subNav");
+  if (!box) return;
+  const key = group.key + "|" + active;
+  if (subNavKey !== key) {
+    subNavKey = key;
+    box.innerHTML = group.tabs.map(function (t) {
+      return '<button class="sub-tab" type="button" role="tab" data-tab-link="' + t[0] + '" aria-selected="' +
+        (t[0] === active ? "true" : "false") + '" data-tab="' + t[0] + '">' + t[1] + "</button>";
+    }).join("");
+  }
+  Array.prototype.slice.call(box.querySelectorAll("[data-tab]")).forEach(function (b) {
+    b.setAttribute("aria-selected", b.getAttribute("data-tab") === active ? "true" : "false");
+  });
+  const navItems = Array.prototype.slice.call(document.querySelectorAll(".nav-item"));
+  navItems.forEach(function (item) {
+    item.classList.toggle("active", item.getAttribute("data-group") === group.key);
+  });
+}
+function closeNav() {
+  Array.prototype.slice.call(document.querySelectorAll(".nav-item.open")).forEach(function (i) { i.classList.remove("open"); });
+  const bar = $("navBar");
+  if (bar) bar.classList.remove("open");
+  const tg = $("navToggle");
+  if (tg) { tg.setAttribute("aria-expanded", "false"); tg.setAttribute("aria-label", "메뉴 열기"); }
+  Array.prototype.slice.call(document.querySelectorAll(".nav-btn")).forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+}
 function setTab(name, opts) {
   if (TABS.indexOf(name) === -1) name = "calc";
   TABS.forEach(function (t) {
-    const tab = $("tab-" + t);
     const panel = $("panel-" + t);
-    const on = t === name;
-    if (tab) {
-      tab.setAttribute("aria-selected", on ? "true" : "false");
-      tab.tabIndex = on ? 0 : -1;
-    }
-    if (panel) panel.hidden = !on;
+    if (panel) panel.hidden = t !== name;
   });
+  buildSubNav(tabGroupOf(name), name);
+  closeNav();
   if (name === "price") applyPriceFilter();
   if (name === "hunt" || name === "weekly" || name === "starforce" || name === "exp" || name === "mvp" || name === "huntlive" || name === "bosstimer") renderTools();
+  if (typeof renderCalcTools === "function") renderCalcTools(name);
   if (name !== "bosstimer" && typeof bossTimerBlur === "function") bossTimerBlur();
   if (!opts || opts.scroll !== false) window.scrollTo({ top: 0, behavior: "smooth" });
   if (opts && opts.hash) {
@@ -4571,196 +5476,356 @@ function renderWeekly() {
 }
 
 /* ---------------------------------------------------------- 스타포스 기대값 */
-/* 2025-03-20 개편 공시 확률표. 0 ~ 14성은 실패 시 하락 없음, 15성부터 파괴. */
-const SF_BASE = [
-  { s: 95, d: 0 }, { s: 90, d: 0 }, { s: 85, d: 0 }, { s: 85, d: 0 }, { s: 80, d: 0 },
-  { s: 75, d: 0 }, { s: 70, d: 0 }, { s: 65, d: 0 }, { s: 60, d: 0 }, { s: 55, d: 0 },
-  { s: 50, d: 0 }, { s: 45, d: 0 }, { s: 40, d: 0 }, { s: 35, d: 0 }, { s: 30, d: 0 },
-  { s: 30, d: 2.1 }, { s: 30, d: 2.1 },
-  { s: 15, d: 6.8 }, { s: 15, d: 6.8 },
-  { s: 15, d: 8.5 },
-  { s: 30, d: 10.5 },
-  { s: 15, d: 12.75 },
-  { s: 15, d: 17 },
-  { s: 10, d: 18 }, { s: 10, d: 18 }, { s: 10, d: 18 },
-  { s: 7, d: 18.6 }, { s: 5, d: 19 }, { s: 3, d: 19.4 }, { s: 1, d: 19.8 }
+/* KMS 현행 확률표 (스타캐치 삭제 · 성공확률 5% 상향 반영). [성공, 유지, 파괴] */
+const SF_PROB = [
+  [0.9975, 0.0025, 0], [0.945, 0.055, 0], [0.8925, 0.1075, 0], [0.8925, 0.1075, 0], [0.84, 0.16, 0],
+  [0.7875, 0.2125, 0], [0.735, 0.265, 0], [0.6825, 0.3175, 0], [0.63, 0.37, 0], [0.5775, 0.4225, 0],
+  [0.525, 0.475, 0], [0.4725, 0.5275, 0], [0.42, 0.58, 0], [0.3675, 0.6325, 0], [0.315, 0.685, 0],
+  [0.315, 0.66445, 0.02055], [0.315, 0.66445, 0.02055], [0.1575, 0.7751, 0.0674], [0.1575, 0.7751, 0.0674],
+  [0.1575, 0.75825, 0.08425], [0.315, 0.58225, 0.10275], [0.1575, 0.716125, 0.126375], [0.1575, 0.674, 0.1685],
+  [0.105, 0.716, 0.179], [0.105, 0.716, 0.179], [0.105, 0.716, 0.179], [0.0735, 0.7416, 0.1853],
+  [0.0525, 0.758, 0.1895], [0.0315, 0.7748, 0.1937], [0.0105, 0.7916, 0.1979]
 ];
-const SF_DIV = { 10: 571, 11: 314, 12: 214, 13: 157, 14: 107, 15: 200, 16: 200, 17: 150, 18: 70, 19: 45, 20: 200, 21: 125 };
-const SF_RECOVERY = {
-  15: { spare: 1, m: { 140: 1.49, 160: 2.22, 200: 4.33, 250: 8.46 } },
-  16: { spare: 1, m: { 140: 3.59, 160: 5.35, 200: 10.5, 250: 20.4 } },
-  17: { spare: 1, m: { 140: 6.06, 160: 9.04, 200: 17.7, 250: 34.5 } },
-  18: { spare: 1, m: { 140: 13.8, 160: 20.6, 200: 40.1, 250: 78.3 } },
-  19: { spare: 2, m: { 140: 22.8, 160: 34.1, 200: 66.5, 250: 130 } },
-  20: { spare: 2, m: { 140: 40.2, 160: 60, 200: 118, 250: 229 } },
-  21: { spare: 3, m: { 140: 50.5, 160: 75.4, 200: 148, 250: 288 } },
-  22: { spare: 4, m: { 140: 82.9, 160: 124, 200: 242, 250: 473 } }
+/* 스타캐치 삭제 전(성공 확률 5% 상향 전) 확률표 — 비교용 */
+const SF_PROB_RAW = [
+  [0.95, 0.05, 0], [0.9, 0.1, 0], [0.85, 0.15, 0], [0.85, 0.15, 0], [0.8, 0.2, 0],
+  [0.75, 0.25, 0], [0.7, 0.3, 0], [0.65, 0.35, 0], [0.6, 0.4, 0], [0.55, 0.45, 0],
+  [0.5, 0.5, 0], [0.45, 0.55, 0], [0.4, 0.6, 0], [0.35, 0.65, 0], [0.3, 0.7, 0],
+  [0.3, 0.679, 0.021], [0.3, 0.679, 0.021], [0.15, 0.782, 0.068], [0.15, 0.782, 0.068],
+  [0.15, 0.765, 0.085], [0.3, 0.595, 0.105], [0.15, 0.7225, 0.1275], [0.15, 0.68, 0.17],
+  [0.1, 0.72, 0.18], [0.1, 0.72, 0.18], [0.1, 0.72, 0.18], [0.07, 0.744, 0.186],
+  [0.05, 0.76, 0.19], [0.03, 0.776, 0.194], [0.01, 0.792, 0.198]
+];
+const SF_DIV = { 10: 571, 11: 314, 12: 214, 13: 157, 14: 107, 17: 150, 18: 70, 19: 45, 21: 125 };
+/* 흔적 복구: [필요 스페어, 메소(억)] — 강화비용 공시표와 같은 기준 */
+const SF_RESTORE = {
+  130: { 15: [1, 1.19], 16: [1, 2.87], 17: [1, 4.85], 18: [1, 11.03], 19: [2, 18.27] },
+  135: { 15: [1, 1.33], 16: [1, 3.21], 17: [1, 5.42], 18: [1, 12.31], 19: [2, 20.43] },
+  140: { 15: [1, 1.48], 16: [1, 3.58], 17: [1, 6.05], 18: [1, 13.74], 19: [2, 22.79], 20: [2, 40.15], 21: [3, 50.45], 22: [4, 82.9] },
+  145: { 15: [1, 1.65], 16: [1, 3.98], 17: [1, 6.71], 18: [1, 15.28], 19: [2, 25.4], 20: [2, 44.5], 21: [3, 56.05], 22: [4, 92.25] },
+  150: { 15: [1, 1.83], 16: [1, 4.41], 17: [1, 7.45], 18: [1, 16.89], 19: [2, 28.03], 20: [2, 49.44], 21: [3, 62.24], 22: [4, 101.79] },
+  160: { 15: [1, 2.22], 16: [1, 5.35], 17: [1, 9.03], 18: [1, 20.5], 19: [2, 34.02], 20: [2, 59.93], 21: [3, 75.31], 22: [4, 123.74] },
+  200: { 15: [1, 4.33], 16: [1, 10.44], 17: [1, 17.64], 18: [1, 40.05], 19: [2, 66.44], 20: [2, 117.06], 21: [3, 147.09], 22: [4, 241.68] },
+  250: { 15: [1, 8.46], 16: [1, 20.39], 17: [1, 34.46], 18: [1, 78.21], 19: [2, 129.77], 20: [2, 228.63], 21: [3, 287.28], 22: [4, 472.04] }
 };
-
-function sfRates(star, starCatch) {
-  const b = SF_BASE[star];
-  if (!b) return { s: 0, f: 1, d: 0 };
-  const s0 = b.s, d0 = b.d, f0 = 100 - s0 - d0;
-  if (!starCatch) return { s: s0 / 100, f: f0 / 100, d: d0 / 100 };
-  const s1 = Math.min(100, s0 * 1.05);
-  const gain = s1 - s0;
-  const rest = f0 + d0;
-  const dCut = rest > 0 ? gain * (d0 / rest) : 0;
-  const d1 = Math.max(0, d0 - dCut);
-  const f1 = Math.max(0, f0 - (gain - dCut));
-  return { s: s1 / 100, f: f1 / 100, d: d1 / 100 };
+const SF_LEVELS = [130, 135, 140, 145, 150, 160, 200, 250];
+const SF_RESTORE_STARS = [15, 16, 17, 18, 19, 20, 21, 22];
+const SF_GUARD_STARS = [15, 16, 17];
+/* 스타포스 이벤트 */
+const SF_EVENTS = [
+  { key: "none", label: "없음", short: "없음" },
+  { key: "oneplus", label: "10성 이하 1+1", short: "1+1" },
+  { key: "disc30", label: "비용 30% 할인 (샤타포스)", short: "30% 할인" },
+  { key: "restore20", label: "흔적 복구 비용 중 메소 20% 할인", short: "복구 20%" },
+  { key: "guaranteed", label: "5·10·15성 성공 확률 100%", short: "100%" },
+  { key: "destroy30", label: "21성 이하 파괴 확률 30% 감소 (샤타포스)", short: "파괴 -30%" },
+  { key: "shining", label: "샤이닝 스타포스", short: "샤이닝" },
+  { key: "shining20", label: "샤이닝 스타포스 (+흔적 복구 20% 할인)", short: "샤이닝+복구" },
+  { key: "shining100", label: "샤이닝 스타포스 (+5·10·15성 100%)", short: "샤이닝+100%" }
+];
+const SF_EVENT_FLAGS = {
+  oneplus: { oneplus: true },
+  disc30: { disc30: true },
+  restore20: { restore20: true },
+  guaranteed: { guaranteed: true },
+  destroy30: { destroy30: true },
+  shining: { disc30: true, destroy30: true },
+  shining20: { disc30: true, destroy30: true, restore20: true },
+  shining100: { disc30: true, destroy30: true, guaranteed: true }
+};
+function sfEventLabel(key) {
+  for (let i = 0; i < SF_EVENTS.length; i++) if (SF_EVENTS[i].key === key) return SF_EVENTS[i].label;
+  return "없음";
 }
-function sfBaseCost(level, star) {
-  const L = Math.max(0, Math.floor((Number(level) || 0) / 10) * 10);
-  const L3 = Math.pow(L, 3);
-  let raw;
-  if (star <= 9) raw = 1000 + L3 * (star + 1) / 25;
-  else raw = 1000 + L3 * Math.pow(star + 1, 2.7) / (SF_DIV[star] || 200);
-  return Math.round(raw / 10) * 10;
+function sfFlags(ev) {
+  const f = SF_EVENT_FLAGS[ev] || {};
+  return {
+    ev: ev || "none", oneplus: !!f.oneplus, disc30: !!f.disc30, destroy30: !!f.destroy30,
+    guaranteed: !!f.guaranteed, restore20: !!f.restore20
+  };
 }
-function sfRecovery(level, star) {
-  const s = Math.min(star, 22);
-  const rec = SF_RECOVERY[s];
-  if (!rec) return { meso: 0, spare: 0 };
-  const L = Math.max(0, Math.floor((Number(level) || 0) / 10) * 10);
-  const keys = [140, 160, 200, 250];
-  let eok;
-  if (rec.m[L] != null) eok = rec.m[L];
-  else if (L <= keys[0]) eok = rec.m[keys[0]];
-  else if (L >= keys[keys.length - 1]) eok = rec.m[keys[keys.length - 1]];
-  else {
-    let a = keys[0], b = keys[keys.length - 1];
-    for (let i = 0; i < keys.length - 1; i++) {
-      if (L >= keys[i] && L <= keys[i + 1]) { a = keys[i]; b = keys[i + 1]; break; }
-    }
-    eok = rec.m[a] + (rec.m[b] - rec.m[a]) * ((L - a) / (b - a));
-  }
-  return { meso: eok * TOOL_EOK, spare: rec.spare };
-}
-/* n×n 선형연립방정식, 우변 3개 동시 풀이 (가우스-조던) */
-function sfSolve(A, b, n) {
-  for (let i = 0; i < n; i++) {
-    let piv = i;
-    for (let r = i + 1; r < n; r++) if (Math.abs(A[r][i]) > Math.abs(A[piv][i])) piv = r;
-    if (piv !== i) {
-      const t = A[i]; A[i] = A[piv]; A[piv] = t;
-      const tb = b[i]; b[i] = b[piv]; b[piv] = tb;
-    }
-    const diag = A[i][i];
-    if (Math.abs(diag) < 1e-12) continue;
-    for (let c = i; c < n; c++) A[i][c] /= diag;
-    for (let k = 0; k < 3; k++) b[i][k] /= diag;
-    for (let r = 0; r < n; r++) {
-      if (r === i) continue;
-      const fac = A[r][i];
-      if (!fac) continue;
-      for (let c = i; c < n; c++) A[r][c] -= fac * A[i][c];
-      for (let k = 0; k < 3; k++) b[r][k] -= fac * b[i][k];
+/* 장비 레벨별 1회 강화 기본 비용 (메소) */
+function sfBaseCosts(level) {
+  const L = Number(level) || 160, L3 = Math.pow(L, 3), out = [];
+  for (let s = 0; s < 30; s++) {
+    if (s <= 9) out.push(100 * Math.round((1000 + L3 * (s + 1) / 36) / 100));
+    else {
+      const n = L3 * Math.pow(s + 1, 2.7);
+      out.push(1000 + 100 * Math.round((n / (SF_DIV[s] || 200)) / 100));
     }
   }
-  return b;
+  return out;
+}
+/* 이벤트·스타캐치·파괴방지를 반영한 [성공, 유지, 파괴] */
+function sfProbAt(star, flags, starCatch, guardStars) {
+  const row = starCatch === false ? SF_PROB_RAW[star] : SF_PROB[star];
+  if (!row) return { p: 0, m: 1, d: 0 };
+  let p = row[0], m = row[1], d = row[2];
+  if (flags.destroy30 && d > 0 && star <= 21) { const cut = d * 0.3; d -= cut; m += cut; }
+  if (flags.guaranteed && (star === 5 || star === 10 || star === 15)) { p = 1; m = 0; d = 0; }
+  if (guardStars && guardStars[star] && d > 0) { m += d; d = 0; }
+  return { p: p, m: m, d: d };
+}
+function sfRestoreCost(level, star, spareMeso, flags) {
+  const tab = SF_RESTORE[level];
+  if (!tab || !tab[star]) return null;
+  const sp = tab[star][0], meso = Math.round(tab[star][1] * TOOL_EOK * (flags.restore20 ? 0.8 : 1));
+  if (sp <= 0 || meso <= 0) return null;
+  return sp * spareMeso + meso;
+}
+/* 한 번 강화에 드는 비용 */
+function sfAttemptCost(o, star, base, guarded, guaranteed) {
+  let cost = base[star];
+  const flags = o.flags || sfFlags(o.event);
+  const mvp = Math.max(0, Number(o.mvp) || 0), pc = o.pc ? 5 : 0;
+  if (star <= 16) cost *= (1 - (mvp + pc) / 100);
+  if (flags.disc30) cost *= 0.7;
+  if (guarded && !guaranteed) cost += base[star] * 2;
+  return Math.round(cost);
+}
+/* 기대값: 파괴 시 12성(또는 흔적 복구 성)으로 되돌아가는 재귀를 닫힌 형태로 정확히 풉니다.
+   E[12]를 미지수 x로 두고 각 성의 기대값을 a + b·x 로 표현한 뒤 x를 구합니다. */
+function sfPolicy(o, restore) {
+  const level = o.level, start = o.start, target = o.target;
+  if (!o.flags) o = { level: o.level, start: o.start, target: o.target, spare: o.spare, starCatch: o.starCatch, guard: o.guard, mvp: o.mvp, pc: o.pc, flags: sfFlags(o.event) };
+  const base = sfBaseCosts(level);
+  const guardStars = {};
+  SF_GUARD_STARS.forEach(function (g) { guardStars[g] = !!(o.guard && o.guard[g]); });
+  const spareMeso = Math.max(0, Number(o.spare) || 0) * TOOL_EOK;
+  const restoreOn = restore || null;
+  const rows = [];
+  for (let st = 0; st < target; st++) {
+    const pr = sfProbAt(st, o.flags, o.starCatch !== false, guardStars);
+    const guaranteed = o.flags.guaranteed && (st === 5 || st === 10 || st === 15);
+    const guarded = !guaranteed && st >= 15 && st <= 17 && guardStars[st] && pr.d === 0;
+    const cost = sfAttemptCost(o, st, base, guarded, guaranteed);
+    const rcost = sfRestoreCost(level, st, spareMeso, o.flags);
+    rows.push({ star: st, p: pr.p, m: pr.m, d: pr.d, cost: cost, base: base[st],
+      guarded: guarded, guaranteed: guaranteed, restore: rcost });
+  }
+  const restart = 12;
+  const hasDestroy = rows.some(function (r) { return r.d > 0; });
+  /* 12성부터 목표-1성까지: E[i] = a[i] + b[i] * x   (x = E[12]) */
+  const A = [], B = [], A2 = [], B2 = [], A3 = [], B3 = [];
+  A[target] = 0; B[target] = 0; A2[target] = 0; B2[target] = 0; A3[target] = 0; B3[target] = 0;
+  for (let i = target - 1; i >= restart; i--) {
+    const r = rows[i];
+    const p = r.p;
+    if (p <= 0) { A[i] = Infinity; B[i] = 0; A2[i] = Infinity; B2[i] = 0; A3[i] = Infinity; B3[i] = 0; continue; }
+    const useRestore = !!(restoreOn && restoreOn[i] && r.restore != null);
+    if (r.d > 0) {
+      const recCost = useRestore ? r.restore : spareMeso;
+      /* 흔적 복구: 파괴되어도 같은 성으로 돌아오므로 1-m-d = p
+         복구 안 함: 파괴되면 12성으로 가므로 1-m = p+d */
+      const den = useRestore ? p : (p + r.d);
+      A[i] = (r.cost + p * A[i + 1] + r.d * recCost) / den;
+      B[i] = useRestore ? B[i + 1] : (p * B[i + 1] + r.d) / den;
+      A2[i] = (1 + p * A2[i + 1]) / den;
+      B2[i] = useRestore ? B2[i + 1] : (p * B2[i + 1] + r.d) / den;
+      A3[i] = (p * A3[i + 1] + r.d) / den;
+      B3[i] = useRestore ? B3[i + 1] : (p * B3[i + 1] + r.d) / den;
+    } else {
+      const den = p;
+      A[i] = r.cost / den + A[i + 1]; B[i] = B[i + 1];
+      A2[i] = 1 / den + A2[i + 1]; B2[i] = B2[i + 1];
+      A3[i] = A3[i + 1]; B3[i] = B3[i + 1];
+    }
+  }
+  let xCost = 0, xTries = 0, xBooms = 0;
+  if (hasDestroy && A[restart] != null) {
+    const den = 1 - B[restart];
+    xCost = Math.abs(den) < 1e-12 ? A[restart] : A[restart] / den;
+    xTries = Math.abs(1 - B2[restart]) < 1e-12 ? A2[restart] : A2[restart] / (1 - B2[restart]);
+    xBooms = Math.abs(1 - B3[restart]) < 1e-12 ? A3[restart] : A3[restart] / (1 - B3[restart]);
+  }
+  /* 성별 기대값 */
+  const E = {}, T = {}, K = {};
+  for (let i = restart; i < target; i++) {
+    if (A[i] == null) continue;
+    E[i] = A[i] + B[i] * xCost;
+    T[i] = A2[i] + B2[i] * xTries;
+    K[i] = A3[i] + B3[i] * xBooms;
+  }
+  /* 12성 미만에서 시작하는 경우(파괴는 15성부터라 단순 재귀) */
+  for (let i = Math.min(11, target - 1); i >= 0; i--) {
+    const r = rows[i];
+    const p = r.p || 1;
+    E[i] = r.cost / p + (E[i + 1] != null ? E[i + 1] : 0);
+    T[i] = 1 / p + (T[i + 1] != null ? T[i + 1] : 0);
+    K[i] = (K[i + 1] != null ? K[i + 1] : 0);
+  }
+  const res = { cost: 0, tries: 0, booms: 0, rows: rows, E: E };
+  if (E[start] != null) { res.cost = E[start]; res.tries = T[start]; res.booms = K[start]; }
+  return res;
+}
+/* 흔적 복구 최적화: 복구비용 < (스페어 + 12성부터 다시 올리는 기대비용) 인 구간을 자동 선택 */
+function sfOptimizeRestore(o) {
+  const noRestore = sfPolicy(o, null);
+  const spareMeso = Math.max(0, Number(o.spare) || 0) * TOOL_EOK;
+  const rec = {}, table = [];
+  SF_RESTORE_STARS.forEach(function (s) {
+    const rcost = sfRestoreCost(o.level, s, spareMeso, o.flags);
+    if (rcost == null) return;
+    /* 파괴 후 복구하지 않으면: 스페어 비용 + 12성에서 그 성까지 다시 올리는 기대 비용 */
+    let again = 0;
+    if (s > 12) {
+      const sub = { level: o.level, start: 12, target: s, spare: o.spare, starCatch: o.starCatch, guard: o.guard, mvp: o.mvp, pc: o.pc, flags: o.flags };
+      const p = sfPolicy(sub, null);
+      again = p.cost;
+    }
+    const total = spareMeso + again;
+    const pick = s < o.target && total > rcost;
+    rec[s] = pick;
+    table.push({ star: s, noRestore: total, restore: rcost, pick: pick });
+  });
+  return { restore: rec, table: table, base: noRestore };
 }
 function sfCompute(o) {
   const level = Number(o.level) || 160;
   const rate = Math.max(1, Number(o.rate) || 1);
-  let start = clampNum(o.start, 0, 29);
-  let target = clampNum(o.target, 1, 30);
+  let start = clampNum(Math.round(Number(o.start) || 0), 0, 29);
+  let target = clampNum(Math.round(Number(o.target) || 1), 1, 30);
   if (target <= start) target = Math.min(30, start + 1);
-  const mvp = Math.max(0, Number(o.mvp) || 0);
-  const pc = o.pc ? 5 : 0;
-  const discount = !!o.discount30 || !!o.shining;
-  const destroy30 = !!o.destroy30 || !!o.shining;
-  const spareMeso = Math.max(0, Number(o.spare) || 0) * TOOL_EOK;
-  const guard = { 15: !!o.guard15, 16: !!o.guard16, 17: !!o.guard17 };
-  const lo = Math.min(start, 22);
-  const n = target - lo;
-  const rows = [];
-  const A = [], b = [];
-  for (let i = 0; i < n; i++) {
-    const s = lo + i;
-    const r = sfRates(s, !!o.starCatch);
-    const ev100 = !!o.event100 && (s === 5 || s === 10 || s === 15);
-    const guarded = !ev100 && !!guard[s] && s >= 15 && s <= 17;
-    let p = r.s, f = r.f, d = r.d;
-    if (destroy30 && d > 0 && s <= 21) { const cut = d * 0.3; d -= cut; f += cut; }
-    if (guarded) { f += d; d = 0; }
-    if (ev100) { p = 1; f = 0; d = 0; }
-    const raw = sfBaseCost(level, s);
-    let cost = raw;
-    if (s <= 16) cost *= (1 - (mvp + pc) / 100);
-    if (discount) cost *= 0.7;
-    if (guarded) cost += raw * 2;
-    cost = Math.round(cost);
-    const rec = sfRecovery(level, s);
-    const recMeso = rec.meso * (o.shining ? 0.8 : 1) + rec.spare * spareMeso;
-    const row = new Array(n).fill(0);
-    row[i] += (1 - f);
-    if (i + 1 < n) row[i + 1] -= p;
-    if (d > 0) {
-      const ri = Math.min(s, 22) - lo;
-      if (ri >= 0 && ri < n) row[ri] -= d;
-    }
-    A.push(row);
-    b.push([1, d, cost + d * recMeso]);
-    rows.push({ star: s, p: p, f: f, d: d, cost: cost, raw: raw, guarded: guarded, ev100: ev100, rec: rec, recMeso: recMeso });
-  }
-  const sol = sfSolve(A, b, n);
-  const idx = start - lo;
-  const attempts = sol[idx][0], booms = sol[idx][1], costMeso = sol[idx][2];
-  let noBoom = 1;
-  rows.forEach(function (rw) {
-    const tot = rw.p + rw.d;
-    if (tot > 0) noBoom *= rw.p / tot;
-  });
-  let cum = 0;
-  rows.forEach(function (rw) {
-    rw.expAttempts = rw.p > 0 ? 1 / rw.p : Infinity;
-    rw.expBooms = rw.p > 0 ? rw.d / rw.p : Infinity;
-    rw.expCost = rw.p > 0 ? (rw.cost + rw.d * rw.recMeso) / rw.p : Infinity;
-    cum += rw.expCost;
-    rw.cum = cum;
-  });
-  return {
-    level: level, start: start, target: target, rows: rows, attempts: attempts,
-    booms: booms, costMeso: costMeso, costWon: costMeso / TOOL_EOK * rate,
-    noBoom: noBoom, rate: rate
+  const flags = o.flags || sfFlags(o.event);
+  const cfg = {
+    level: level, start: start, target: target, spare: Math.max(0, Number(o.spare) || 0),
+    starCatch: o.starCatch !== false, guard: o.guard || {}, mvp: Number(o.mvp) || 0, pc: !!o.pc, flags: flags
   };
+  const opt = o.autoRestore === false ? null : sfOptimizeRestore(cfg);
+  const restore = o.restore || (opt ? opt.restore : null);
+  const main = sfPolicy(cfg, restore);
+  const base = opt ? opt.base : main;
+  /* 복구 몫: 복구·스페어 비용을 0으로 두고 다시 풀어 차이를 구함 */
+  const pureCfg = { level: level, start: start, target: target, spare: 0, starCatch: cfg.starCatch, guard: cfg.guard, mvp: cfg.mvp, pc: cfg.pc, flags: flags };
+  const pure = sfPolicy(pureCfg, null);
+  const recovery = Math.max(0, main.cost - pure.cost);
+  let noBoom = 1;
+  for (let s = start; s < target; s++) {
+    const r = main.rows[s];
+    if (!r) continue;
+    const tot = r.p + r.d;
+    if (tot > 0) noBoom *= r.p / tot;
+  }
+  const rows = [];
+  for (let s = start; s < target; s++) {
+    const r = main.rows[s];
+    if (!r) continue;
+    rows.push({
+      star: s, p: r.p, m: r.m, d: r.d, cost: r.cost, restore: r.restore,
+      guarded: r.guarded, guaranteed: r.guaranteed,
+      expTries: r.p > 0 ? 1 / r.p : Infinity,
+      expBooms: r.p > 0 ? r.d / r.p : Infinity,
+      expCost: r.p > 0 ? (r.cost + r.d * (r.d > 0 ? (restore && restore[s] && r.restore != null ? r.restore : cfg.spare * TOOL_EOK) : 0)) / r.p : Infinity
+    });
+  }
+  let cum = 0;
+  rows.forEach(function (rw) { cum += rw.expCost; rw.cum = cum; });
+  return {
+    level: level, start: start, target: target, flags: flags, rate: rate,
+    rows: rows, attempts: main.tries, booms: main.booms, costMeso: main.cost,
+    costWon: main.cost / TOOL_EOK * rate, noBoom: noBoom, recovery: recovery,
+    baseCost: base.cost, baseBooms: base.booms, baseTries: base.tries,
+    restore: restore, optTable: opt ? opt.table : [], optimized: !!(restore && Object.keys(restore).some(function (k) { return restore[k]; }))
+  };
+}
+
+/* ---------------------------------------------------------- 스타포스 화면 */
+const sfGuard = { 15: false, 16: false, 17: false };
+const sfRestorePick = {};
+let sfEventKey = "none";
+let sfBuilt = false;
+function sfBuildUI() {
+  if (sfBuilt || !$("sfEventList")) return;
+  sfBuilt = true;
+  $("sfEventList").innerHTML = SF_EVENTS.map(function (e, i) {
+    return '<label class="radio-line"><input type="radio" name="sfEvent" value="' + e.key + '"' +
+      (i === 0 ? " checked" : "") + '><span>' + e.label + "</span></label>";
+  }).join("");
+  $("sfRestoreStars").innerHTML = SF_RESTORE_STARS.map(function (st) {
+    return '<button class="chip" type="button" data-sf-restore="' + st + '">' + st + "성</button>";
+  }).join("");
+  sfSyncRestoreChips();
+  sfSyncGuardChips();
+}
+function sfSyncGuardChips() {
+  Array.prototype.slice.call(document.querySelectorAll("[data-sf-guard]")).forEach(function (b) {
+    b.classList.toggle("active", !!sfGuard[b.getAttribute("data-sf-guard")]);
+  });
+}
+function sfSyncRestoreChips() {
+  const auto = $("sfAutoRestore") ? $("sfAutoRestore").checked : true;
+  Array.prototype.slice.call(document.querySelectorAll("[data-sf-restore]")).forEach(function (b) {
+    const st = b.getAttribute("data-sf-restore");
+    b.classList.toggle("active", !auto && !!sfRestorePick[st]);
+    b.disabled = auto;
+  });
+  if ($("sfRestoreHint")) {
+    $("sfRestoreHint").textContent = auto
+      ? "자동 최적화가 켜져 있어 복구 구간을 직접 고를 수 없습니다. 끄면 15~22성 구간을 직접 선택할 수 있습니다."
+      : "선택한 성에서 파괴되면 흔적 복구(스페어 + 메소)로 그 성으로 돌아옵니다. 선택하지 않은 성에서 파괴되면 스페어 1개 값과 12성부터 다시 올리는 비용이 듭니다.";
+  }
+}
+function sfLevelValue() {
+  return Number(($("sfLevel") || {}).value || 160);
 }
 function sfInputs() {
   return {
-    level: Number(($("sfLevel") || {}).value || 160),
-    start: toolNum($("sfStart"), 0), target: toolNum($("sfTarget"), 17),
-    spare: toolNum($("sfSpare")), starCatch: $("sfStarCatch") ? $("sfStarCatch").checked : true,
-    guard15: $("sfGuard15") ? $("sfGuard15").checked : false,
-    guard16: $("sfGuard16") ? $("sfGuard16").checked : false,
-    guard17: $("sfGuard17") ? $("sfGuard17").checked : false,
+    level: sfLevelValue(),
+    start: toolNum($("sfStart"), 0),
+    target: toolNum($("sfTarget"), 22),
+    spare: toolNum($("sfSpare")),
+    starCatch: $("sfStarCatch") ? $("sfStarCatch").checked : true,
+    guard: { 15: !!sfGuard[15], 16: !!sfGuard[16], 17: !!sfGuard[17] },
     mvp: Number(($("sfMvp") || {}).value || 0),
     pc: $("sfPc") ? $("sfPc").checked : false,
-    discount30: $("sfDiscount30") ? $("sfDiscount30").checked : false,
-    event100: $("sfEvent100") ? $("sfEvent100").checked : false,
-    shining: $("sfShining") ? $("sfShining").checked : false,
+    event: sfEventKey,
+    autoRestore: $("sfAutoRestore") ? $("sfAutoRestore").checked : true,
+    restore: sfRestorePick,
     rate: getRate()
   };
 }
 function renderSf() {
   if (!$("sfLevel")) return;
-  const r = sfCompute(sfInputs());
-  $("sfCostLabel").textContent = r.start + " → " + r.target + "성 기대 비용";
-  $("sfCostEok").textContent = fmtMeso(r.costMeso / TOOL_EOK);
-  $("sfCostWon").textContent = fmtWon(r.costWon);
+  sfBuildUI();
+  const o = sfInputs();
+  const r = sfCompute(o);
+  const label = r.start + " → " + r.target + "성 기대 비용";
+  $("sfCostLabel").textContent = label;
+  $("sfCostEok").textContent = fmtMeso(r.baseCost / TOOL_EOK);
+  $("sfCostWon").textContent = fmtWon(r.baseCost / TOOL_EOK * r.rate);
+  if ($("sfOptCostK")) $("sfOptCostK").textContent = r.optimized ? "흔적 복구 최적화" : "흔적 복구 없음";
+  $("sfOptCost").textContent = r.optimized ? fmtMeso(r.costMeso / TOOL_EOK) + (r.costWon ? "" : "") : "—";
   $("sfAttempts").textContent = r.attempts.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "회";
   $("sfBooms").textContent = r.booms.toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "회";
   $("sfNoBoom").textContent = (r.noBoom * 100).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "%";
-  const pureSum = r.rows.reduce(function (a, rw) { return a + (rw.p > 0 ? rw.cost / rw.p : 0); }, 0);
-  const recSum = Math.max(0, r.costMeso - pureSum);
-  $("sfRecovery").textContent = fmtMeso(recSum / TOOL_EOK);
+  $("sfRecovery").textContent = fmtMeso(r.recovery / TOOL_EOK);
+  /* 흔적 복구 비교표 */
+  const body = $("sfCompareBody");
+  if (body) {
+    if (!r.optTable.length) {
+      body.innerHTML = '<tr><td colspan="4" class="note">이 장비 레벨·목표에서는 흔적 복구를 쓸 수 없습니다(130·135·140·145·150·160·200·250제, 목표 16성 이상).</td></tr>';
+    } else {
+      body.innerHTML = r.optTable.map(function (row) {
+        const on = r.restore && r.restore[row.star];
+        return "<tr" + (on ? ' class="hot"' : "") + "><td>" + row.star + "성</td><td>" +
+          fmtMeso(row.noRestore / TOOL_EOK) + "</td><td>" + fmtMeso(row.restore / TOOL_EOK) +
+          "</td><td>" + (on ? "적용" : (row.pick ? "자동" : "-")) + "</td></tr>";
+      }).join("");
+    }
+  }
   $("sfTableBody").innerHTML = r.rows.map(function (rw) {
     return "<tr" + (rw.guarded ? ' class="hot"' : "") + "><td>" + rw.star + " → " + (rw.star + 1) + "성" +
-      (rw.ev100 ? " <span class=\"note\">100%</span>" : "") +
+      (rw.guaranteed ? " <span class=\"note\">100%</span>" : "") +
       "</td><td>" + (rw.p * 100).toFixed(2) + "%</td><td>" + (rw.d * 100).toFixed(2) + "%</td><td>" +
-      fmtMeso(rw.cost / TOOL_EOK) + "</td><td>" + rw.expAttempts.toFixed(2) + "회</td><td>" +
+      fmtMeso(rw.cost / TOOL_EOK) + "</td><td>" + (isFinite(rw.expTries) ? rw.expTries.toFixed(2) : "-") + "회</td><td>" +
       fmtMeso(rw.cum / TOOL_EOK) + "</td></tr>";
   }).join("");
+  if ($("sfNote")) {
+    $("sfNote").textContent = r.optimized
+      ? "기본(" + fmtMeso(r.baseCost / TOOL_EOK) + ")보다 흔적 복구 최적화(" + fmtMeso(r.costMeso / TOOL_EOK) + ")가 " +
+        fmtMeso((r.baseCost - r.costMeso) / TOOL_EOK) + " 저렴합니다. 확률·비용식은 메수라이브와 같은 KMS 공시 기준입니다."
+      : "파괴 시 흔적 복구를 하지 않고 스페어 1개를 쓰고 12성부터 다시 오르는 기준입니다. 확률·비용식은 KMS 공시 기준입니다.";
+  }
 }
 
 /* ============================================================================
@@ -4771,16 +5836,8 @@ const sfSim = {
   log: [], done: false, autoTimer: null, cfgSig: ""
 };
 function sfSimSig(o) {
-  return [o.level, o.start, o.target, o.starCatch, o.guard15, o.guard16, o.guard17,
-    o.mvp, o.pc, o.discount30, o.event100, o.shining, o.spare].join("|");
-}
-function sfSimStepCost(o, star, guarded) {
-  const raw = sfBaseCost(o.level, star);
-  let cost = raw;
-  if (star <= 16) cost *= (1 - (Math.max(0, Number(o.mvp) || 0) + (o.pc ? 5 : 0)) / 100);
-  if (o.discount30 || o.shining) cost *= 0.7;
-  if (guarded) cost += raw * 2;
-  return { raw: raw, cost: Math.round(cost) };
+  return [o.level, o.start, o.target, o.starCatch, o.guard[15], o.guard[16], o.guard[17],
+    o.mvp, o.pc, o.event, o.spare, o.autoRestore, JSON.stringify(o.autoRestore ? {} : o.restore)].join("|");
 }
 function sfSimReset(o, sig) {
   const cfg = o || sfInputs();
@@ -4804,41 +5861,54 @@ function sfSimStep(o, rng) {
   sfSimEnsure(cfg);
   if (sfSim.done || sfSim.star >= sfSim.target) { sfSim.done = true; return "done"; }
   const star = sfSim.star;
-  const r = sfRates(star, !!cfg.starCatch);
-  const ev100 = !!cfg.event100 && (star === 5 || star === 10 || star === 15);
-  const guarded = !ev100 && star >= 15 && star <= 17 && !!cfg["guard" + star];
-  let p = r.s, f = r.f, d = r.d;
-  if (cfg.shining && d > 0 && star <= 21) { const cut = d * 0.3; d -= cut; f += cut; }
-  if (guarded) { f += d; d = 0; }
-  if (ev100) { p = 1; f = 0; d = 0; }
-  const c = sfSimStepCost(cfg, star, guarded);
-  sfSim.cost += c.cost;
+  const flags = sfFlags(cfg.event);
+  const pr = sfProbAt(star, flags, cfg.starCatch !== false, { 15: !!cfg.guard[15], 16: !!cfg.guard[16], 17: !!cfg.guard[17] });
+  const guaranteed = pr.p >= 1;
+  const guarded = !guaranteed && star >= 15 && star <= 17 && !!cfg.guard[star];
+  const cost = sfAttemptCost(cfg, star, sfBaseCosts(cfg.level), guarded, guaranteed);
+  sfSim.cost += cost;
   sfSim.tries += 1;
   const roll = (typeof rng === "function" ? rng : Math.random)();
-  let kind = "fail", costLabel = fmtMeso(c.cost / TOOL_EOK);
-  if (roll < p) {
+  let kind = "fail", costLabel = fmtMeso(cost / TOOL_EOK);
+  if (roll < pr.p) {
     kind = "up";
-    sfSim.star += 1;
-  } else if (roll < p + d) {
+    sfSim.star += (flags.oneplus && star <= 10) ? 2 : 1;
+  } else if (roll < pr.p + pr.m) {
+    kind = "fail";
+  } else {
     kind = "boom";
     sfSim.booms += 1;
-    const rec = sfRecovery(cfg.level, star);
-    const recMeso = rec.meso * (cfg.shining ? 0.8 : 1) + rec.spare * Math.max(0, Number(cfg.spare) || 0) * TOOL_EOK;
-    sfSim.cost += recMeso;
-    sfSim.spareUse += rec.spare;
-    sfSim.star = Math.min(sfSim.star, 22);
-    costLabel = fmtMeso((c.cost + recMeso) / TOOL_EOK);
+    const auto = cfg.autoRestore;
+    const pick = auto ? (sfRestorePickAuto(cfg)[star] || false) : !!cfg.restore[star];
+    const spareMeso = Math.max(0, Number(cfg.spare) || 0) * TOOL_EOK;
+    const rcost = sfRestoreCost(cfg.level, star, spareMeso, flags);
+    if (pick && rcost != null) {
+      sfSim.cost += rcost;
+      sfSim.spareUse += Math.ceil(rcost >= spareMeso && spareMeso > 0 ? 1 : 0);
+      sfSim.star = star;
+      costLabel = fmtMeso((cost + rcost) / TOOL_EOK) + " · 흔적 복구";
+    } else {
+      sfSim.cost += spareMeso;
+      sfSim.spareUse += 1;
+      sfSim.star = 12;
+      costLabel = fmtMeso((cost + spareMeso) / TOOL_EOK) + " · 12성부터";
+    }
   }
-  sfSim.log.unshift({ star: star, kind: kind, cost: costLabel, guarded: guarded, ev100: ev100 });
+  sfSim.log.unshift({ star: star, kind: kind, cost: costLabel, guarded: guarded, ev100: guaranteed });
   if (sfSim.log.length > 60) sfSim.log.length = 60;
   if (sfSim.star >= sfSim.target) sfSim.done = true;
   return kind;
+}
+function sfRestorePickAuto(cfg) {
+  const o = { level: cfg.level, start: cfg.start, target: cfg.target, spare: cfg.spare, starCatch: cfg.starCatch,
+    guard: cfg.guard, mvp: cfg.mvp, pc: cfg.pc, flags: sfFlags(cfg.event) };
+  return sfOptimizeRestore(o).restore;
 }
 function sfSimStarsHtml() {
   const total = Math.max(sfSim.target, 18);
   let out = "";
   for (let i = 0; i < total; i++) {
-    out += '<span' + (i >= sfSim.star ? ' class="dim"' : "") + '>' + (i < sfSim.star ? "★" : "☆") + "</span>";
+    out += '<span' + (i >= sfSim.star ? ' class="dim"' : "") + ">" + (i < sfSim.star ? "★" : "☆") + "</span>";
   }
   return out;
 }
@@ -4857,7 +5927,7 @@ function renderSfSim(cfg) {
   sfSimEnsure(o);
   if ($("sfSimStars")) $("sfSimStars").innerHTML = sfSimStarsHtml();
   const mvpTxt = Number(o.mvp) > 0 ? " · MVP " + o.mvp + "%" : "";
-  const evTxt = o.shining ? " · 샤이닝" : o.discount30 ? " · 30% 할인" : "";
+  const evTxt = o.event !== "none" ? " · " + sfEventLabel(o.event) : "";
   if ($("sfSimCfgLine")) $("sfSimCfgLine").textContent = o.level + "제 · " + sfSim.start + " → " + sfSim.target + "성" + (o.starCatch ? " · 스타캐치" : "") + mvpTxt + (o.pc ? " · PC방" : "") + evTxt;
   if ($("sfSimStatus")) {
     $("sfSimStatus").textContent = sfSim.done
@@ -4872,8 +5942,7 @@ function renderSfSim(cfg) {
   let vs = "-";
   try {
     const exp = sfCompute({ level: o.level, start: sfSim.start, target: sfSim.target, spare: o.spare, starCatch: o.starCatch,
-      guard15: sfSim.start <= 15 && o.guard15, guard16: sfSim.start <= 16 && o.guard16, guard17: sfSim.start <= 17 && o.guard17,
-      mvp: o.mvp, pc: o.pc, discount30: o.discount30, event100: o.event100, shining: o.shining, rate: o.rate });
+      guard: o.guard, mvp: o.mvp, pc: o.pc, event: o.event, autoRestore: o.autoRestore, restore: sfSim.start <= 15 ? o.restore : {}, rate: o.rate });
     if (exp.costMeso > 0 && sfSim.tries > 0) {
       const pct = sfSim.cost / exp.costMeso * 100;
       vs = (pct < 1 ? "1% 미만" : Math.round(pct) + "%") + " (" + fmtMeso(exp.costMeso / TOOL_EOK) + ")";
@@ -4887,7 +5956,7 @@ function renderSfSim(cfg) {
       const tag = l.kind === "up" ? "성공 " + l.star + "→" + (l.star + 1) + "성" : l.kind === "boom" ? "파괴 " + l.star + "성" : "실패 " + l.star + "성";
       return '<div class="sim-line ' + (l.kind === "up" ? "up" : l.kind === "boom" ? "boom" : "down") + '">' +
         '<span class="tag">' + tag + (l.ev100 ? " · 100%" : "") + (l.guarded ? " · 방지" : "") + "</span>" +
-        '<span class="amt">-' + l.cost + '</span></div>';
+        '<span class="amt">-' + l.cost + "</span></div>";
     }).join("");
   }
 }
@@ -6911,7 +7980,539 @@ function syncRateFields() {
     if (String(el.value) !== String(r)) el.value = r;
   });
 }
+
+/* ============================================================================
+   메이플 도구 — 콘텐츠 경험치 · 잠재능력 · 분배금 · 직작 · 추첨기
+   ========================================================================== */
+/* 메이플로드 공개 표(2026-12) 기반 몬스터파크 지역별 1회 경험치 */
+const MP_REGIONS = [
+  { key: "geardrak", name: "기어드락", min: 295, normal: 316934208200, sunday: 475401312300, special: 1267736832800 },
+  { key: "tallahart", name: "탈라하트", min: 290, normal: 218575316000, sunday: 327862974000, special: 874301264000 },
+  { key: "carcion", name: "카르시온", min: 285, normal: 156017856000, sunday: 234026784000, special: 624071424000 },
+  { key: "arteria", name: "아르테리아", min: 280, normal: 107204032000, sunday: 160806048000, special: 428816128000 },
+  { key: "dowonkyung", name: "도원경", min: 275, normal: 76639838000, sunday: 114959757000, special: 306559352000 },
+  { key: "odium", name: "오디움", min: 270, normal: 52818835200, sunday: 79228252800, special: 211275340800 },
+  { key: "arcs", name: "아르크스", min: 265, normal: 44435446300, sunday: 66653169450, special: 177741785200 },
+  { key: "cernium", name: "세르니움", min: 260, normal: 37474604460, sunday: 56211906690, special: 149898417840 },
+  { key: "limen", name: "리멘", min: 255, normal: 15552557400, sunday: 23328836100, special: 62210229600 },
+  { key: "maze", name: "미궁", min: 250, normal: 14058901000, sunday: 21088351500, special: 56235604000 },
+  { key: "moonbridge", name: "문브릿지", min: 245, normal: 11716616500, sunday: 17574924750, special: 46866466000 },
+  { key: "sellas", name: "셀라스", min: 240, normal: 8712814920, sunday: 13069222380, special: 34851259680 },
+  { key: "esfera", name: "에스페라", min: 235, normal: 6919667370, sunday: 10379501055, special: 27678669480 },
+  { key: "morass", name: "모라스", min: 230, normal: 5993511040, sunday: 8990266560, special: 23974044160 },
+  { key: "arcana", name: "아르카나", min: 225, normal: 4707573370, sunday: 7061360055, special: 18830293480 },
+  { key: "lacheln", name: "레헬른", min: 220, normal: 3217660990, sunday: 4826491485, special: 12870643960 },
+  { key: "chewchew", name: "츄츄", min: 210, normal: 1285078680, sunday: 1927618020, special: 5140314720 },
+  { key: "yeoro", name: "여로", min: 200, normal: 359915080, sunday: 539872620, special: 1439660320 },
+];
+/* 에픽던전 1회 경험치 (기본) — 4배는 5배, 8배는 9배 */
+const EPIC_DUNGEONS = [
+  { key: "high_mountain", name: "하이마운틴", min: 260, exp: { 260: 260900000000, 270: 369800000000, 280: 519600000000, 290: 724800000000 } },
+  { key: "angler_company", name: "앵글러컴퍼니", min: 270, exp: { 270: 554700000000, 280: 779400000000, 290: 1087200000000 } },
+  { key: "nightmare_paradise", name: "악몽선경", min: 280, exp: { 280: 1039200000000, 290: 1449600000000 } },
+  { key: "aurum_regis", name: "아우룸레기스", min: 290, exp: { 290: 2174400000000 } },
+];
+/* 딸기농장 1회 경험치 (레벨 200~299, 표에 없는 구간은 0) */
+const BERRY_FARMS = [
+  { key: "golden", name: "황금 딸기", min: 101, max: 259, exp: [9647000981,9928165558,10212088459,10498798126,10788284436,11093653198,11388837766,11686746255,11987345391,12304656734,12609151819,12917950671,13244186398,13558406670,13890539722,14225639459,14548127246,14889098248,15216919734,15563411072,15563599927,15563541004,15563494930,15563528660,15563650816,15563650816,15563369201,15563514143,15563403949,15563648498,15563274687,15563521402,15563457873,15563475718,15563371558,15563497776,15563164559,15563265963,15563434683,15563244350,15563414822,15563609161,15563914680,15563643400,15563162799,15563393040,15563586443,15562974599,15563414273,15563867136,15562623271,15564433095,15564221700,15564261288,15562895287,15562580291,15563834815,15562631770,15563893853,15563397510,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] },
+  { key: "blue", name: "블루 베리", min: 260, max: 299, exp: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,819942878054,831745739554,843561325469,855458672573,868861292647,977464448620,990906927704,1004377109424,1019586644567,1033220158015,1742976262341,1768715241988,1791702800214,1814917473394,1841120741739,2069268995152,2095356711261,2124829117968,2151205357619,2180930939183,2181037545446,2181138488251,2181027451165,2181027451165,2180893096291,2181306909303,2180510811890,2180620275285,2181463143420,2181065791299,2180803538899,2181980760782,2179390872639,2181883639977,2180316757650,2184711862577,2182971056312,2180098725974,2177992350394,2189577416087] },
+  { key: "mech", name: "메카 베리", min: 280, max: 299, exp: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3265499749854,3310015526969,3349914853124,3394699811054,3435140628064,5148760013107,5208268294666,5276354525841,5344386025318,5405313350513,6580670327906,6652775168261,6737594004956,6819855327109,6894282237629,7746587879256,7841461820699,7941035939057,8016865459960,8115338518356] },
+  { key: "crimson", name: "크림슨 메카 베리", min: 280, max: 299, exp: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5079778436222,5149159791031,5210933423084,5281042239043,5343114190733,6006554974703,6076313010443,6155345581036,6235779283073,6305713256340,7086875737745,7164278076575,7253952953539,7344760906565,7428589111046,8347166040682,8444651191522,8551884857446,8642459007414,8740932065809] },
+];
+/* EXP 쿠폰 1개 경험치 */
+const COUPON_TYPES = [
+  { key: "exp", name: "EXP 쿠폰", min: 200, exp: [7403999980,7605003590,7808011322,8035002359,8241993572,8450014225,8660979476,8895012719,9109020739,9325009023,18601007015,19025974488,19503960673,19936038658,20372003717,20860962131,21304052375,21800985543,22248936498,22755036909,23210896846,23724082050,24186039043,24706917820,25175969741,25703907598,26237987500,26716808172,27258119226,27801775009,29503272236,30079964568,30659946574,31177806462,31766039794,32359897813,32956280203,33487816251,34092751746,34701287255,35312259025,36422195620,37051514102,37609809723,38247689979,38889142328,39533615444,40181756718,40834715760,41492243596,43861185451,44552445048,45249664004,45948618897,46652986330,47360425025,48072778074,48787542621,49594105499,50319947838,76568182495,76564199079,76570146493,76568556434,76577299989,76566486531,76574921028,76575867566,76569175543,76579072567,76586386710,76586927956,76579821389,76564913998,76598372809,76567958750,76590712972,76540653683,76623251510,76623251510,76716531990,76615589185,76541564461,76582278059,76358353270,76624375920,76624375920,77062229497,76821410029,77218762150,76519422418,77696644301,78344116337,78344116337,77560675173,78336281925,76595475660,73723145323,81095459855,69510394162] },
+  { key: "upper_exp", name: "상급 EXP 쿠폰", min: 260, exp: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,388227183627,393823709864,399405007328,405040704381,411397982312,462819576175,469175203716,475563861682,482757547817,489218615133,550177117247,558302851690,565542257021,572870620174,581133831358,653159957179,661408362839,670694361046,679009209036,688443257591,773221888219,783551701956,793100891333,803889994834,813339620957,914516902212,924965680747,936787727317,948347061742,960135174660,1077158023262,1078040939674,1079012147728,1077231599630,1077231599630,1079299884301,1081911093698,1074251546132,1077411109503,1077411109503] },
+  { key: "personal_exp", name: "퍼스널 EXP 쿠폰", min: 260, exp: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,828221455578,840142087636,852076971664,864095163208,877638215474,987351553062,1000916566640,1014510744832,1029894033583,1043655001395,1173693141908,1191060661178,1206560084221,1222138860287,1239767192853,1393468586575,1411046223465,1430869702116,1448573169856,1468667844709,1649405437793,1671848388160,1692057137772,1714368189540,1735058840103,1950438659778,1972530362965,1998801577566,2023846802153,2047025675868,2301468781942,2327661968846,2357445682495,2385578342452,2412998783170,2706953742077,2738288254847,2769883888557,2803585897847,2832548562081] },
+];
+/* 잠수맵 시간당 경험치 */
+const AFK_MAPS = [
+  { key: "vip", name: "VIP 사우나", exp: [3849605920,3954175717,4059941086,4177870070,4285537997,4393812920,4503346885,4625322694,4736642697,4848529760,9672088865,9893245864,10141853235,10366527163,10593169893,10847438079,11077634742,11336429825,11569405396,11832377457,17330382964,17713706441,18058511306,18447247103,18797760345,19192198724,19590857753,19948022258,20354394289,20758696055,22028347360,22459337253,22891602104,23279347130,23718348536,24162006547,24606835865,25004386108,25455777864,25909192098,26366568566,27194438723,27664117748,28081618701,28557983545,29036655273,29517882680,30001850741,30489800337,30980025244,32748491026,33265876883,33784832249,34307024456,34834341792,35362421845,35895291516,36428307187,37029540621,37573201497,157362249752,159618075531,161903281601,164182542007,166743511296,187597263665,190183139772,192754173508,195671417701,198286404708,222993578264,226316832076,229242551123,232204152867,235539996389,264745378916,268067495402,271884516229,275298559774,279008578869,313259172294,317566065318,321637425130,325586644147,329572505403,370185296652,374364808066,379290660803,384107050147,389007726304,438515151546,443518344551,448698120837,454395874753,456746198243,513537848175,517019460705,526593895163,532913021905,538705554752] },
+  { key: "mvp", name: "MVP 리조트", exp: [8501223190,8732126711,8965712459,9226141366,9463932585,9703027842,9944861996,10214254283,10460122385,10707208138,21359236025,21847608394,22396539774,22892680523,23393319862,23954591854,24463195123,25034788067,25549233529,26129888634,38271158507,39117637041,39879266522,40737971449,41511683629,42382965271,43262985277,44052001523,44949105431,45842393025,48645606669,49597318074,50552238408,51408302949,52378151161,53357101810,54339250836,55217416748,56214394536,57217233515,58224723237,60054692790,61092407203,62014273180,63065403095,64122671289,65185502113,66254392382,67331768207,68414157628,72320206281,73463586112,74610480546,75764149036,76926188119,78089761813,79267283524,80445175752,81776030890,82973138953,347509744802,352506680340,357515801667,362554166775,368234265326,414274361949,419955229754,425684387396,432113748861,437897714861,492480235104,499755671218,506243967063,512812053258,520193067108,584669747421,592076246848,600348544442,607837414155,616150885514,692131168001,701384258482,710045151173,719246424347,728113846017,817990090988,827543259934,838051745775,849009031531,859605088087,965321944344,977682774119,989984742800,998887483293,1012597703652,1140228103576,1148932134901,1169038447262,1181676700746,1199054299286] },
+];
+const ELIXIR_TYPES = [
+  { key: "e249", name: "성장의 비약 (200~249)", cap: 249 },
+  { key: "e259", name: "성장의 비약 (200~259)", cap: 259 },
+  { key: "e269", name: "성장의 비약 (200~269)", cap: 269 },
+  { key: "e279", name: "성장의 비약 (200~279)", cap: 279 },
+  { key: "lvl200", name: "200레벨 달성의 비약", fixed: 11462335230 },
+  { key: "lvl250", name: "250레벨 달성의 비약", fixed: 2476089215168 },
+  { key: "extreme", name: "익스트림 성장의 비약", fixed: 571115568 }
+];
+/* 등급 상승 확률(%)과 천장(회) — 메이플 공식 확률 공개 자료 */
+const CUBE_METHODS = [
+  { key: "meso", name: "잠재능력 재설정 (메소)", rates: [15, 3.5, 1.4], pity: [10, 42, 107], meso: true },
+  { key: "black", name: "블랙 큐브", rates: [15, 3.5, 1.4], pity: [10, 42, 107] },
+  { key: "red", name: "레드 큐브", rates: [6, 1.8, 0.3], pity: [25, 83, 500] },
+  { key: "gold", name: "골드 큐브 · 명장의 큐브", rates: [7.9994, 1.6959, 0.1996], pity: [0, 0, 0] },
+  { key: "silver", name: "실버 큐브 · 장인의 큐브", rates: [4.7619, 1.1858, 0], pity: [0, 0, 0] },
+  { key: "strange", name: "수상한 큐브", rates: [0.9901, 0, 0], pity: [0, 0, 0] },
+  { key: "addi_meso", name: "에디셔널 잠재능력 재설정 (메소)", rates: [2.381, 0.9804, 0.7], pity: [62, 152, 214], meso: true, addi: true },
+  { key: "addi", name: "에디셔널 큐브 · 화이트 에디셔널", rates: [4.7619, 1.9608, 0.7], pity: [31, 76, 214], addi: true },
+  { key: "addi_strange", name: "브론즈·수상한 에디셔널 큐브", rates: [0.4, 0, 0], pity: [0, 0, 0], addi: true }
+];
+const CUBE_MESO_COST = [4250000, 4500000, 5000000];
+const CUBE_GRADE_NAMES = ["레어", "에픽", "유니크", "레전드리"];
+
+/* ---------- 공통 ---------- */
+function fillLvSelect(sel, def) {
+  if (!sel || !sel.options) return;
+  if (!sel.options.length) {
+    let html = "";
+    for (let lv = 200; lv <= 299; lv++) html += '<option value="' + lv + '">' + lv + "레벨</option>";
+    sel.innerHTML = html;
+  }
+  if (def != null) sel.value = String(def);
+}
+function fillSelect(sel, items, keep) {
+  if (!sel || !sel.options) return;
+  const opts = items.map(function (it) {
+    return '<option value="' + it.key + '">' + it.name + (it.note ? " " + it.note : "") + "</option>";
+  }).join("");
+  if (sel.getAttribute("data-built") !== opts) { sel.innerHTML = opts; sel.setAttribute("data-built", opts); }
+  if (keep && sel.value !== keep) sel.value = keep;
+}
+function toolLv(id) {
+  const el = $(id);
+  return clampNum(Math.round(Number(el && el.value) || 260), 200, 299);
+}
+function toolVal(id, def) {
+  const el = $(id);
+  const v = Number(el && el.value);
+  return isFinite(v) ? v : (def || 0);
+}
+/* 경험치를 더했을 때의 레벨·진행률 */
+function expApply(level, pct, gain) {
+  let lv = clampNum(Math.round(Number(level) || 200), 200, 299);
+  let remain = expNeed(lv) * (clampNum(pct, 0, 100) / 100) + Math.max(0, gain);
+  let ups = 0;
+  const start = lv;
+  while (lv < 299 && remain >= expNeed(lv) && ups < 120) { remain -= expNeed(lv); lv += 1; ups += 1; }
+  if (lv >= 299) remain = Math.min(remain, expNeed(299));
+  return { level: lv, pct: lv > 0 ? remain / expNeed(lv) * 100 : 0, remain: remain, ups: ups, start: start, need: expNeed(lv) };
+}
+function expReachText(r, gain) {
+  if (gain <= 0) return "-";
+  if (r.level > r.start) return r.level + "레벨 (" + r.pct.toFixed(2) + "%)";
+  return r.level + "레벨 " + r.pct.toFixed(2) + "%";
+}
+function fmtEok(n) { return fmtExp(n) + " (" + (Math.round(n / TOOL_EOK * 10) / 10).toLocaleString("ko-KR") + "억)"; }
+function setMain(id, text) { if ($(id)) $(id).textContent = text; }
+
+/* ---------- 몬스터파크 ---------- */
+function mpExpFor(regionKey, kind) {
+  const r = MP_REGIONS.filter(function (x) { return x.key === regionKey; })[0];
+  if (!r) return null;
+  const v = kind === "sunday" ? r.sunday : kind === "special" ? r.special : r.normal;
+  return v;
+}
+function renderMp() {
+  if (!$("mpRegion")) return;
+  fillLvSelect($("mpLevel"), 260);
+  fillSelect($("mpRegion"), MP_REGIONS.map(function (r) { return { key: r.key, name: r.name + " (" + r.min + "레벨~)" }; }));
+  if (!$("mpRegion").value) $("mpRegion").value = "cernium";
+  const level = toolLv("mpLevel"), pct = toolVal("mpPct");
+  const region = $("mpRegion").value, kind = $("mpKind").value, count = Math.max(0, Math.round(toolVal("mpCount", 1)));
+  const unit = mpExpFor(region, kind) || 0;
+  const gain = unit * count;
+  setMain("mpGain", fmtEok(gain));
+  const r = expApply(level, pct, gain);
+  $("mpPct").textContent = r.pct.toFixed(2) + "%";
+  $("mpReach").textContent = expReachText(r, gain);
+  $("mpWeek").textContent = fmtEok(unit * 14);
+  const body = $("mpTableBody");
+  if (body) {
+    body.innerHTML = MP_REGIONS.map(function (x) {
+      return "<tr" + (x.key === region ? ' class="hot"' : "") + "><td>" + x.name + "</td><td>" + x.min + "</td><td>" +
+        fmtExp(x.normal) + "</td><td>" + fmtExp(x.sunday) + "</td></tr>";
+    }).join("");
+  }
+  if ($("mpNote")) $("mpNote").textContent = "1회 " + fmtExp(unit) + " × " + count + "회 = " + fmtExp(gain) + ". 일요일은 1.5배, 스페셜 썬데이는 4배입니다.";
+}
+
+/* ---------- 에픽던전 ---------- */
+function epicExpFor(key, level) {
+  const d = EPIC_DUNGEONS.filter(function (x) { return x.key === key; })[0];
+  if (!d) return { exp: 0, dungeon: null };
+  if (level < d.min) return { exp: 0, dungeon: d };
+  let best = -1;
+  Object.keys(d.exp).forEach(function (k) { if (level >= Number(k) && Number(k) > best) best = Number(k); });
+  return { exp: best < 0 ? 0 : d.exp[best], dungeon: d, bracket: best };
+}
+function renderEpic() {
+  if (!$("epicDungeon")) return;
+  fillLvSelect($("epicLevel"), 260);
+  fillSelect($("epicDungeon"), EPIC_DUNGEONS.map(function (d) { return { key: d.key, name: d.name + " (" + d.min + "레벨~)" }; }));
+  if (!$("epicDungeon").value) $("epicDungeon").value = "high_mountain";
+  const level = toolLv("epicLevel"), pct = toolVal("epicPct"), mult = Number($("epicMult").value) || 1;
+  const key = $("epicDungeon").value;
+  const info = epicExpFor(key, level);
+  const gain = info.exp * mult;
+  setMain("epicGain", fmtEok(gain));
+  const r = expApply(level, pct, gain);
+  $("epicPct").textContent = r.pct.toFixed(2) + "%";
+  $("epicReach").textContent = expReachText(r, gain);
+  $("epicWeek").textContent = fmtEok(gain * 7);
+  if ($("epicNote")) {
+    $("epicNote").textContent = info.dungeon && level < info.dungeon.min
+      ? info.dungeon.name + "는 " + info.dungeon.min + "레벨부터 입장할 수 있습니다."
+      : (info.dungeon ? info.dungeon.name + " 기본 " + fmtExp(info.exp) + " × " + mult + "배" : "-");
+  }
+}
+
+/* ---------- 딸기 농장 ---------- */
+function berryExpFor(key, level) {
+  const f = BERRY_FARMS.filter(function (x) { return x.key === key; })[0];
+  if (!f) return 0;
+  if (level < f.min || level > f.max) return 0;
+  return f.exp[level - 200] || 0;
+}
+function renderBerry() {
+  if (!$("berryFarm")) return;
+  fillLvSelect($("berryLevel"), 280);
+  fillSelect($("berryFarm"), BERRY_FARMS.map(function (f) {
+    return { key: f.key, name: f.name, note: "(" + f.min + "~" + f.max + "레벨)" };
+  }));
+  if (!$("berryFarm").value) $("berryFarm").value = "blue";
+  const level = toolLv("berryLevel"), pct = toolVal("berryPct");
+  const key = $("berryFarm").value, count = Math.max(0, Math.round(toolVal("berryCount", 1)));
+  const unit = berryExpFor(key, level);
+  const gain = unit * count;
+  setMain("berryGain", fmtEok(gain));
+  const r = expApply(level, pct, gain);
+  $("berryPct").textContent = r.pct.toFixed(2) + "%";
+  $("berryReach").textContent = expReachText(r, gain);
+  $("berryOne").textContent = unit ? fmtExp(unit) : "사용 불가";
+  if ($("berryNote")) {
+    $("berryNote").textContent = unit ? "1회 " + fmtExp(unit) + " × " + count + "회"
+      : "이 농장은 현재 레벨에서 사용할 수 없습니다.";
+  }
+}
+
+/* ---------- EXP 쿠폰 ---------- */
+function couponExpFor(key, level) {
+  const t = COUPON_TYPES.filter(function (x) { return x.key === key; })[0];
+  if (!t || level < t.min) return 0;
+  return t.exp[level - 200] || 0;
+}
+function renderCoupon() {
+  if (!$("couponType")) return;
+  fillLvSelect($("couponLevel"), 260);
+  fillSelect($("couponType"), COUPON_TYPES.map(function (t) { return { key: t.key, name: t.name + " (" + t.min + "레벨~)" }; }));
+  if (!$("couponType").value) $("couponType").value = "upper_exp";
+  const level = toolLv("couponLevel"), pct = toolVal("couponPct");
+  const key = $("couponType").value, count = Math.max(0, Math.round(toolVal("couponCount", 1)));
+  const unit = couponExpFor(key, level);
+  const gain = unit * count;
+  setMain("couponGain", fmtEok(gain));
+  const r = expApply(level, pct, gain);
+  $("couponPct").textContent = r.pct.toFixed(2) + "%";
+  $("couponReach").textContent = expReachText(r, gain);
+  $("couponOne").textContent = unit ? fmtExp(unit) : "사용 불가";
+  if ($("couponNote")) {
+    $("couponNote").textContent = unit ? "1개 " + fmtExp(unit) + " × " + count + "개 = " + fmtExp(gain)
+      : "이 쿠폰은 현재 레벨에서 사용할 수 없습니다(260레벨부터).";
+  }
+}
+
+/* ---------- 성장의 비약 ---------- */
+function elixirExpFor(key, level) {
+  const t = ELIXIR_TYPES.filter(function (x) { return x.key === key; })[0];
+  if (!t) return 0;
+  if (t.fixed) return t.fixed;
+  return expNeed(Math.min(level, t.cap));
+}
+function renderElixir() {
+  if (!$("elixirType")) return;
+  fillLvSelect($("elixirLevel"), 260);
+  fillSelect($("elixirType"), ELIXIR_TYPES.map(function (t) { return { key: t.key, name: t.name }; }));
+  if (!$("elixirType").value) $("elixirType").value = "e279";
+  const level = toolLv("elixirLevel"), pct = toolVal("elixirPct");
+  const key = $("elixirType").value, count = Math.max(0, Math.round(toolVal("elixirCount", 1)));
+  const unit = elixirExpFor(key, level);
+  const gain = unit * count;
+  setMain("elixirGain", fmtEok(gain));
+  const r = expApply(level, pct, gain);
+  $("elixirPct").textContent = r.pct.toFixed(2) + "%";
+  $("elixirReach").textContent = expReachText(r, gain);
+  $("elixirOne").textContent = fmtExp(unit);
+  if ($("elixirNote")) $("elixirNote").textContent = "1개 " + fmtExp(unit) + " × " + count + "개 = " + fmtExp(gain);
+}
+
+/* ---------- 잠수맵 ---------- */
+function renderAfk() {
+  if (!$("afkMap")) return;
+  fillLvSelect($("afkLevel"), 260);
+  fillSelect($("afkMap"), AFK_MAPS.map(function (m) { return { key: m.key, name: m.name }; }));
+  if (!$("afkMap").value) $("afkMap").value = "vip";
+  const level = toolLv("afkLevel"), pct = toolVal("afkPct");
+  const map = AFK_MAPS.filter(function (m) { return m.key === $("afkMap").value; })[0] || AFK_MAPS[0];
+  const hours = Math.max(0, toolVal("afkHours", 1));
+  const unit = map.exp[level - 200] || 0;
+  const gain = unit * hours;
+  setMain("afkGain", fmtEok(gain));
+  const r = expApply(level, pct, gain);
+  $("afkPct").textContent = r.pct.toFixed(2) + "%";
+  $("afkReach").textContent = expReachText(r, gain);
+  $("afkHour").textContent = fmtExp(unit) + " /시간";
+  if ($("afkNote")) $("afkNote").textContent = map.name + " 시간당 " + fmtExp(unit) + " × " + hours + "시간";
+}
+
+/* ---------- 사냥터 효율 ---------- */
+function renderField() {
+  if (!$("fieldMobExp")) return;
+  fillLvSelect($("fieldLevel"), 260);
+  const level = toolLv("fieldLevel"), pct = toolVal("fieldPct");
+  const mob = Math.max(0, toolVal("fieldMobExp"));
+  const kill = Math.max(0, toolVal("fieldKill"));
+  const bonus = Math.max(0, toolVal("fieldBonus"));
+  const hours = Math.max(0, toolVal("fieldHours", 2));
+  const hourly = mob * kill * (1 + bonus / 100);
+  const day = hourly * hours;
+  setMain("fieldGain", fmtExp(hourly));
+  $("fieldDay").textContent = fmtExp(day);
+  const r = expApply(level, pct, day);
+  $("fieldPct").textContent = r.pct.toFixed(2) + "%";
+  const remain = expNeed(level) * (1 - pct / 100);
+  if (hourly > 0) {
+    const h = remain / hourly;
+    $("fieldEta").textContent = h >= 24 ? (h / 24).toFixed(1) + "일" : h.toFixed(1) + "시간";
+  } else $("fieldEta").textContent = "-";
+  if ($("fieldNote")) $("fieldNote").textContent = "시간당 " + kill.toLocaleString("ko-KR") + "마리 × " + fmtExp(mob) + (bonus ? " × 경험치 " + (100 + bonus) + "%" : "") + " 기준입니다.";
+}
+
+/* ---------- 경험치 최적화 ---------- */
+function bestMpExp(level) {
+  let best = 0;
+  MP_REGIONS.forEach(function (r) { if (level >= r.min && r.normal > best) best = r.normal; });
+  return best;
+}
+function bestEpicExp(level) {
+  let best = 0;
+  EPIC_DUNGEONS.forEach(function (d) {
+    if (level >= d.min) {
+      let b = -1;
+      Object.keys(d.exp).forEach(function (k) { if (level >= Number(k) && Number(k) > b) b = Number(k); });
+      if (b >= 0 && d.exp[b] > best) best = d.exp[b];
+    }
+  });
+  return best;
+}
+function renderExpopt() {
+  if (!$("expoptHourly")) return;
+  fillLvSelect($("expoptLevel"), 260);
+  fillLvSelect($("expoptTarget"), 270);
+  const level = toolLv("expoptLevel"), pct = toolVal("expoptPct");
+  const hourly = Math.max(0, toolVal("expoptHourly")) * TOOL_EOK;
+  const hours = Math.max(0, toolVal("expoptHours", 1.5));
+  const mpN = Math.max(0, Math.round(toolVal("expoptMp", 2)));
+  const epicN = Math.max(0, Math.round(toolVal("expoptEpic", 1)));
+  const daily = Math.max(0, toolVal("expoptDaily")) * TOOL_EOK;
+  const hunt = hourly * hours;
+  const mp = bestMpExp(level) * mpN;
+  const epic = bestEpicExp(level) * epicN;
+  const day = hunt + mp + epic + daily;
+  setMain("expoptGain", fmtExp(day));
+  const r = expApply(level, pct, 0);
+  const remain = expNeed(level) * (1 - pct / 100);
+  $("expoptNext").textContent = day > 0 ? (remain / day).toFixed(1) + "일" : "-";
+  $("expoptHuntOnly").textContent = hourly > 0 ? ((remain / hourly) / Math.max(1, hours)).toFixed(1) + "일 (사냥만)" : "-";
+  const target = toolLv("expoptTarget");
+  let total = remain, lv = level;
+  let guard = 0;
+  while (lv < target && guard < 120) { total += expNeed(lv + 1); lv += 1; guard += 1; }
+  if (target <= level) total = remain;
+  $("expoptGoal").textContent = day > 0 ? Math.max(0, (total - 0) / day).toFixed(1) + "일" : "-";
+  if ($("expoptNote")) {
+    $("expoptNote").textContent = "하루 = 사냥 " + fmtExp(hunt) + " + 몬스터파크 " + fmtExp(mp) + " + 에픽던전 " + fmtExp(epic) + " + 기타 " + fmtExp(daily) + " = " + fmtExp(day);
+  }
+}
+
+/* ---------- 잠재능력(큐브) ---------- */
+function cubeExpected(rate, pity) {
+  const p = rate / 100;
+  if (p <= 0) return Infinity;
+  if (pity > 0) return (1 - Math.pow(1 - p, pity)) / p;
+  return 1 / p;
+}
+function cubeRange(method, from, to) {
+  let tries = 0, max = 0, capped = false;
+  for (let g = from; g < to; g++) {
+    const e = cubeExpected(method.rates[g], method.pity[g]);
+    if (!isFinite(e)) return { tries: Infinity, max: Infinity };
+    tries += e;
+    if (method.pity[g] > 0) max += method.pity[g]; else { capped = true; max = Infinity; }
+  }
+  return { tries: tries, max: max };
+}
+function renderCube() {
+  if (!$("cubeMethod")) return;
+  fillSelect($("cubeMethod"), CUBE_METHODS.map(function (m) { return { key: m.key, name: m.name }; }));
+  if (!$("cubeMethod").value) $("cubeMethod").value = "meso";
+  const m = CUBE_METHODS.filter(function (x) { return x.key === $("cubeMethod").value; })[0] || CUBE_METHODS[0];
+  let from = Number($("cubeFrom").value) || 0;
+  let to = Number($("cubeTo").value) || 3;
+  if (to <= from) { to = Math.min(3, from + 1); $("cubeTo").value = String(to); }
+  if (from < 0) from = 0;
+  const lvIdx = Number($("cubeLevel").value) || 0;
+  const res = cubeRange(m, from, to);
+  setMain("cubeGain", isFinite(res.tries) ? res.tries.toFixed(1) + "회" : "불가");
+  const unit = CUBE_MESO_COST[lvIdx];
+  $("cubeMeso").textContent = m.meso ? fmtExp(res.tries * unit) : "큐브(가격 미입력)";
+  $("cubeMax").textContent = isFinite(res.max) ? res.max + "회" : "천장 없음";
+  $("cubeMaxMeso").textContent = (m.meso && isFinite(res.max)) ? fmtExp(res.max * unit) : "-";
+  const body = $("cubeTableBody");
+  if (body) {
+    body.innerHTML = CUBE_METHODS.map(function (x) {
+      return "<tr" + (x.key === m.key ? ' class="hot"' : "") + "><td>" + x.name + "</td>" +
+        x.rates.map(function (r) { return "<td>" + (r ? r + "%" : "불가") + "</td>"; }).join("") + "</tr>";
+    }).join("");
+  }
+  if ($("cubeNote")) {
+    $("cubeNote").textContent = CUBE_GRADE_NAMES[from] + " → " + CUBE_GRADE_NAMES[to] + " · " + m.name +
+      (m.meso ? " (" + (unit / 10000).toLocaleString("ko-KR") + "만 메소/회)" : "") +
+      (m.addi ? " · 에디셔널 잠재능력" : "");
+  }
+}
+
+/* ---------- 직작 비용 ---------- */
+function renderCraft() {
+  if (!$("craftLevel")) return;
+  const level = Number($("craftLevel").value) || 160;
+  const start = Math.max(0, Math.round(toolVal("craftStart", 0)));
+  const target = Math.max(start + 1, Math.round(toolVal("craftTarget", 22)));
+  const sf = sfCompute({ level: level, start: start, target: target, spare: 0, starCatch: true, guard: {}, mvp: 0, pc: false, event: "none", autoRestore: true, rate: getRate() });
+  const sfCost = sf.costMeso;
+  const cubeTo = Number($("craftCube").value) || 0;
+  let cubeCost = 0;
+  if (cubeTo > 0) {
+    const method = CUBE_METHODS[0];
+    const res = cubeRange(method, 0, cubeTo);
+    cubeCost = res.tries * CUBE_MESO_COST[1];
+  }
+  const buy = Math.max(0, toolVal("craftBuy")) * TOOL_EOK;
+  const etc = Math.max(0, toolVal("craftEtc")) * TOOL_EOK;
+  const total = sfCost + cubeCost + buy + etc;
+  setMain("craftGain", fmtExp(total) + " · " + fmtWon(total / TOOL_EOK * getRate()));
+  $("craftSf").textContent = fmtExp(sfCost);
+  $("craftCubeCost").textContent = cubeTo > 0 ? fmtExp(cubeCost) : "-";
+  $("craftOther").textContent = fmtExp(buy + etc);
+  if ($("craftNote")) {
+    $("craftNote").textContent = level + "제 " + start + "→" + target + "성 스타포스 " + fmtExp(sfCost) +
+      (cubeTo > 0 ? " + 잠재 " + CUBE_GRADE_NAMES[cubeTo] + " " + fmtExp(cubeCost) : "") +
+      " + 아이템 " + fmtExp(buy) + " + 기타 " + fmtExp(etc);
+  }
+}
+
+/* ---------- 분배금 ---------- */
+function distBoss() {
+  return BOSS_CRYSTALS.filter(function (b) { return b.name === ($("distBoss") || {}).value; })[0] || BOSS_CRYSTALS[0];
+}
+function distFillDiffs() {
+  const b = distBoss();
+  if (!$("distDiff") || !b) return;
+  $("distDiff").innerHTML = b.diffs.map(function (d) { return '<option value="' + d.d + '">' + d.d + "</option>"; }).join("");
+}
+function renderDist() {
+  if (!$("distBoss")) return;
+  if (!$("distBoss").options || !$("distBoss").options.length) {
+    $("distBoss").innerHTML = BOSS_CRYSTALS.map(function (b) { return '<option value="' + b.name + '">' + b.name + "</option>"; }).join("");
+    distFillDiffs();
+  }
+  const b = distBoss();
+  const d = (b.diffs.filter(function (x) { return x.d === $("distDiff").value; })[0]) || b.diffs[0];
+  const maxParty = d.max || 6;
+  let party = Number($("distParty").value) || 1;
+  if (party > maxParty) { party = maxParty; $("distParty").value = String(party); }
+  const fee = Number($("distFee").value) || 0;
+  const price = d.v; /* 억 */
+  const mine = price / party;
+  const net = mine * (1 - fee / 100);
+  setMain("distGain", net.toFixed(2) + "억");
+  $("distPrice").textContent = price + "억 (" + d.d + ")";
+  $("distNet").textContent = fee ? "-" + (mine * fee / 100).toFixed(2) + "억" : "수수료 없음";
+  $("distWon").textContent = fmtWon(net * getRate());
+  if ($("distNote")) $("distNote").textContent = b.name + " " + d.d + " " + price + "억 ÷ " + party + "인 = 1인 " + mine.toFixed(2) + "억 · 수수료 " + fee + "%";
+}
+
+/* ---------- 추첨기 ---------- */
+function renderPicker(noteOnly) {
+  if (!$("pickerNames")) return;
+  const names = String($("pickerNames").value || "").split(/[\n,]+/).map(function (t) { return t.trim(); }).filter(Boolean);
+  $("pickerTotal").textContent = names.length + "명";
+  $("pickerMode").textContent = "중복 없음";
+  if (noteOnly) return;
+  const n = Math.min(names.length, Math.max(1, Math.round(toolVal("pickerCount", 1))));
+  if (!names.length) { $("pickerResult").textContent = "참가자를 넣어 주세요."; return; }
+  const pool = names.slice();
+  const picked = [];
+  for (let i = 0; i < n; i++) picked.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  $("pickerResult").innerHTML = picked.map(function (p) { return "🎉 <b>" + p + "</b>"; }).join("<br>");
+  setMain("pickerGain", picked[0]);
+}
+/* ---------- 운세 ---------- */
+const FORTUNE_LINES = [
+  "오늘은 사냥이 잘 풀립니다. 젠 시간을 믿으세요.", "강화는 한 번 쉬어가는 게 좋습니다.",
+  "예상치 못한 드롭이 기다립니다. 인벤토리를 비워 두세요.", "파티원과 함께하면 운이 두 배가 됩니다.",
+  "큐브는 오후가 좋습니다. 아침엔 참으세요.", "보스 결정석을 오늘 팔면 좋은 가격을 받습니다.",
+  "한 번 더 도전해도 좋은 날입니다.", "무리한 강화는 금물, 오늘은 저장이 이득입니다.",
+  "사소한 팁 하나가 큰 수익이 됩니다.", "경험치 이벤트를 놓치지 마세요."
+];
+const FORTUNE_HUNT = ["매우 좋음", "좋음", "보통", "나쁘지 않음", "아쉬움"];
+const FORTUNE_STAR = ["대박", "무난", "주의", "한 번만", "쉬어가기"];
+const FORTUNE_ITEM = ["솔 에르다 조각", "황혼의 물방울", "검은 칠흑 결정", "아케인 심볼", "경험치 쿠폰", "운 좋으면 칠흑"];
+function hashStr(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return Math.abs(h);
+}
+function renderFortune(go) {
+  if (!$("fortuneName")) {
+    return;
+  }
+  const name = String($("fortuneName").value || "").trim();
+  if (!name) { return; }
+  const d = new Date();
+  const key = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate() + "|" + name;
+  const h = hashStr(key);
+  const line = FORTUNE_LINES[h % FORTUNE_LINES.length];
+  $("fortuneHunt").textContent = FORTUNE_HUNT[(h >> 3) % FORTUNE_HUNT.length];
+  $("fortuneStar").textContent = FORTUNE_STAR[(h >> 6) % FORTUNE_STAR.length];
+  $("fortuneItem").textContent = FORTUNE_ITEM[(h >> 9) % FORTUNE_ITEM.length];
+  setMain("fortuneGain", line);
+  if ($("fortuneResult")) $("fortuneResult").textContent = line;
+}
+
+/* ---------- 탭 진입 시 렌더 ---------- */
+function tabOfPanel(id) {
+  const keys = ["expopt", "picker", "fortune", "coupon", "elixir", "berry", "epic", "field", "cube", "craft", "dist", "mp", "afk"];
+  for (let i = 0; i < keys.length; i++) if (String(id).indexOf(keys[i]) === 0) return keys[i];
+  return "";
+}
+function renderCalcTools(name) {
+  if (!name) return;
+  switch (name) {
+    case "mp": renderMp(); break;
+    case "epic": renderEpic(); break;
+    case "berry": renderBerry(); break;
+    case "coupon": renderCoupon(); break;
+    case "elixir": renderElixir(); break;
+    case "afk": renderAfk(); break;
+    case "field": renderField(); break;
+    case "expopt": renderExpopt(); break;
+    case "cube": renderCube(); break;
+    case "craft": renderCraft(); break;
+    case "dist": renderDist(); break;
+    case "picker": renderPicker(true); break;
+    case "fortune": renderFortune(false); break;
+  }
+}
+function renderAllCalcTools() {
+  ["mp", "epic", "berry", "coupon", "elixir", "afk", "field", "expopt", "cube", "craft", "dist", "picker", "fortune"].forEach(renderCalcTools);
+}
+
 function renderTools() {
+  if (typeof renderAllCalcTools === "function") renderAllCalcTools();
   renderHunt();
   renderWeekly();
   renderSf();
@@ -7017,12 +8618,43 @@ function bindToolEvents() {
   }
 
   /* 스타포스 */
-  ["sfLevel", "sfSpare", "sfStart", "sfTarget", "sfStarCatch", "sfGuard15", "sfGuard16", "sfGuard17", "sfMvp", "sfPc", "sfDiscount30", "sfEvent100", "sfShining"].forEach(function (id) {
+  ["sfLevel", "sfSpare", "sfStart", "sfTarget", "sfStarCatch", "sfMvp", "sfPc", "sfAutoRestore"].forEach(function (id) {
     const el = $(id);
     if (!el) return;
-    el.addEventListener("input", renderSf);
-    el.addEventListener("change", renderSf);
+    el.addEventListener("input", function () { renderSf(); renderSfSim(); });
+    el.addEventListener("change", function () { sfSyncRestoreChips(); renderSf(); renderSfSim(); });
   });
+  if ($("sfEventList")) {
+    $("sfEventList").addEventListener("change", function (e) {
+      const t = e.target;
+      if (!t || t.name !== "sfEvent") return;
+      sfEventKey = t.value;
+      renderSf();
+      renderSfSim();
+    });
+  }
+  if ($("sfGuardRow")) {
+    $("sfGuardRow").addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest("[data-sf-guard]") : null;
+      if (!btn) return;
+      const st = Number(btn.getAttribute("data-sf-guard"));
+      sfGuard[st] = !sfGuard[st];
+      sfSyncGuardChips();
+      renderSf();
+      renderSfSim();
+    });
+  }
+  if ($("sfRestoreStars")) {
+    $("sfRestoreStars").addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest("[data-sf-restore]") : null;
+      if (!btn || btn.disabled) return;
+      const st = Number(btn.getAttribute("data-sf-restore"));
+      sfRestorePick[st] = !sfRestorePick[st];
+      sfSyncRestoreChips();
+      renderSf();
+      renderSfSim();
+    });
+  }
   const sfPresets = $("sfPresets");
   if (sfPresets) {
     sfPresets.addEventListener("click", function (e) {
@@ -7042,15 +8674,35 @@ function bindToolEvents() {
       switchSfPane(pane);
     });
   });
-  ["sfLevel", "sfSpare", "sfStart", "sfTarget", "sfStarCatch", "sfGuard15", "sfGuard16", "sfGuard17", "sfMvp", "sfPc", "sfDiscount30", "sfEvent100", "sfShining"].forEach(function (id) {
-    const el = $(id);
-    if (!el) return;
-    el.addEventListener("input", function () { renderSf(); renderSfSim(); });
-    el.addEventListener("change", function () { renderSf(); renderSfSim(); });
-  });
   if ($("sfSimOne")) $("sfSimOne").addEventListener("click", function () { sfSimStep(sfInputs()); renderSfSim(); });
   if ($("sfSimAuto")) $("sfSimAuto").addEventListener("click", sfSimAutoToggle);
   if ($("sfSimReset")) $("sfSimReset").addEventListener("click", function () { sfSimReset(); renderSfSim(); });
+
+  /* 메이플 도구 — 입력하면 바로 다시 계산 */
+  const calcIds = ["mpLevel", "mpPct", "mpRegion", "mpKind", "mpCount",
+    "epicLevel", "epicPct", "epicDungeon", "epicMult",
+    "berryLevel", "berryPct", "berryFarm", "berryCount",
+    "couponLevel", "couponPct", "couponType", "couponCount",
+    "elixirLevel", "elixirPct", "elixirType", "elixirCount",
+    "afkLevel", "afkPct", "afkMap", "afkHours",
+    "fieldLevel", "fieldPct", "fieldMobExp", "fieldKill", "fieldBonus", "fieldHours",
+    "expoptLevel", "expoptPct", "expoptHourly", "expoptHours", "expoptMp", "expoptEpic", "expoptDaily", "expoptTarget",
+    "cubeMethod", "cubeFrom", "cubeTo", "cubeLevel",
+    "craftLevel", "craftStart", "craftTarget", "craftCube", "craftBuy", "craftEtc",
+    "distBoss", "distDiff", "distParty", "distFee",
+    "pickerCount", "fortuneName"];
+  calcIds.forEach(function (id) {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("input", function () { renderCalcTools(tabOfPanel(id)); });
+    el.addEventListener("change", function () {
+      if (id === "distBoss") distFillDiffs();
+      renderCalcTools(tabOfPanel(id));
+    });
+  });
+  if ($("pickerBtn")) $("pickerBtn").addEventListener("click", function () { renderPicker(false); });
+  if ($("pickerNames")) $("pickerNames").addEventListener("input", function () { renderPicker(true); });
+  if ($("fortuneBtn")) $("fortuneBtn").addEventListener("click", function () { renderFortune(true); });
 
   /* 경험치 */
   ["expLevel", "expPct", "expTarget", "expBurn", "expHourly", "expHours", "expMonpa", "expEpic", "expDaily", "expWeekly"].forEach(function (id) {
@@ -7170,39 +8822,48 @@ function bindToolEvents() {
 
 
 function bindEvents() {
-  /* 상단 탭 */
-  const tabButtons = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-  tabButtons.forEach(function (btn, i) {
-    btn.addEventListener("click", function () {
-      setTab(btn.getAttribute("data-tab"), { hash: true });
-    });
-    btn.addEventListener("keydown", function (e) {
-      let idx = -1;
-      if (e.key === "ArrowRight") idx = (i + 1) % tabButtons.length;
-      if (e.key === "ArrowLeft") idx = (i - 1 + tabButtons.length) % tabButtons.length;
-      if (e.key === "Home") idx = 0;
-      if (e.key === "End") idx = tabButtons.length - 1;
-      if (idx >= 0) {
-        e.preventDefault();
-        tabButtons[idx].focus();
-        setTab(tabButtons[idx].getAttribute("data-tab"), { hash: true });
-      }
+  /* 내비게이션 드롭다운 */
+  Array.prototype.slice.call(document.querySelectorAll(".nav-item > .nav-btn")).forEach(function (btn) {
+    btn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      const item = btn.parentNode;
+      const open = item.classList.contains("open");
+      Array.prototype.slice.call(document.querySelectorAll(".nav-item.open")).forEach(function (i) { i.classList.remove("open"); });
+      item.classList.toggle("open", !open);
+      btn.setAttribute("aria-expanded", String(!open));
     });
   });
-
-  /* 해시 링크 */
-  Array.prototype.slice.call(document.querySelectorAll("[data-tab-link]")).forEach(function (a) {
-    a.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      const target = a.getAttribute("href") || "";
-      const tab = a.getAttribute("data-tab-link");
-      setTab(tab, { hash: true, scroll: false });
-      if (target.length > 1 && target !== "#" + tab) {
-        const el = document.querySelector(target);
-        if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+  const toggle = $("navToggle");
+  if (toggle) {
+    toggle.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      const bar = $("navBar");
+      const open = bar.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
     });
+  }
+  document.addEventListener("click", function (ev) {
+    if (ev.target && ev.target.closest && (ev.target.closest(".nav") || ev.target.closest("#navToggle"))) return;
+    closeNav();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") closeNav();
+  });
+
+  /* 탭 이동 (드롭다운 메뉴 · 하위 탭 · 해시 링크 모두 위임으로 처리) */
+  document.addEventListener("click", function (ev) {
+    const el = ev.target && ev.target.closest ? ev.target.closest("[data-tab-link]") : null;
+    if (!el) return;
+    ev.preventDefault();
+    const target = el.getAttribute("href") || "";
+    const tab = el.getAttribute("data-tab-link");
+    setTab(tab, { hash: true, scroll: false });
+    if (target.length > 1 && target !== "#" + tab) {
+      const box = document.querySelector(target);
+      if (box) { box.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   /* 위임 클릭 */
