@@ -1193,7 +1193,7 @@
   .exp-total-sub { font-size: 12px; font-weight: 800; color: var(--ink-2); margin-top: 3px; }
   .exp-bar { height: 9px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 9px; }
   .exp-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-ink)); border-radius: 999px; transition: width .25s ease; }
-  .exp-break { margin-top: 10px; max-height: 280px; overflow-y: auto; }
+  .exp-break { margin-top: 10px; max-height: 300px; overflow-y: auto; scrollbar-gutter: stable; padding-right: 2px; }
   .exp-break .mini-table td:first-child { white-space: normal; }
   @media (max-width: 860px) { .exp-sum-card { position: static; } }
 
@@ -2545,7 +2545,7 @@
     <div class="price-head">
       <p class="eyebrow">오늘 루틴 · 경험치</p>
       <h2>닉네임으로 오늘 오르는 경험치</h2>
-      <p class="lead">캐릭터를 불러오면 내 레벨에 맞는 <strong>몬스터파크 · 익몬 · 에픽던전 · 심볼 일퀘</strong>가 자동으로 켜집니다. 항목마다 오르는 경험치와 <strong>현재 레벨 기준 %</strong>를 바로 보고, 오늘 돌리면 몇 %가 되는지 한 화면에서 확인하세요.</p>
+      <p class="lead" style="word-break:keep-all;">캐릭터를 불러오면 <strong>몬스터파크·익몬·에픽던전·심볼 일퀘</strong>가 내 레벨에 맞게 자동으로 켜집니다. 항목마다 오르는 경험치와 <strong>현재 레벨 기준 %</strong>를 보고, 오늘 몇 %가 되는지 확인하세요.</p>
     </div>
 
     <div class="card exp-search-card">
