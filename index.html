@@ -1343,7 +1343,8 @@
   .spend-scope-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
   .spend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); gap: 11px; margin-top: 12px; }
   .spend-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
-  .spend-card.open { border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+  .spend-card.open { grid-column: 1 / -1; border-color: var(--line-strong); box-shadow: var(--shadow-md); }
+  .spend-card.open .spend-rows { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .spend-card-btn {
     display: block; width: 100%; padding: 14px 15px 13px; border: 0; background: none;
     color: inherit; font: inherit; text-align: left; cursor: pointer;
@@ -1366,6 +1367,8 @@
   .spend-char-tag { padding: 1px 6px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); font-size: 10.5px; font-weight: 800; }
   .spend-row-sub { margin-top: 1px; font-size: 11.5px; color: var(--ink-3); line-height: 1.45; word-break: keep-all; }
   .spend-sum { margin-top: 12px; padding: 16px 16px 14px; border-radius: var(--radius); background: var(--ink); color: var(--bg); }
+  :root[data-theme="dark"] .spend-sum { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-strong); }
+  :root[data-theme="dark"] .spend-sum-char { background: var(--surface-3); }
   .spend-sum-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 800; opacity: .82; }
   .spend-sum-count { font-family: var(--mono); font-size: 13px; }
   .spend-sum-chars { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
@@ -8383,7 +8386,7 @@ function spendApiGet(url) {
 }
 function spendApiError(r, name) {
   if (r.status === 503) return "아직 넥슨 API 키가 연결되지 않았습니다.";
-  if (r.status === 404) return "'" + name + "' 캐릭터를 찾지 못했습니다. 닉네임을 확인해 주세요.";
+  if (r.status === 404 || r.status === 400) return "'" + name + "' 캐릭터를 찾지 못했습니다. 닉네임을 확인해 주세요.";
   const msg = r.body && r.body.message ? r.body.message : "캐릭터 정보를 불러오지 못했습니다(오류 " + r.status + ").";
   return msg;
 }
@@ -8457,16 +8460,17 @@ async function spendRun(opts) {
       base = idRes.body.data;
     }
 
-    let names = [];
+    const names = [];
+    if (main) names.push(main);
     if (spendState.scope === "champ") {
       if (base) {
         const uc = await spendApiGet("/api/nexon?action=unionChampion&ocid=" + encodeURIComponent(base.ocid));
         spendState.apiChamps = uc.body && uc.body.ok ? spendChampionNames(uc.body.data) : [];
       }
-      names = spendState.apiChamps.length ? spendState.apiChamps.slice(0, SPEND_CHAMP_MAX) : chips.slice(0, SPEND_CHAMP_MAX);
-      if (!names.length && main) names = [main];
-    } else {
-      names = [main];
+      const pool = spendState.apiChamps.length ? spendState.apiChamps : chips;
+      pool.forEach(function (nm) {
+        if (names.indexOf(nm) < 0 && names.length < SPEND_CHAMP_MAX) names.push(nm);
+      });
     }
 
     const chars = [];
@@ -8484,9 +8488,14 @@ async function spendRun(opts) {
 
     spendState.chars = chars;
     if (chars.length) {
-      spendState.note = (spendState.scope === "champ"
-        ? "유니온 챔피언 " + chars.length + "명을 분석했어요."
-        : chars[0].name + " 한 캐릭터를 분석했어요.");
+      const extra = chars.filter(function (c) { return c.name !== main; }).length;
+      if (spendState.scope === "champ") {
+        spendState.note = extra > 0
+          ? "유니온 챔피언 " + extra + "명" + (main ? " + " + main : "") + "을 함께 분석했어요."
+          : (main ? main + " 한 캐릭터만 분석했어요. 챔피언 닉네임을 넣으면 함께 봅니다." : "분석할 캐릭터가 없습니다.");
+      } else {
+        spendState.note = chars[0].name + " 한 캐릭터를 분석했어요.";
+      }
       if (fails.length) spendState.note += " 불러오지 못한 캐릭터: " + fails.join(", ");
     } else {
       spendState.error = fails.length ? fails.join(" / ") : "분석할 캐릭터가 없습니다.";
