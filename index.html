@@ -1343,8 +1343,17 @@
   .spend-scope-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
   .spend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); gap: 11px; margin-top: 12px; }
   .spend-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
-  .spend-card.open { grid-column: 1 / -1; border-color: var(--line-strong); box-shadow: var(--shadow-md); }
-  .spend-card.open .spend-rows { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .spend-card.open { border-color: var(--accent); box-shadow: var(--shadow-md); }
+  .spend-detail { margin-top: 12px; }
+  .spend-detail-head { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
+  .spend-detail-count { margin-left: auto; font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: var(--accent-ink); }
+  .spend-detail-close {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .spend-detail-tip { margin: 6px 0 12px; font-size: 11.5px; color: var(--ink-3); line-height: 1.5; word-break: keep-all; }
+  .spend-detail-rows { padding: 0; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 4px 16px; }
+  .spend-detail-rows .spend-row { border-top: 1px dashed var(--line); padding-top: 8px; }
 .spend-card-btn {
     display: block; width: 100%; padding: 14px 15px 13px; border: 0; background: none;
     color: inherit; font: inherit; text-align: left; cursor: pointer;
@@ -3714,6 +3723,7 @@
 
     <div class="spend-sum" id="spendSummary" hidden></div>
     <div class="spend-grid" id="spendCards" hidden></div>
+    <div id="spendDetail" hidden></div>
 
     <div class="card" id="spendChampBox" hidden>
       <div class="card-title">유니온 챔피언 <span class="hint">닉네임을 직접 추가해도 됩니다</span></div>
@@ -8008,11 +8018,11 @@ const SPEND_SCROLL_SLOTS = ["모자", "상의", "하의", "신발", "장갑", "�
 const SPEND_GRADE_LABELS = ["없음", "레어", "에픽", "유니크", "레전드리"];
 
 const SPEND_CARDS = [
-  { key: "flame", icon: "🔥", title: "환생의 불꽃", unit: "곳", empty: "추옵은 충분해요", sub: "추옵이 부족한 부위" },
-  { key: "memento", icon: "🧊", title: "메멘토 큐브", unit: "곳", empty: "손볼 곳이 없어요", sub: "가위로 거래되는 장비" },
-  { key: "karma", icon: "🔷", title: "카르마 큐브", unit: "곳", empty: "손볼 곳이 없어요", sub: "교환 불가 장비" },
-  { key: "prop", icon: "🧪", title: "성향 비약", unit: "개", empty: "전부 만렙이에요", sub: "100레벨 미만 성향" },
-  { key: "scroll", icon: "📜", title: "주문의 흔적", unit: "곳", empty: "작이 끝났어요", sub: "업그레이드 남은 부위" }
+  { key: "flame", icon: "🔥", title: "환생의 불꽃", unit: "곳", empty: "추옵은 충분해요", sub: "추옵이 부족한 부위", tip: "보스 세팅 장비 중 추옵 환산(주스탯 + 공마×4 + 올스탯%×10)이 레벨대 기준보다 낮은 순서입니다." },
+  { key: "memento", icon: "🧊", title: "메멘토 큐브", unit: "곳", empty: "손볼 곳이 없어요", sub: "가위로 거래되는 장비", tip: "가위 사용이 가능한(교환 가능) 장비에서 잠재를 먼저 손볼 곳입니다." },
+  { key: "karma", icon: "🔷", title: "카르마 큐브", unit: "곳", empty: "손볼 곳이 없어요", sub: "교환 불가 장비", tip: "교환 불가(장착 중) 장비에서 잠재를 먼저 손볼 곳입니다. 잠재 없음 → 에픽·레어 → 유효옵 부족 순서예요." },
+  { key: "prop", icon: "🧪", title: "성향 비약", unit: "개", empty: "전부 만렙이에요", sub: "100레벨 미만 성향", tip: "성향은 만렙 100입니다. 보스·사냥에 유효한 순서(통찰력 → 카리스마 → 감성 …)로 보여 드립니다." },
+  { key: "scroll", icon: "📜", title: "주문의 흔적", unit: "곳", empty: "작이 끝났어요", sub: "업그레이드 남은 부위", tip: "남은 업그레이드 횟수가 있거나 황금망치를 아직 안 쓴 부위입니다. 손재주 100이면 15%·30% 작 성공률이 올라갑니다." }
 ];
 
 function spendNum(v) {
@@ -8524,16 +8534,21 @@ function spendRowHtml(r) {
 function spendCardHtml(card, rows) {
   const open = spendState.open === card.key;
   const num = rows.length;
-  let html = '<div class="spend-card' + (open ? " open" : "") + (num ? "" : " empty") + '" data-key="' + card.key + '">' +
+  return '<div class="spend-card' + (open ? " open" : "") + (num ? "" : " empty") + '" data-key="' + card.key + '">' +
     '<button class="spend-card-btn" type="button" data-act="spend-card" data-card="' + card.key + '" aria-expanded="' + (open ? "true" : "false") + '">' +
     '<span class="spend-card-top"><span aria-hidden="true">' + card.icon + "</span>" + card.title + "</span>" +
     '<span class="spend-card-num">' + num + "<small>" + card.unit + "</small></span>" +
     '<span class="spend-card-sub">' + (num ? card.sub : card.empty) + "</span>" +
-    "</button>";
-  if (open && num) {
-    html += '<ul class="spend-rows">' + rows.map(spendRowHtml).join("") + "</ul>";
-  }
-  return html + "</div>";
+    "</button></div>";
+}
+/* 펼친 카드의 상세 — 그리드 아래 전체 폭 카드로 보여 줍니다 */
+function spendDetailHtml(card, rows) {
+  return '<div class="card spend-detail">' +
+    '<div class="spend-detail-head"><span class="spend-detail-icon" aria-hidden="true">' + card.icon + "</span>" +
+    "<b>" + card.title + '</b><span class="spend-detail-count">' + rows.length + card.unit + "</span>" +
+    '<button class="spend-detail-close" type="button" data-act="spend-card" data-card="' + card.key + '" aria-label="접기">✕</button></div>' +
+    '<p class="note spend-detail-tip">' + card.tip + "</p>" +
+    '<ul class="spend-rows spend-detail-rows">' + rows.map(spendRowHtml).join("") + "</ul></div>";
 }
 function spendSummaryHtml(chars) {
   const list = chars.map(function (c) {
@@ -8577,12 +8592,25 @@ function renderSpend() {
   if (!spendState.chars.length) {
     if (summary) { summary.hidden = true; summary.innerHTML = ""; }
     if (cards) { cards.hidden = true; cards.innerHTML = ""; }
+    if ($("spendDetail")) { $("spendDetail").hidden = true; $("spendDetail").innerHTML = ""; }
   } else {
     const merged = spendMergeChars(spendState.chars);
     if (summary) { summary.hidden = false; summary.innerHTML = spendSummaryHtml(spendState.chars); }
     if (cards) {
       cards.hidden = false;
       cards.innerHTML = SPEND_CARDS.map(function (c) { return spendCardHtml(c, merged[c.key] || []); }).join("");
+    }
+    const detail = $("spendDetail");
+    if (detail) {
+      const openCard = SPEND_CARDS.filter(function (c) { return c.key === spendState.open; })[0];
+      const openRows = openCard ? (merged[openCard.key] || []) : [];
+      if (openCard && openRows.length) {
+        detail.hidden = false;
+        detail.innerHTML = spendDetailHtml(openCard, openRows);
+      } else {
+        detail.hidden = true;
+        detail.innerHTML = "";
+      }
     }
   }
 

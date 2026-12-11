@@ -507,12 +507,13 @@ var cardHtml = document.getElementById("spendCards").innerHTML;
 ok(document.getElementById("spendCards").hidden === false, "재화: 카드 그리드 표시");
 ok(cardHtml.indexOf("환생의 불꽃") >= 0 && cardHtml.indexOf("메멘토 큐브") >= 0 && cardHtml.indexOf("카르마 큐브") >= 0 &&
    cardHtml.indexOf("성향 비약") >= 0 && cardHtml.indexOf("주문의 흔적") >= 0, "재화: 재화 5장 카드 렌더");
-ok(cardHtml.indexOf("모자") >= 0 && cardHtml.indexOf("추옵 환산") >= 0, "재화: 펼친 카드에 부위·이유 표시");
+var detailHtml = document.getElementById("spendDetail").innerHTML;
+ok(document.getElementById("spendDetail").hidden === false && detailHtml.indexOf("모자") >= 0 && detailHtml.indexOf("추옵 환산") >= 0, "재화: 펼친 카드 상세에 부위·이유 표시");
 ok(document.getElementById("spendSummary").innerHTML.indexOf("쿠오재우모야") >= 0, "재화: 요약 카드에 캐릭터 표시");
 ok(document.getElementById("spendNote").hidden === false && document.getElementById("spendNote").textContent.indexOf("쿠오재우모야") >= 0, "재화: 안내 문구 표시");
 spendState.open = "";
 renderSpend();
-ok(document.getElementById("spendCards").innerHTML.indexOf("추옵 환산") < 0, "재화: 접힌 카드는 상세 숨김");
+ok(document.getElementById("spendDetail").hidden === true && document.getElementById("spendDetail").innerHTML === "", "재화: 접으면 상세 숨김");
 
 /* ---- 5. 공통 ---- */
 ok(fmtDuration(2) === "2시간", "표기: 2시간");
