@@ -514,6 +514,12 @@ ok(document.getElementById("spendNote").hidden === false && document.getElementB
 spendState.open = "";
 renderSpend();
 ok(document.getElementById("spendDetail").hidden === true && document.getElementById("spendDetail").innerHTML === "", "재화: 접으면 상세 숨김");
+spendState.open = "prop";
+renderSpend();
+var propDetail = document.getElementById("spendDetail").innerHTML;
+ok(propDetail.indexOf("통찰력") >= 0 && propDetail.indexOf("남은 100레벨") >= 0, "재화: 성향 상세에 이름·남은 레벨", propDetail.indexOf("통찰력") >= 0);
+ok(propDetail.indexOf("spend-char-tag") < 0, "재화: 한 캐릭터면 이름표 생략");
+spendState.open = "";
 
 /* ---- 5. 공통 ---- */
 ok(fmtDuration(2) === "2시간", "표기: 2시간");

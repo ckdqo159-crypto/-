@@ -8520,15 +8520,16 @@ async function spendRun(opts) {
   }
 }
 
-function spendIcon(url) {
-  if (!url) return '<span class="spend-row-icon" aria-hidden="true">·</span>';
+function spendIcon(url, fallback) {
+  if (!url) return '<span class="spend-row-icon" aria-hidden="true">' + escapeHtml(fallback || "·") + "</span>";
   return '<img class="spend-row-icon" src="' + escapeHtml(url) + '" alt="" loading="lazy">';
 }
-function spendRowHtml(r) {
-  const tag = r.char ? '<span class="spend-char-tag">' + escapeHtml(r.char) + "</span>" : "";
-  return '<li class="spend-row">' + spendIcon(r.icon) +
-    '<div class="spend-row-main"><div class="spend-row-title"><b>' + escapeHtml(r.slot) + "</b>" +
-    escapeHtml(r.name) + tag + "</div>" +
+function spendRowHtml(r, multi) {
+  const head = r.slot ? escapeHtml(r.slot) : (r.label || "");
+  const tag = multi && r.char ? '<span class="spend-char-tag">' + escapeHtml(r.char) + "</span>" : "";
+  return '<li class="spend-row">' + spendIcon(r.icon, String(r.label || r.slot || "").slice(0, 1)) +
+    '<div class="spend-row-main"><div class="spend-row-title"><b>' + escapeHtml(head) + "</b>" +
+    escapeHtml(r.name || "") + tag + "</div>" +
     '<div class="spend-row-sub">' + escapeHtml(r.reason || "") + "</div></div></li>";
 }
 function spendCardHtml(card, rows) {
@@ -8542,13 +8543,13 @@ function spendCardHtml(card, rows) {
     "</button></div>";
 }
 /* 펼친 카드의 상세 — 그리드 아래 전체 폭 카드로 보여 줍니다 */
-function spendDetailHtml(card, rows) {
+function spendDetailHtml(card, rows, multi) {
   return '<div class="card spend-detail">' +
     '<div class="spend-detail-head"><span class="spend-detail-icon" aria-hidden="true">' + card.icon + "</span>" +
     "<b>" + card.title + '</b><span class="spend-detail-count">' + rows.length + card.unit + "</span>" +
     '<button class="spend-detail-close" type="button" data-act="spend-card" data-card="' + card.key + '" aria-label="접기">✕</button></div>' +
     '<p class="note spend-detail-tip">' + card.tip + "</p>" +
-    '<ul class="spend-rows spend-detail-rows">' + rows.map(spendRowHtml).join("") + "</ul></div>";
+    '<ul class="spend-rows spend-detail-rows">' + rows.map(function (r) { return spendRowHtml(r, multi); }).join("") + "</ul></div>";
 }
 function spendSummaryHtml(chars) {
   const list = chars.map(function (c) {
@@ -8606,7 +8607,7 @@ function renderSpend() {
       const openRows = openCard ? (merged[openCard.key] || []) : [];
       if (openCard && openRows.length) {
         detail.hidden = false;
-        detail.innerHTML = spendDetailHtml(openCard, openRows);
+        detail.innerHTML = spendDetailHtml(openCard, openRows, spendState.chars.length > 1);
       } else {
         detail.hidden = true;
         detail.innerHTML = "";

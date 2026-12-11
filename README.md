@@ -52,7 +52,7 @@
 | 장비·프리셋·성향·유니온 챔피언 | 넥슨 Open API `character/item-equipment`(프리셋 1~3 포함)·`character/propensity`·`user/union-champion` |
 | 재화 추천 기준 | 추옵 = 주스탯 + 공마×4 + 올스탯%×10, 레벨대별 참고선(100제 45 ~ 200제 160). 성향 효과는 만렙 100 기준 공개 자료 |
 
-값을 바꾼 뒤에는 `python3 tools/test_page.py`로 검증하세요(2026-12-11 기준 435개 통과 · 페이지·프록시 포함).
+값을 바꾼 뒤에는 `python3 tools/test_page.py`로 검증하세요(2026-12-11 기준 437개 통과 · 페이지·프록시 포함).
 
 ## 파일
 
