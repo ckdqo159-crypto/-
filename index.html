@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>메이플 유틸리티 20종 · 스타포스·보스 수익·경험치·잠재능력·분배금</title>
 <meta name="description" content="스타포스 기대 비용(흔적 복구 최적화·이벤트 9종), 보스 결정석 수익과 분배금, 재획 수익, 주보캐 효율, 경험치 계산(몬스터파크·에픽던전·딸기농장·EXP쿠폰·성장의 비약·잠수맵), 잠재능력(큐브) 등급업 기대값, 직작 비용, MVP작 회수율, 실시간 사냥 측정과 패링 타이머를 한 화면에. 설치·회원가입 없이 무료.">
-<meta name="keywords" content="메이플 계산기, 메이플 보스 수익, 메이플 결정석 가격표, 보스 결정석, 결정석 시세, 주간 보스 12마리, 메이플ID당 90개, 메이플 수익 계산기, 재획 수익 계산기, 사냥 수익, 메획, 아획, 솔 에르다 조각, 주보캐, 주보캐 효율, 스타포스 계산기, 스타포스 시뮬레이터, 스타포스 기댓값, 스타포스 비용, 파괴방지, 메이플 경험치 계산기, 레벨업 경험치, 하이퍼버닝, 버닝비욘드, MVP작, MVP 등급, 위습의 원더베리, 원더베리 확률, 원더 블랙 펫, 부티크 기프트, 부티크 티켓, 메소마켓, 재획 일지, 최초의 대적자, 대적자 패링 타이밍, 패링 타이머, 보스 타이머, 힘의 순환, 칠흑, 광휘, 연마석, 시드링, 검은 마법사 결정석, 파티 분배, 경매장 수수료">
+<meta name="keywords" content="메이플 계산기, 메이플 보스 수익, 메이플 결정석 가격표, 보스 결정석, 결정석 시세, 주간 보스 12마리, 메이플ID당 90개, 메이플 수익 계산기, 재획 수익 계산기, 사냥 수익, 메획, 아획, 솔 에르다 조각, 주보캐, 주보캐 효율, 스타포스 계산기, 스타포스 시뮬레이터, 스타포스 기댓값, 스타포스 비용, 파괴방지, 메이플 경험치 계산기, 레벨업 경험치, 하이퍼버닝, 버닝비욘드, MVP작, MVP 등급, 메소마켓, 재획 일지, 최초의 대적자, 대적자 패링 타이밍, 패링 타이머, 보스 타이머, 힘의 순환, 칠흑, 광휘, 연마석, 시드링, 검은 마법사 결정석, 파티 분배, 경매장 수수료">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="메이플 보스 수익">
 <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
@@ -2959,156 +2959,6 @@
       </div>
     </div>
 
-    <div class="card" id="mvpGachaCard">
-      <div class="card-title">④ 원더베리 · 부티크 기대 회수 <span class="hint">가챠형 캐시템</span></div>
-      <div class="chips" style="margin-bottom:10px;" role="tablist" aria-label="가챠 상품 선택">
-        <button class="chip active" type="button" role="tab" aria-selected="true" id="gachaTabBerry">위습의 원더베리</button>
-        <button class="chip" type="button" role="tab" aria-selected="false" id="gachaTabBoutique">부티크 기프트</button>
-      </div>
-
-      <div id="gachaBerry" role="tabpanel" aria-labelledby="gachaTabBerry">
-        <div class="field-grid">
-          <div class="field-col">
-            <label for="gbPack">구매 묶음</label>
-            <select class="select" id="gbPack">
-              <option value="m11" selected>11개 · 54,000 C (개당 4,909 C)</option>
-              <option value="m1">단품 · 5,400 C</option>
-            </select>
-          </div>
-          <div class="field-col">
-            <label for="gbCount">사용 개수</label>
-            <div class="input-suffix"><input class="input" id="gbCount" type="number" min="1" step="1" inputmode="numeric" value="11"><span>개</span></div>
-          </div>
-          <div class="field-col">
-            <label for="gbBlack">원더 블랙 펫 시세 (9.96%)</label>
-            <div class="input-suffix"><input class="input" id="gbBlack" type="number" min="0" step="0.1" inputmode="decimal" placeholder="예: 3.5"><span>억</span></div>
-          </div>
-          <div class="field-col">
-            <label for="gbNormal">원더 일반 펫 시세 (60%)</label>
-            <div class="input-suffix"><input class="input" id="gbNormal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 0.3"><span>억</span></div>
-          </div>
-          <div class="field-col">
-            <label for="gbItem">펫 소모품 시세 (30.04%)</label>
-            <div class="input-suffix"><input class="input" id="gbItem" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 0.05"><span>억</span></div>
-          </div>
-        </div>
-        <div class="result-box" style="margin-top:10px;">
-          <div class="result-main">
-            <span class="label">기대 회수율</span>
-            <span class="value" id="gbRate">-</span>
-            <span class="won" id="gbRateNote"></span>
-          </div>
-          <div class="kv-list">
-            <div class="kv"><span class="k">총 캐시</span><span class="v" id="gbCash">-</span></div>
-            <div class="kv"><span class="k">투입 현금</span><span class="v" id="gbPaid">-</span></div>
-            <div class="kv"><span class="k">기대 획득 (블랙·일반·소모품)</span><span class="v" id="gbCounts">-</span></div>
-            <div class="kv"><span class="k">기대 메소</span><span class="v" id="gbMeso">-</span></div>
-            <div class="kv"><span class="k">기대 회수 금액</span><span class="v" id="gbBack">-</span></div>
-            <div class="kv"><span class="k">실지출</span><span class="v" id="gbLoss">-</span></div>
-            <div class="kv"><span class="k">본전이 되는 원더 블랙 시세</span><span class="v" id="gbBreak">-</span></div>
-          </div>
-        </div>
-        <div class="preset-row" style="margin-top:8px;">
-          <button class="btn small" type="button" id="gbApply">③ 캐시템 표에 반영</button>
-          <span class="note" id="gbStatus" aria-live="polite"></span>
-        </div>
-        <p class="note note-block">위습의 원더베리는 1개 <b>5,400 캐시</b>, 11개 <b>54,000 캐시</b>(개당 4,909 캐시)이고 <b>넥슨캐시 전용</b>입니다(메이플포인트·마일리지 사용 불가). 1개를 쓰면 <b>원더 블랙 9.96% · 원더 일반 펫 60% · 펫 소모품 30.04%</b> 확률로 하나가 나오고, 펫은 사용 전 1회 교환할 수 있습니다. 교환하지 않은 원더 펫은 원더베리 금액의 10%(단품 540 메포)로 페이백되니, 경매장 시세가 그보다 낮으면 페이백이 낫습니다. 넥슨쇼핑에는 21개 100,000원 팩(개당 4,762원)도 있습니다. 넥슨캐시로 사고 상자를 열면 그 금액이 MVP 13주 합계에 잡힙니다(상자류는 개봉 시 반영).</p>
-        <details class="exp-groups" style="margin-top:8px;">
-          <summary>위습의 원더베리 공식 확률표 (2026-09-24 이후)</summary>
-          <div class="wrap">
-            <table class="exp-table">
-              <thead><tr><th scope="col">구분</th><th scope="col">아이템</th><th scope="col">확률</th></tr></thead>
-              <tbody>
-                <tr><td>희귀</td><td>이그넬라</td><td>3.32%</td></tr>
-                <tr><td>희귀</td><td>아쿠엘</td><td>3.32%</td></tr>
-                <tr><td>희귀</td><td>윈디르</td><td>3.32%</td></tr>
-                <tr><td>상급</td><td>카투</td><td>12.00%</td></tr>
-                <tr><td>상급</td><td>카티엘</td><td>12.00%</td></tr>
-                <tr><td>상급</td><td>파라키</td><td>12.00%</td></tr>
-                <tr><td>상급</td><td>쿠키베어</td><td>12.00%</td></tr>
-                <tr><td>상급</td><td>뚠냥</td><td>12.00%</td></tr>
-                <tr><td>노멀</td><td>오가닉 원더 쿠키</td><td>15.02%</td></tr>
-                <tr><td>노멀</td><td>고농축 프리미엄 생명의 물</td><td>15.02%</td></tr>
-              </tbody>
-            </table>
-            <p class="note">희귀 9.96% · 상급 60% · 노멀 30.04%. 시즌이 바뀌면 펫 이름만 달라지고 등급 비율은 같습니다.</p>
-          </div>
-        </details>
-      </div>
-
-      <div id="gachaBoutique" role="tabpanel" aria-labelledby="gachaTabBoutique" hidden>
-        <div class="field-grid">
-          <div class="field-col">
-            <label for="gqCount">사용 횟수 (1개 3,300 C)</label>
-            <div class="input-suffix"><input class="input" id="gqCount" type="number" min="1" step="1" inputmode="numeric" value="10"><span>회</span></div>
-          </div>
-          <div class="field-col">
-            <label for="gqFever">피버타임</label>
-            <label class="note" style="display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;"><input type="checkbox" id="gqFever" checked style="accent-color:var(--accent);width:16px;height:16px;"> 10회마다 티켓 2배</label>
-          </div>
-          <div class="field-col">
-            <label for="gqTickets">1회당 기대 티켓</label>
-            <div class="input-suffix"><input class="input" id="gqTickets" type="number" min="0" step="0.001" inputmode="decimal" value="3.276"><span>개</span></div>
-          </div>
-          <div class="field-col">
-            <label for="gqItem">교환할 아이템</label>
-            <select class="select" id="gqItem"><option value="custom">직접 입력</option></select>
-          </div>
-          <div class="field-col">
-            <label for="gqNeed">필요 티켓</label>
-            <div class="input-suffix"><input class="input" id="gqNeed" type="number" min="1" step="1" inputmode="numeric" value="130"><span>개</span></div>
-          </div>
-          <div class="field-col">
-            <label for="gqPrice">그 아이템 경매장 시세</label>
-            <div class="input-suffix"><input class="input" id="gqPrice" type="number" min="0" step="0.1" inputmode="decimal" placeholder="예: 9"><span>억</span></div>
-          </div>
-        </div>
-        <div class="result-box" style="margin-top:10px;">
-          <div class="result-main">
-            <span class="label">기대 회수율</span>
-            <span class="value" id="gqRate">-</span>
-            <span class="won" id="gqRateNote"></span>
-          </div>
-          <div class="kv-list">
-            <div class="kv"><span class="k">총 캐시</span><span class="v" id="gqCash">-</span></div>
-            <div class="kv"><span class="k">투입 현금</span><span class="v" id="gqPaid">-</span></div>
-            <div class="kv"><span class="k">기대 티켓</span><span class="v" id="gqTicketTotal">-</span></div>
-            <div class="kv"><span class="k">티켓 1개당</span><span class="v" id="gqPerTicket">-</span></div>
-            <div class="kv"><span class="k">기대 메소</span><span class="v" id="gqMeso">-</span></div>
-            <div class="kv"><span class="k">기대 회수 금액</span><span class="v" id="gqBack">-</span></div>
-            <div class="kv"><span class="k">실지출</span><span class="v" id="gqLoss">-</span></div>
-            <div class="kv"><span class="k">본전이 되는 아이템 시세</span><span class="v" id="gqBreak">-</span></div>
-          </div>
-        </div>
-        <div class="preset-row" style="margin-top:8px;">
-          <button class="btn small" type="button" id="gqApply">③ 캐시템 표에 반영</button>
-          <span class="note" id="gqStatus" aria-live="polite"></span>
-        </div>
-        <p class="note note-block">부티크 기프트는 시즌 판매 상품으로 1개 <b>3,300 캐시</b>(10개 33,000 캐시)이고 <b>넥슨캐시 전용</b>입니다(메이플포인트·마일리지 사용 불가). 쓰면 확률에 따라 <b>부티크 티켓 1~1,000개</b>가 나오고, 10회마다 피버타임으로 2배가 됩니다. 공식 확률표 기준 기대값은 10회당 약 32.8개(1회당 3.28개)이고, 피버를 빼면 1회당 2.42개입니다. 티켓은 교환 목록의 코디 아이템으로 바꿔 경매장에 넘기는 구조라 <b>무엇으로 바꾸느냐</b>가 회수율을 크게 바꿉니다. 교환 목록은 2026-04 시즌 공식 표 기준이니 시즌마다 필요 티켓을 확인하세요.</p>
-        <details class="exp-groups" style="margin-top:8px;">
-          <summary>부티크 티켓 공식 확률표 (2026-04-16 시즌)</summary>
-          <div class="wrap">
-            <table class="exp-table">
-              <thead><tr><th scope="col">티켓</th><th scope="col">일반</th><th scope="col">피버</th></tr></thead>
-              <tbody>
-                <tr><td>1개</td><td>49.94%</td><td>-</td></tr>
-                <tr><td>2개</td><td>25.95%</td><td>-</td></tr>
-                <tr><td>3개</td><td>12.00%</td><td>-</td></tr>
-                <tr><td>4개</td><td>5.00%</td><td>-</td></tr>
-                <tr><td>5개</td><td>2.00%</td><td>94.74%</td></tr>
-                <tr><td>6~10개</td><td>4.75%</td><td>4.90%</td></tr>
-                <tr><td>50개</td><td>0.30%</td><td>0.30%</td></tr>
-                <tr><td>100개</td><td>0.03%</td><td>0.03%</td></tr>
-                <tr><td>500개</td><td>0.02%</td><td>0.02%</td></tr>
-                <tr><td>1000개</td><td>0.01%</td><td>0.01%</td></tr>
-              </tbody>
-            </table>
-            <p class="note">피버타임에는 최소 5개(2배 적용 시 10개)가 나오고, 10회마다 1회 적용됩니다.</p>
-          </div>
-        </details>
-      </div>
-    </div>
-
     <div class="ad-slot" aria-hidden="true"><!-- AdSense Slot --></div>
   </section>
 
@@ -4165,8 +4015,6 @@
       <h3>MVP작 — 등급과 회수율</h3>
       <p>MVP 등급은 <b>이번 주를 포함한 최근 13주</b> 동안 메이플ID에서 쓴 넥슨캐시 합계로 정해집니다(브론즈 15만 · 실버 30만 · 골드 60만 · 다이아 90만 · 레드 150만 · 블랙 250만 캐시). 계산기에 지금까지 쓴 금액을 넣으면 현재 등급과 목표 등급까지 남은 금액, 그 금액을 캐시템으로 채울 때의 실지출을 보여 줍니다. 캐시템 표에는 아이템별 캐시 원가·수량·경매장 판매가를 넣고, 충전 비율과 물통 시세, 경매장 수수료(5%·3%)를 반영한 <b>회수율</b>을 계산합니다. 회수율 100%면 본전이고, 그 아래 차이가 곧 등급을 올리는 데 든 돈입니다.</p>
 
-      <p>🌰 <b>원더베리·부티크 기대 회수</b> — 확률형 캐시템은 값이 정해진 판매가가 없어서, 공식 확률표로 <b>기대 획득량</b>을 먼저 구합니다. 위습의 원더베리는 1개 5,400캐시(11개 54,000캐시)로 원더 블랙 9.96% · 원더 일반 펫 60% · 펫 소모품 30.04%가 나오니, 세 갈래의 경매장 시세를 넣으면 1개당 기대 메소와 회수율이 나옵니다. 부티크 기프트는 1개 3,300캐시로 부티크 티켓을 뽑는 상품이라, 10회마다 오는 피버(2배)를 넣어 1회당 기대 티켓(약 3.28개)을 구하고, <b>어떤 교환 아이템으로 바꿀지</b>와 그 시세를 넣으면 티켓 1개 가치와 회수율이 나옵니다. 두 계산 모두 [③ 캐시템 표에 반영]을 누르면 기대값이 표에 한 줄로 들어가 종합 회수율에 합산됩니다.</p>
-
       <h3>재획 일지와 쿠폰 타이머</h3>
       <p>🌿 재획 수익 탭 아래 <b>재획 일지</b>에 날짜·시간·메소·조각·소재비를 기록하면 오늘/이번 주(목요일부터)/이번 달 실수익을 모아 줍니다. 계산기 값을 그대로 불러오는 버튼도 있습니다. 기록은 서버로 가지 않고 이 브라우저에만 저장됩니다. ⏱️ 탭의 <b>쿠폰·도핑 타이머</b>는 여러 개를 동시에 돌릴 수 있고, 0초가 되면 비프음과 알림으로 알려 줍니다. 일일 리셋(매일 0시)과 주간 리셋(목요일 0시)까지 남은 시간도 함께 보여 줍니다.</p>
 
@@ -4263,10 +4111,6 @@
         <details>
           <summary>MVP작 회수율은 어떻게 계산하나요?</summary>
           <div class="answer"><p>(경매장 판매가 × (1 − 수수료) × 물통 시세) ÷ (캐시 원가 × 충전 비율)입니다. 예를 들어 3,300캐시 아이템을 2억에 팔고 수수료 5%, 물통 1억당 1,600원, 충전 93%라면 회수 금액 3,040원 ÷ 투입 3,069원 = 약 99%입니다.</p></div>
-        </details>
-        <details>
-          <summary>원더베리·부티크는 어떻게 계산하나요?</summary>
-          <div class="answer"><p>확률형이라 한 번에 얼마가 나오는지 정해져 있지 않아서, 공식 확률표로 기대값을 구해 계산합니다. 위습의 원더베리는 원더 블랙 9.96% · 원더 일반 펫 60% · 펫 소모품 30.04%에 각각의 경매장 시세를 곱해 1개당 기대 메소를 냅니다. 부티크 기프트는 부티크 티켓 1~1,000개가 확률로 나오고 10회마다 피버로 2배가 되므로, 10회당 약 32.8개(1회당 3.28개)를 기대값으로 잡고, 교환할 아이템의 필요 티켓과 시세로 티켓 1개 가치를 환산합니다. 둘 다 넥슨캐시 전용이라 충전 비율만 반영하고 마일리지·메이플포인트는 넣지 않습니다.</p></div>
         </details>
         <details>
           <summary>스타포스 시뮬레이터 결과가 기대값과 많이 달라요.</summary>
@@ -7446,7 +7290,6 @@ function renderMvp() {
   mvpLoadRows();
   renderMvpRows();
   mvpPaint();
-  if (typeof gachaPaint === "function") gachaPaint();
 }
 function mvpPaint() {
   const o = mvpInputs();
@@ -7498,268 +7341,6 @@ function mvpPaint() {
   if (bb) bb.innerHTML = MVP_GRADES.slice(1).map(function (g) {
     return "<tr><td>" + g.name + "</td><td>" + (g.star ? g.star + "%" : "-") + "</td><td>" + g.auction + "</td><td>" + g.resort + "</td></tr>";
   }).join("");
-}
-
-/* ============================================================================
-   MVP작 — 원더베리 · 부티크 (가챠형 캐시템 기대 회수)
-   ========================================================================== */
-const GACHA_PRODUCTS = {
-  berry: {
-    key: "berry", name: "위습의 원더베리", cashOnly: true,
-    packs: [
-      { id: "m1", label: "단품 · 5,400 C", qty: 1, cash: 5400 },
-      { id: "m11", label: "11개 · 54,000 C", qty: 11, cash: 54000 }
-    ],
-    prob: { rare: 0.0996, normal: 0.6, item: 0.3004 }
-  },
-  boutique: {
-    key: "boutique", name: "부티크 기프트", cashOnly: true,
-    packs: [{ id: "m1", label: "1개 · 3,300 C", qty: 1, cash: 3300 }]
-  }
-};
-/* 부티크 티켓 확률 — 캐시샵 공식 확률표(2026-04-16 시즌, 이후 유지) */
-const GACHA_TICKETS = [
-  { n: 1, p: 0.4994 }, { n: 2, p: 0.2595 }, { n: 3, p: 0.12 }, { n: 4, p: 0.05 },
-  { n: 5, p: 0.02 }, { n: 6, p: 0.015 }, { n: 7, p: 0.01 }, { n: 8, p: 0.008 },
-  { n: 9, p: 0.0075 }, { n: 10, p: 0.007 }, { n: 50, p: 0.003 },
-  { n: 100, p: 0.0003 }, { n: 500, p: 0.0002 }, { n: 1000, p: 0.0001 }
-];
-const GACHA_TICKETS_FEVER = [
-  { n: 5, p: 0.9474 }, { n: 6, p: 0.015 }, { n: 7, p: 0.01 }, { n: 8, p: 0.009 },
-  { n: 9, p: 0.008 }, { n: 10, p: 0.007 }, { n: 50, p: 0.003 },
-  { n: 100, p: 0.0003 }, { n: 500, p: 0.0002 }, { n: 1000, p: 0.0001 }
-];
-const BOUTIQUE_EXCHANGE = [
-  { name: "커스텀 스킨 쿠폰", need: 130 },
-  { name: "부티크 헤어 쿠폰", need: 180 },
-  { name: "글로리·샤이닝 하트 이펙트 선택권", need: 240 },
-  { name: "테일러 베어 세트 선택권", need: 180 },
-  { name: "부티크 액션 칭호 교환권", need: 80 },
-  { name: "부티크 칭호 선택권", need: 45 },
-  { name: "솔 헤카테 : 미미크리 교환권", need: 80 },
-  { name: "솔 헤카테 : 루미엘 교환권", need: 80 },
-  { name: "펫 말풍선·명찰 반지(영구) 선택권", need: 20 },
-  { name: "컬러링 프리즘 프로", need: 50 },
-  { name: "커스텀 믹스염색 쿠폰", need: 35 },
-  { name: "커스텀 믹스 컬러렌즈 쿠폰", need: 18 },
-  { name: "스킨 프리즘", need: 90 },
-  { name: "뽀송·홍조 라벤더 스킨 교환권", need: 90 },
-  { name: "뽀송·홍조 라벤더 스킨 안드로이드 교환권", need: 90 },
-  { name: "딸기 태엽 인형 세트 선택권", need: 60 },
-  { name: "영원의 루시드 드림 세트 선택권", need: 30 },
-  { name: "꿈꾸는 루시드 헤어 쿠폰", need: 10 },
-  { name: "꿈꾸는 루시드 성형 쿠폰", need: 5 },
-  { name: "투명 의자·라이딩 선택권", need: 15 },
-  { name: "몬스터 스킨 쿠폰", need: 15 },
-  { name: "몬스터 성형 쿠폰", need: 5 },
-  { name: "컬러즈 캣 헤어핀 선택권", need: 5 },
-  { name: "알쏭달쏭 코디 상자", need: 5 }
-];
-function gachaEv(table) {
-  return (table || []).reduce(function (a, r) { return a + (Number(r.n) || 0) * (Number(r.p) || 0); }, 0);
-}
-/* 10회마다 피버(2배) 1회를 섞은 기프트 1회당 기대 티켓 */
-function gachaTicketsPerGift(fever) {
-  const normal = gachaEv(GACHA_TICKETS);
-  if (!fever) return normal;
-  return (normal * 9 + gachaEv(GACHA_TICKETS_FEVER) * 2) / 10;
-}
-function gachaPackOf(kind, packId) {
-  const p = GACHA_PRODUCTS[kind];
-  if (!p) return null;
-  let out = p.packs[0];
-  p.packs.forEach(function (x) { if (x.id === packId) out = x; });
-  return out;
-}
-function gachaBase(kind, packId, count) {
-  const pack = gachaPackOf(kind, packId);
-  const n = Math.max(0, Math.floor(Number(count) || 0));
-  const unit = pack && pack.qty ? pack.cash / pack.qty : 0;
-  return { pack: pack, count: n, unitCash: unit, cash: Math.round(n * unit) };
-}
-function gachaBerryCompute(o) {
-  o = o || {};
-  const base = gachaBase("berry", o.pack || "m11", o.count);
-  const charge = clampNum(o.charge, 1, 100) / 100;
-  const mesoRate = Math.max(0, Number(o.mesoRate) || 0);
-  const fee = clampNum(o.fee, 0, 30) / 100;
-  const P = GACHA_PRODUCTS.berry.prob;
-  const black = Math.max(0, Number(o.black) || 0);
-  const normal = Math.max(0, Number(o.normal) || 0);
-  const item = Math.max(0, Number(o.item) || 0);
-  const nBlack = base.count * P.rare;
-  const nNormal = base.count * P.normal;
-  const nItem = base.count * P.item;
-  const paid = base.cash * charge;
-  const mesoEok = nBlack * black + nNormal * normal + nItem * item;
-  const back = mesoEok * (1 - fee) * mesoRate;
-  const rate = paid > 0 ? back / paid : 0;
-  /* 다른 두 시세를 그대로 둘 때 본전이 되는 원더 블랙 시세 */
-  let breakEven = null;
-  if (paid > 0 && mesoRate > 0 && base.count > 0) {
-    const needPer = paid / mesoRate / (1 - fee) / base.count;
-    breakEven = (needPer - P.normal * normal - P.item * item) / P.rare;
-  }
-  return {
-    kind: "berry", name: GACHA_PRODUCTS.berry.name, rowName: "위습의 원더베리 " + base.count + "개",
-    count: base.count, unitCash: base.unitCash, cash: base.cash, paid: paid, charge: charge,
-    nBlack: nBlack, nNormal: nNormal, nItem: nItem,
-    mesoEok: mesoEok, back: back, rate: rate, loss: paid - back,
-    breakEven: breakEven, priced: mesoEok > 0 && paid > 0
-  };
-}
-function gachaBoutiqueCompute(o) {
-  o = o || {};
-  const base = gachaBase("boutique", "m1", o.count);
-  const charge = clampNum(o.charge, 1, 100) / 100;
-  const mesoRate = Math.max(0, Number(o.mesoRate) || 0);
-  const fee = clampNum(o.fee, 0, 30) / 100;
-  const fever = o.fever !== false;
-  let per = Math.max(0, Number(o.tickets) || 0);
-  if (!per) per = gachaTicketsPerGift(fever);
-  const need = Math.max(1, Math.round(Number(o.need) || 0));
-  const price = Math.max(0, Number(o.price) || 0);
-  const tickets = base.count * per;
-  const paid = base.cash * charge;
-  const mesoEok = tickets * (price / need);
-  const back = mesoEok * (1 - fee) * mesoRate;
-  const rate = paid > 0 ? back / paid : 0;
-  const perTicketCash = per > 0 ? base.unitCash / per : 0;
-  let breakEven = null;
-  if (paid > 0 && mesoRate > 0 && tickets > 0) {
-    breakEven = paid / mesoRate / (1 - fee) / tickets * need;
-  }
-  return {
-    kind: "boutique", name: GACHA_PRODUCTS.boutique.name, rowName: "부티크 기프트 " + base.count + "회",
-    count: base.count, unitCash: base.unitCash, cash: base.cash, paid: paid, charge: charge,
-    tickets: tickets, perTicket: per, perTicketCash: perTicketCash, need: need, price: price,
-    mesoEok: mesoEok, back: back, rate: rate, loss: paid - back,
-    breakEven: breakEven, priced: mesoEok > 0 && paid > 0
-  };
-}
-function gachaCommon() {
-  const o = mvpInputs();
-  return { charge: o.chargeRate, mesoRate: o.mesoRate, fee: o.fee };
-}
-function gachaBerryFromDom() {
-  const c = gachaCommon();
-  return gachaBerryCompute({
-    pack: ($("gbPack") || {}).value || "m11",
-    count: toolNum($("gbCount")) || 11,
-    black: toolNum($("gbBlack")), normal: toolNum($("gbNormal")), item: toolNum($("gbItem")),
-    charge: c.charge, mesoRate: c.mesoRate, fee: c.fee
-  });
-}
-function gachaBoutiqueFromDom() {
-  const c = gachaCommon();
-  const feverEl = $("gqFever");
-  return gachaBoutiqueCompute({
-    count: toolNum($("gqCount")) || 10,
-    tickets: toolNum($("gqTickets")),
-    fever: feverEl ? feverEl.checked !== false : true,
-    need: toolNum($("gqNeed")) || 130,
-    price: toolNum($("gqPrice")),
-    charge: c.charge, mesoRate: c.mesoRate, fee: c.fee
-  });
-}
-function gachaBuildExchange() {
-  const box = $("gqItem");
-  if (!box || box.getAttribute("data-built") === "1") return;
-  box.innerHTML = BOUTIQUE_EXCHANGE.map(function (x) {
-    return '<option value="' + x.need + '"' + (x.name === "커스텀 스킨 쿠폰" ? " selected" : "") + ">" +
-      escapeHtml(x.name) + " · " + x.need + "개</option>";
-  }).join("") + '<option value="custom">직접 입력</option>';
-  box.setAttribute("data-built", "1");
-}
-/* 피버 체크에 맞춰 1회당 기대 티켓을 공식 기대값으로 맞춘다 */
-function gachaSyncTickets() {
-  const el = $("gqTickets");
-  const feverEl = $("gqFever");
-  if (!el) return 0;
-  const fever = feverEl ? feverEl.checked !== false : true;
-  const v = Math.round(gachaTicketsPerGift(fever) * 1000) / 1000;
-  el.value = String(v);
-  return v;
-}
-function gachaPct(v) { return (Math.round(v * 1000) / 10) + "%"; }
-function gachaAmt(v) { return (Math.round((Number(v) || 0) * 100) / 100).toLocaleString("ko-KR"); }
-/* 실지출이 음수면 이익으로 읽히게 */
-function gachaOutlay(v) {
-  const n = Number(v) || 0;
-  return n < 0 ? "이익 " + fmtWon(-n) : fmtWon(n);
-}
-function gachaView(kind) {
-  const berry = kind !== "boutique";
-  if ($("gachaBerry")) $("gachaBerry").hidden = !berry;
-  if ($("gachaBoutique")) $("gachaBoutique").hidden = berry;
-  if ($("gachaTabBerry")) {
-    $("gachaTabBerry").classList.toggle("active", berry);
-    $("gachaTabBerry").setAttribute("aria-selected", berry ? "true" : "false");
-  }
-  if ($("gachaTabBoutique")) {
-    $("gachaTabBoutique").classList.toggle("active", !berry);
-    $("gachaTabBoutique").setAttribute("aria-selected", berry ? "false" : "true");
-  }
-  gachaPaint();
-}
-function gachaApply(kind) {
-  const r = kind === "boutique" ? gachaBoutiqueFromDom() : gachaBerryFromDom();
-  const statusId = kind === "boutique" ? "gqStatus" : "gbStatus";
-  if (!r.cash || !r.mesoEok) {
-    if ($(statusId)) $(statusId).textContent = "시세를 넣으면 ③ 표에 반영할 수 있습니다";
-    return false;
-  }
-  const rec = { name: r.rowName, cash: r.cash, qty: 1, price: Math.round(r.mesoEok * 1000) / 1000 };
-  const rows = mvpLoadRows();
-  let hit = -1;
-  rows.forEach(function (x, i) { if (x.name === rec.name) hit = i; });
-  if (hit >= 0) rows[hit] = rec; else rows.push(rec);
-  mvpSaveRows();
-  renderMvp();
-  if ($(statusId)) $(statusId).textContent = rec.name + " 기대 " + fmtMeso(rec.price) + "을(를) 반영했습니다";
-  return true;
-}
-function gachaPaint() {
-  if (!$("gbRate") && !$("gqRate")) return;
-  const rb = gachaBerryFromDom();
-  if ($("gbRate")) {
-    $("gbRate").textContent = rb.priced ? gachaPct(rb.rate) : "-";
-    $("gbRate").style.color = rb.priced && rb.rate < 1 ? "var(--red)" : "";
-  }
-  if ($("gbRateNote")) $("gbRateNote").textContent = rb.priced
-    ? (rb.rate >= 1 ? "본전 이상" : "실지출 " + fmtWon(rb.loss))
-    : (rb.cash > 0 ? "시세를 넣으면 계산됩니다" : "");
-  if ($("gbCash")) $("gbCash").textContent = rb.cash > 0 ? rb.cash.toLocaleString("ko-KR") + " C" : "-";
-  if ($("gbPaid")) $("gbPaid").textContent = rb.paid > 0 ? fmtWon(rb.paid) : "-";
-  if ($("gbCounts")) $("gbCounts").textContent = rb.count > 0
-    ? gachaAmt(rb.nBlack) + " · " + gachaAmt(rb.nNormal) + " · " + gachaAmt(rb.nItem) : "-";
-  if ($("gbMeso")) $("gbMeso").textContent = rb.mesoEok > 0 ? fmtMeso(rb.mesoEok) : "-";
-  if ($("gbBack")) $("gbBack").textContent = rb.back > 0 ? fmtWon(rb.back) : "-";
-  if ($("gbLoss")) $("gbLoss").textContent = rb.priced ? gachaOutlay(rb.loss) : "-";
-  if ($("gbBreak")) {
-    $("gbBreak").textContent = rb.breakEven == null ? "-"
-      : (rb.breakEven <= 0 ? "이미 본전" : fmtMeso(Math.round(rb.breakEven * 100) / 100));
-  }
-  const rq = gachaBoutiqueFromDom();
-  if ($("gqRate")) {
-    $("gqRate").textContent = rq.priced ? gachaPct(rq.rate) : "-";
-    $("gqRate").style.color = rq.priced && rq.rate < 1 ? "var(--red)" : "";
-  }
-  if ($("gqRateNote")) $("gqRateNote").textContent = rq.priced
-    ? (rq.rate >= 1 ? "본전 이상" : "실지출 " + fmtWon(rq.loss))
-    : (rq.cash > 0 ? "교환 아이템 시세를 넣으면 계산됩니다" : "");
-  if ($("gqCash")) $("gqCash").textContent = rq.cash > 0 ? rq.cash.toLocaleString("ko-KR") + " C" : "-";
-  if ($("gqPaid")) $("gqPaid").textContent = rq.paid > 0 ? fmtWon(rq.paid) : "-";
-  if ($("gqTicketTotal")) $("gqTicketTotal").textContent = rq.tickets > 0 ? gachaAmt(rq.tickets) + "개" : "-";
-  if ($("gqPerTicket")) $("gqPerTicket").textContent = rq.perTicketCash > 0
-    ? Math.round(rq.perTicketCash).toLocaleString("ko-KR") + " C · " + fmtWon(rq.perTicketCash * rq.charge) : "-";
-  if ($("gqMeso")) $("gqMeso").textContent = rq.mesoEok > 0 ? fmtMeso(rq.mesoEok) : "-";
-  if ($("gqBack")) $("gqBack").textContent = rq.back > 0 ? fmtWon(rq.back) : "-";
-  if ($("gqLoss")) $("gqLoss").textContent = rq.priced ? gachaOutlay(rq.loss) : "-";
-  if ($("gqBreak")) {
-    $("gqBreak").textContent = rq.breakEven == null ? "-"
-      : (rq.breakEven <= 0 ? "이미 본전" : fmtMeso(Math.round(rq.breakEven * 100) / 100));
-  }
 }
 
 /* ============================================================================
@@ -10344,26 +9925,6 @@ function bindToolEvents() {
     mvpRows = [];
     mvpSaveRows(); renderMvp();
   });
-  /* 원더베리·부티크 */
-  gachaBuildExchange();
-  if ($("gqTickets") && !$("gqTickets").value) gachaSyncTickets();
-  if ($("gachaTabBerry")) $("gachaTabBerry").addEventListener("click", function () { gachaView("berry"); });
-  if ($("gachaTabBoutique")) $("gachaTabBoutique").addEventListener("click", function () { gachaView("boutique"); });
-  ["gbPack", "gbCount", "gbBlack", "gbNormal", "gbItem",
-    "gqCount", "gqTickets", "gqNeed", "gqPrice"].forEach(function (id) {
-    const el = $(id);
-    if (!el) return;
-    el.addEventListener("input", gachaPaint);
-    el.addEventListener("change", gachaPaint);
-  });
-  if ($("gqFever")) $("gqFever").addEventListener("change", function () { gachaSyncTickets(); gachaPaint(); });
-  if ($("gqItem")) $("gqItem").addEventListener("change", function () {
-    const v = $("gqItem").value;
-    if (v && v !== "custom" && $("gqNeed")) $("gqNeed").value = v;
-    gachaPaint();
-  });
-  if ($("gbApply")) $("gbApply").addEventListener("click", function () { gachaApply("berry"); });
-  if ($("gqApply")) $("gqApply").addEventListener("click", function () { gachaApply("boutique"); });
 
   /* 재획 일지 */
   if ($("jnDate") && !$("jnDate").value) $("jnDate").value = dateStr();

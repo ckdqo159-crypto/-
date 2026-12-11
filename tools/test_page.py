@@ -41,7 +41,7 @@ function __mk(id) {
     getContext: function () { return { drawImage: function () {}, getImageData: function () { return { data: [] }; }, putImageData: function () {}, imageSmoothingEnabled: true }; },
     play: function () { return { then: function (f) { f && f(); } }; }
   };
-  if (id === "btSound" || id === "btVoice" || id === "hlBeep" || id === "sfStarCatch" || id === "gqFever") el.checked = true;
+  if (id === "btSound" || id === "btVoice" || id === "hlBeep" || id === "sfStarCatch") el.checked = true;
   else el.checked = false;
   return el;
 }
@@ -758,103 +758,6 @@ ok(qa.totals.cash === 5400 + 3300 + 5400 && near(qa.totals.paid, 14100 * 0.93, 1
   "빠른추가: 종합 결과에 합산", qa.totals.cash);
 mvpRows = [];
 
-/* ---- 4-3b. 원더베리 · 부티크 (가챠형 캐시템) ---- */
-ok(GACHA_PRODUCTS.berry.packs[0].cash === 5400 && GACHA_PRODUCTS.berry.packs[0].qty === 1,
-  "원더베리: 단품 5,400 캐시");
-ok(GACHA_PRODUCTS.berry.packs[1].cash === 54000 && GACHA_PRODUCTS.berry.packs[1].qty === 11,
-  "원더베리: 11개 54,000 캐시", GACHA_PRODUCTS.berry.packs[1].cash);
-ok(gachaPackOf("berry", "m11").cash / gachaPackOf("berry", "m11").qty === 54000 / 11,
-  "원더베리: 11개 묶음 개당 4,909캐시");
-ok(GACHA_PRODUCTS.boutique.packs[0].cash === 3300, "부티크: 기프트 1개 3,300 캐시");
-ok(GACHA_PRODUCTS.berry.cashOnly === true && GACHA_PRODUCTS.boutique.cashOnly === true,
-  "가챠: 두 상품 모두 넥슨캐시 전용");
-var pb = GACHA_PRODUCTS.berry.prob;
-ok(pb.rare === 0.0996 && pb.normal === 0.6 && pb.item === 0.3004, "원더베리: 9.96 / 60 / 30.04");
-ok(near(pb.rare + pb.normal + pb.item, 1, 1e-9), "원더베리: 확률 합 100%", pb.rare + pb.normal + pb.item);
-ok(near(gachaEv(GACHA_TICKETS), 2.4199, 1e-9), "부티크: 일반 기대 티켓 2.4199", gachaEv(GACHA_TICKETS));
-ok(near(gachaEv(GACHA_TICKETS_FEVER), 5.491, 1e-9), "부티크: 피버 기대 티켓 5.491(2배 전)", gachaEv(GACHA_TICKETS_FEVER));
-ok(near(gachaEv(GACHA_TICKETS), 2.4199, 1e-9) && near(GACHA_TICKETS.reduce(function (a, r) { return a + r.p; }, 0), 1, 1e-9),
-  "부티크: 일반 확률표 합 100%");
-ok(near(GACHA_TICKETS_FEVER.reduce(function (a, r) { return a + r.p; }, 0), 1, 1e-9), "부티크: 피버 확률표 합 100%");
-ok(near(gachaTicketsPerGift(true), 3.27611, 1e-6), "부티크: 피버 포함 1회당 3.276개", gachaTicketsPerGift(true));
-ok(near(gachaTicketsPerGift(false), 2.4199, 1e-9), "부티크: 피버 없으면 2.4199개");
-ok(near(gachaTicketsPerGift(true), (gachaEv(GACHA_TICKETS) * 9 + gachaEv(GACHA_TICKETS_FEVER) * 2) / 10, 1e-9),
-  "부티크: 10회 중 9회 일반 + 1회 피버(2배)");
-ok(near(gachaBase("berry", "m11", 22).cash, 108000, 1e-9), "원더베리: 22개 = 108,000 캐시", gachaBase("berry", "m11", 22).cash);
-ok(near(gachaBase("berry", "m1", 1).cash, 5400, 1e-9) && gachaBase("berry", "이상한값", 1).cash === 5400,
-  "원더베리: 잘못된 묶음은 기본값");
-
-var gb = gachaBerryCompute({ pack: "m11", count: 11, black: 5, normal: 0.3, item: 0.05, charge: 93, mesoRate: 1600, fee: 5 });
-var gbMeso = 11 * 0.0996 * 5 + 11 * 0.6 * 0.3 + 11 * 0.3004 * 0.05;
-ok(gb.cash === 54000 && near(gb.paid, 54000 * 0.93, 1e-9), "원더베리: 총 캐시·투입 현금", gb.cash + "/" + gb.paid);
-ok(near(gb.nBlack, 1.0956, 1e-9) && near(gb.nNormal, 6.6, 1e-9) && near(gb.nItem, 3.3044, 1e-9),
-  "원더베리: 기대 획득량", gb.nBlack.toFixed(4) + "/" + gb.nNormal + "/" + gb.nItem.toFixed(4));
-ok(near(gb.mesoEok, gbMeso, 1e-9), "원더베리: 기대 메소", gb.mesoEok.toFixed(5));
-ok(near(gb.back, gbMeso * 0.95 * 1600, 1e-9), "원더베리: 수수료·시세 반영 회수", gb.back.toFixed(2));
-ok(near(gb.rate, (gbMeso * 0.95 * 1600) / (54000 * 0.93), 1e-9), "원더베리: 회수율", (gb.rate * 100).toFixed(2) + "%");
-ok(near(gachaBerryCompute({ pack: "m11", count: 11, black: gb.breakEven, normal: 0.3, item: 0.05, charge: 93, mesoRate: 1600, fee: 5 }).rate, 1, 1e-9),
-  "원더베리: 본전 시세를 넣으면 회수율 100%", gb.breakEven.toFixed(3) + "억");
-ok(gb.breakEven > 0 && isFinite(gb.breakEven), "원더베리: 본전 블랙 시세를 역산", gb.breakEven.toFixed(2) + "억");
-ok(gachaBerryCompute({ pack: "m11", count: 11, black: 0, normal: 0, item: 0, charge: 93, mesoRate: 1600, fee: 5 }).priced === false,
-  "원더베리: 시세 0이면 미계산");
-
-var gq = gachaBoutiqueCompute({ count: 10, tickets: 0, fever: true, need: 180, price: 10, charge: 93, mesoRate: 1600, fee: 5 });
-var gqTickets = gachaTicketsPerGift(true) * 10;
-ok(gq.cash === 33000 && near(gq.tickets, gqTickets, 1e-9), "부티크: 10회 33,000 캐시·기대 티켓", gq.tickets.toFixed(2));
-ok(near(gq.perTicket, 3.27611, 1e-6), "부티크: 티켓 0이면 공식 기대값", gq.perTicket);
-ok(near(gq.mesoEok, gqTickets * (10 / 180), 1e-9), "부티크: 티켓→아이템 환산 메소", gq.mesoEok.toFixed(3));
-ok(near(gq.back, gqTickets * (10 / 180) * 0.95 * 1600, 1e-9), "부티크: 수수료·시세 반영 회수");
-ok(near(gq.rate, (gqTickets * (10 / 180) * 0.95 * 1600) / (33000 * 0.93), 1e-9), "부티크: 회수율", (gq.rate * 100).toFixed(2) + "%");
-ok(near(gq.perTicketCash, 3300 / gachaTicketsPerGift(true), 1e-9), "부티크: 티켓 1개당 캐시", gq.perTicketCash.toFixed(1));
-ok(near(gachaBoutiqueCompute({ count: 10, tickets: gq.perTicket, need: 180, price: gq.breakEven, charge: 93, mesoRate: 1600, fee: 5 }).rate, 1, 1e-9),
-  "부티크: 본전 아이템 시세면 회수율 100%", gq.breakEven.toFixed(2) + "억");
-ok(gachaBoutiqueCompute({ count: 10, tickets: 3.28, need: 180, price: 0, charge: 93, mesoRate: 1600, fee: 5 }).priced === false,
-  "부티크: 시세 0이면 미계산");
-ok(gachaBoutiqueCompute({ count: 10, tickets: 3.28, need: 0, price: 10, charge: 93, mesoRate: 1600, fee: 5 }).need === 1,
-  "부티크: 필요 티켓 0이면 1로 보정");
-ok(near(gachaBoutiqueCompute({ count: 10, tickets: 3.28, fever: false, need: 180, price: 10, charge: 93, mesoRate: 1600, fee: 5 }).tickets, 32.8, 1e-9),
-  "부티크: 직접 넣은 기대 티켓을 그대로 사용");
-
-ok(gachaPct(0.1764) === "17.6%" && gachaOutlay(-2507).indexOf("이익") === 0 && gachaOutlay(2507).indexOf("이익") < 0,
-  "가챠: 음수 실지출은 이익으로 표기", gachaOutlay(-2507));
-ok(BOUTIQUE_EXCHANGE.length >= 20, "부티크: 교환 목록 20종 이상", BOUTIQUE_EXCHANGE.length);
-ok(BOUTIQUE_EXCHANGE.some(function (x) { return x.name === "부티크 헤어 쿠폰" && x.need === 180; }), "부티크: 헤어 쿠폰 180티켓");
-ok(BOUTIQUE_EXCHANGE.some(function (x) { return x.name === "커스텀 스킨 쿠폰" && x.need === 130; }), "부티크: 스킨 쿠폰 130티켓");
-ok(BOUTIQUE_EXCHANGE.some(function (x) { return x.need === 240 && x.name.indexOf("하트 이펙트") >= 0; }), "부티크: 하트 이펙트 240티켓");
-ok(BOUTIQUE_EXCHANGE.every(function (x) { return x.need > 0 && x.name; }), "부티크: 교환 목록 값 이상 없음");
-ok(document.getElementById("gqItem").innerHTML.indexOf("커스텀 스킨 쿠폰") >= 0, "부티크: 교환 목록 셀렉트 렌더");
-
-mvpRows = [{ name: "로얄스타일", cash: 3300, qty: 1, price: 2 }];
-ok(gachaApply("berry") === true && mvpRows.length === 2 && mvpRows[1].cash === 54000,
-  "원더베리: ③ 캐시템 표에 반영", mvpRows.length + "행");
-ok(near(mvpRows[1].price, gb.mesoEok, 1e-3) && mvpRows[1].name === "위습의 원더베리 11개",
-  "원더베리: 표에 기대 메소가 들어감", mvpRows[1].price);
-ok(gachaApply("berry") === true && mvpRows.length === 2, "원더베리: 같은 이름은 교체(중복 방지)");
-ok(gachaApply("boutique") === true && mvpRows.length === 3 && mvpRows[2].cash === 33000,
-  "부티크: ③ 캐시템 표에 반영", mvpRows.length + "행");
-var applied = mvpCompute({ spent: 0, target: "silver", chargeRate: 93, mesoRate: 1600, fee: 5, marketRate: 2300 });
-ok(near(applied.totals.cash, 3300 + 54000 + 33000, 1e-9), "가챠: 표 합계에 캐시가 더해짐", applied.totals.cash);
-ok(applied.totals.rate > 0, "가챠: 표 회수율에 기대값이 반영", (applied.totals.rate * 100).toFixed(1) + "%");
-mvpRows = [{ name: "로얄스타일", cash: 3300, qty: 1, price: 0 }];
-gachaApply("berry");
-ok(document.getElementById("gbStatus").textContent.indexOf("반영") >= 0, "원더베리: 반영 안내 문구");
-gachaView("boutique");
-ok(document.getElementById("gachaBerry").hidden === true && document.getElementById("gachaBoutique").hidden === false,
-  "가챠: 상품 탭 전환");
-gachaView("berry");
-ok(document.getElementById("gachaBerry").hidden === false && document.getElementById("gachaBoutique").hidden === true,
-  "가챠: 원더베리 탭으로 복귀");
-gachaPaint();
-ok(document.getElementById("gbCash").textContent.replace(/,/g, "").indexOf("54000") >= 0, "원더베리: 화면 렌더(총 캐시)", document.getElementById("gbCash").textContent);
-ok(document.getElementById("gbRate").textContent.indexOf("%") >= 0, "원더베리: 화면 렌더(회수율)", document.getElementById("gbRate").textContent);
-ok(document.getElementById("gbBreak").textContent.indexOf("억") >= 0, "원더베리: 화면 렌더(본전 시세)", document.getElementById("gbBreak").textContent);
-ok(document.getElementById("gqTicketTotal").textContent.indexOf("32.76") >= 0, "부티크: 화면 렌더(기대 티켓)", document.getElementById("gqTicketTotal").textContent);
-ok(document.getElementById("gqPerTicket").textContent.indexOf("C") >= 0, "부티크: 화면 렌더(티켓 1개당)", document.getElementById("gqPerTicket").textContent);
-ok(document.getElementById("gqRate").textContent.indexOf("%") >= 0, "부티크: 화면 렌더(회수율)", document.getElementById("gqRate").textContent);
-var gsync = gachaSyncTickets();
-ok(near(gsync, 3.276, 1e-3) && document.getElementById("gqTickets").value === String(Math.round(gsync * 1000) / 1000),
-  "부티크: 피버 체크에 맞춰 기대 티켓 동기화", gsync);
-
 /* ---- 4-4. 재획 일지 ---- */
 ok(near(journalProfit({ meso: 5, sol: 8, cost: 0.5 }), 5 + 8 * 25000000 / 1e8 - 0.5, 1e-9), "일지: 실수익 = 메소+조각×시세-소재비", journalProfit({ meso: 5, sol: 8, cost: 0.5 }));
 journalRows = [];
@@ -1007,9 +910,7 @@ function __call(req) {
         "sfLevel": "160", "sfSpare": "0", "sfStart": "0", "sfTarget": "17", "sfMvp": "0",
         "hlSolPrice": "25000000", "hlPeriod": "4", "btVolume": "70", "btLead": "3",
         "btCustomSec": "30", "btCustomName": "",
-        "gbPack": "m11", "gbCount": "11", "gbBlack": "5", "gbNormal": "0.3", "gbItem": "0.05",
-        "gqCount": "10", "gqTickets": "3.276", "gqNeed": "180", "gqPrice": "10",
-        "mvpChargeRate": "93", "mvpFee": "5", "mvpMesoRate": "1600",    }
+    }
     ctx = quickjs.Context()
     ctx.eval(PRELUDE.replace("__DEF_DEFAULTS__", json.dumps(defaults)))
     for i, s in enumerate(scripts):
