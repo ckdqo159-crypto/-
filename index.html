@@ -409,10 +409,13 @@
       radial-gradient(115% 130% at 100% 0%, var(--accent-soft) 0%, transparent 52%),
       var(--surface);
     border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 20px 20px 18px;
-    box-shadow: var(--shadow-md);
+    border-radius: 18px;
+    padding: 13px 14px 12px;
+    box-shadow: var(--shadow-sm);
     overflow: hidden;
+  }
+  @media (min-width: 761px) {
+    .hero { border-radius: 20px; padding: 16px 18px 14px; }
   }
   .hero::before {
     content: "";
@@ -421,43 +424,59 @@
     opacity: .9;
   }
   .hero-head {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 7px;
+  }
+  .hero h1 {
+    font-size: clamp(17px, 4.6vw, 21px); font-weight: 800;
+    letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap;
   }
   .eyebrow {
     font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
     color: var(--accent-ink); text-transform: uppercase; margin-bottom: 4px;
   }
   h1 { font-size: clamp(21px, 3.4vw, 26px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
-  .hero-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+  .hero-actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .hero-actions .btn { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
 
-  .hero-total {
-    display: flex; align-items: flex-end; justify-content: space-between;
-    gap: 6px 16px; flex-wrap: wrap;
-    padding-bottom: 15px; margin-bottom: 14px;
-    border-bottom: 1px dashed var(--line-strong);
+  .hero-sum {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 4px 18px; flex-wrap: wrap; margin-bottom: 9px;
   }
-  .total-label { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-bottom: 2px; }
+  .hero-total {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 2px 10px; flex: 1 1 auto; min-width: 0;
+  }
+  .total-main { display: flex; align-items: baseline; gap: 7px; min-width: 0; flex-wrap: wrap; }
+  .total-label { font-size: 11.5px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
   .total-meso {
     font-family: var(--mono);
-    font-size: clamp(30px, 6.6vw, 40px);
-    font-weight: 800; line-height: 1.05; letter-spacing: -0.04em;
+    font-size: clamp(23px, 6vw, 30px);
+    font-weight: 800; line-height: 1.15; letter-spacing: -0.04em;
     color: var(--accent);
     font-variant-numeric: tabular-nums;
     word-break: break-word;
   }
   .total-won {
     font-family: var(--mono);
-    font-size: 14.5px; font-weight: 700;
+    font-size: 12.5px; font-weight: 700;
     color: var(--ink-2);
     font-variant-numeric: tabular-nums;
-    padding-bottom: 4px;
+    white-space: nowrap;
   }
 
   .hero-controls {
-    display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap;
-    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 5px 12px; flex-wrap: wrap;
+    flex: 0 1 auto;
   }
+  @media (min-width: 761px) {
+    .hero-total { flex: 0 1 auto; }
+    .hero-controls { margin-left: auto; }
+  }
+  .hero-field { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+  .hero-field .field-label { font-size: 11px; }
+  .hero-controls .select { padding: 5px 24px 5px 8px; font-size: 12px; border-radius: 9px; background-position: right 8px center; }
+  .hero-controls .rate-input { width: 64px; padding: 5px 8px; font-size: 12px; border-radius: 9px; }
   .field { display: flex; align-items: center; gap: 6px; }
   .field-label { font-size: 12px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
   .select, .input {
@@ -489,17 +508,26 @@
 
   .summary-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
   }
   .pill {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
     background: var(--surface-2);
-    border-radius: 12px;
-    padding: 9px 11px;
+    border-radius: 9px;
+    padding: 5px 8px;
     min-width: 0;
   }
-  .pill-label { font-size: 11px; font-weight: 700; color: var(--ink-3); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pill-value { font-family: var(--mono); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .pill:nth-child(-n+3) { grid-column: span 2; }
+  .pill:nth-child(n+4) { grid-column: span 3; }
+  .pill-label { font-size: 10.5px; font-weight: 700; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill-value { font-family: var(--mono); font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; white-space: nowrap; }
+  @media (min-width: 700px) {
+    .summary-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .pill:nth-child(n) { grid-column: auto; padding: 7px 10px; }
+    .pill-label { font-size: 11px; }
+    .pill-value { font-size: 13.5px; }
+  }
   .pill.hot { background: var(--accent-soft); }
   .pill.hot .pill-value { color: var(--accent-ink); }
   .pill.warn { background: var(--red-soft); }
@@ -1027,7 +1055,7 @@
   #privacy, #faq { scroll-margin-top: 88px; }
 
   /* 히어로 입력폭 (.input 의 width:100% 보다 우선) */
-  .hero .rate-input { width: 88px; }
+  .hero .rate-input { width: 64px; }
 
   /* 데스크톱에서는 탭을 헤더 가운데에 */
   @media (min-width: 761px) {
@@ -1536,35 +1564,33 @@
   <section class="tab-panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc" tabindex="0">
     <div class="hero">
       <div class="hero-head">
-        <div>
-          <p class="eyebrow">주간 · 월간 보스 결정석 수익</p>
-          <h1>메이플 보스 수익 계산기</h1>
-        </div>
+        <h1>메이플 보스 수익</h1>
         <div class="hero-actions">
           <button class="btn ghost" type="button" data-act="open-char">캐릭터 관리</button>
           <button class="btn primary" type="button" data-act="open-add">+ 수익 기록</button>
         </div>
       </div>
 
-      <div class="hero-total">
-        <div>
-          <div class="total-label" id="totalLabel">이번 달 합계</div>
-          <div class="total-meso" id="totalMeso">0억 메소</div>
+      <div class="hero-sum">
+        <div class="hero-total">
+          <div class="total-main">
+            <span class="total-label" id="totalLabel">이번 달 합계</span>
+            <strong class="total-meso" id="totalMeso">0억 메소</strong>
+          </div>
+          <div class="total-won" id="totalWon">약 0원</div>
         </div>
-        <div class="total-won" id="totalWon">약 0원</div>
-      </div>
 
-      <div class="hero-controls">
-        <div class="field">
-          <label class="field-label" for="monthFilter">기간</label>
-          <select class="select" id="monthFilter"></select>
+        <div class="hero-controls">
+          <label class="hero-field" for="monthFilter">
+            <span class="field-label">기간</span>
+            <select class="select" id="monthFilter"></select>
+          </label>
+          <label class="hero-field" for="rateInput">
+            <span class="field-label">억당 시세</span>
+            <input class="input rate-input" id="rateInput" type="number" min="0" step="50" inputmode="numeric" aria-label="억당 메소 시세(원)">
+            <span class="rate-unit">원</span>
+          </label>
         </div>
-        <div class="field">
-          <label class="field-label" for="rateInput">억당 시세</label>
-          <input class="input rate-input" id="rateInput" type="number" min="0" step="50" inputmode="numeric" aria-label="억당 메소 시세(원)">
-          <span class="rate-unit">원</span>
-        </div>
-        <span class="hero-hint">기록은 서버로 보내지 않고 이 브라우저에만 저장됩니다</span>
       </div>
 
       <div class="summary-grid" id="summaryGrid" aria-live="polite"></div>
