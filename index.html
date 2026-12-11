@@ -1302,6 +1302,18 @@
   .exp-groups summary { padding: 9px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; color: var(--ink-2); }
   .exp-groups details[open] summary { color: var(--accent-ink); }
   .exp-groups .wrap { padding: 0 12px 10px; }
+  /* 1~300레벨 전체 경험치 비중 — 2색 가로 막대 */
+  .exp-share-bar { display: flex; height: 54px; margin-top: 10px; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+  .exp-share-seg { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; transition: width .25s ease; }
+  .exp-share-seg b { font-size: 13px; font-weight: 900; color: #fff; letter-spacing: .01em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .exp-share-seg.left { background: var(--blue); }
+  .exp-share-seg.right { background: var(--accent); }
+  .exp-share-seg.narrow b { display: none; }
+  .exp-share-legend { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; font-size: 11.5px; font-weight: 800; color: var(--ink-2); }
+  .exp-share-legend span { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+  .exp-share-legend span.right { text-align: right; }
+  .exp-share-legend i { flex: 0 0 auto; width: 9px; height: 9px; border-radius: 2px; border: 1.5px solid var(--blue); }
+  .exp-share-legend span.right i { border-color: var(--accent); }
   .row-del { border: 1px solid var(--line); background: var(--surface); color: var(--red); border-radius: 8px; padding: 3px 7px; font-size: 11px; font-weight: 900; cursor: pointer; font-family: inherit; }
   .mvp-row-input { width: 100%; padding: 6px 5px; font-size: 12px; }
   /* 모바일에서도 캐시 4~5자리(3300·5400)가 잘리지 않도록 열 폭을 고정합니다 */
@@ -2487,7 +2499,9 @@
             <button class="chip" type="button" data-sf-preset="0-15">0 → 15성</button>
             <button class="chip" type="button" data-sf-preset="0-17">0 → 17성</button>
             <button class="chip" type="button" data-sf-preset="12-17">12 → 17성</button>
+            <button class="chip" type="button" data-sf-preset="17-21">17 → 21성</button>
             <button class="chip" type="button" data-sf-preset="17-22">17 → 22성</button>
+            <button class="chip" type="button" data-sf-preset="15-21">15 → 21성</button>
             <button class="chip" type="button" data-sf-preset="15-22">15 → 22성</button>
             <button class="chip" type="button" data-sf-preset="22-23">22 → 23성</button>
           </div>
@@ -2814,10 +2828,28 @@
         </div>
 
         <div class="card">
-          <div class="card-title">레벨별 필요 경험치 <span class="hint">200 → 300 · KMS</span></div>
-          <div class="exp-groups" id="expGroups"></div>
-          <p class="note note-block">KMS 경험치 표(2026-12 기준)입니다. 1%당 경험치는 그 레벨에서 필요한 경험치의 1%입니다.</p>
+          <div class="card-title">1~300레벨 전체 경험치 비중 <span class="hint" id="expShareHint">기준 Lv.295</span></div>
+          <div class="preset-row" id="expSharePresets" role="group" aria-label="기준 레벨 선택">
+            <button class="chip active" type="button" data-exp-share="my">내 레벨</button>
+            <button class="chip" type="button" data-exp-share="260">260</button>
+            <button class="chip" type="button" data-exp-share="275">275</button>
+            <button class="chip" type="button" data-exp-share="280">280</button>
+            <button class="chip" type="button" data-exp-share="285">285</button>
+            <button class="chip" type="button" data-exp-share="290">290</button>
+            <button class="chip" type="button" data-exp-share="295">295</button>
+          </div>
+          <div class="exp-share-bar" id="expShareBar" role="img" aria-label="레벨 구간별 경험치 비중">
+            <span class="exp-share-seg left" id="expShareLeftSeg" style="width:32.11%"><b id="expShareLeftPct">32.11%</b></span>
+            <span class="exp-share-seg right" id="expShareRightSeg" style="width:67.89%"><b id="expShareRightPct">67.89%</b></span>
+          </div>
+          <div class="exp-share-legend">
+            <span class="left"><i aria-hidden="true"></i><span id="expShareLegendLeft">1~295레벨</span></span>
+            <span class="right"><i aria-hidden="true"></i><span id="expShareLegendRight">295~300레벨</span></span>
+          </div>
+          <p class="note note-block" id="expShareNote">즉, 295에서 300까지 올리는 경험치로 1레벨부터 295레벨까지 캐릭터를 2.11개 키울 수 있습니다.</p>
+          <p class="note" id="expShareCum">KMS 경험치 표 기준입니다.</p>
         </div>
+
       </div>
     </div>
 
@@ -4008,7 +4040,7 @@
       <p>⭐ 스타포스 탭 위쪽의 <b>[직접 눌러보는 시뮬레이터]</b>는 바로 옆 <b>[기대값 계산]</b>의 설정(장비 레벨·현재/목표 성·파괴방지·MVP·PC방·이벤트)을 그대로 이어받습니다. <b>[강화 ×1]</b>을 누를 때마다 성공·실패·파괴를 실제 확률로 뽑고, 누른 만큼의 비용과 파괴 복구비를 쌓아서 보여 줍니다. <b>[목표까지 자동]</b>은 목표 성에 닿을 때까지 알아서 돌리고, 끝나면 같은 조건의 기대값과 몇 % 차이인지 비교해 줍니다. 파괴되면 공식 흔적 복구표의 메소와 스페어로 파괴 직전 성(최대 22성)까지 돌아간다고 보고, 스페어 시세를 넣으면 그 값도 비용에 들어갑니다.</p>
 
       <h3>경험치 계산기 — 200~300레벨</h3>
-      <p>현재 레벨과 경험치 %, 시간당 경험치(또는 몬스터파크·에픽던전·일일퀘스트 경험치), 하루 사냥 시간을 넣으면 <b>다음 레벨까지 며칠</b>, <b>목표 레벨까지 며칠</b>이 나옵니다. 레벨별 필요 경험치는 KMS 200~300레벨 표를 그대로 넣었고, 1%당 경험치도 함께 보여 줍니다. 하이퍼 버닝 MAX(200~259레벨 1+4)와 버닝 비욘드(260~279레벨 1+1)는 레벨업 한 번에 레벨이 더 오르는 것으로 보고 필요한 경험치 막대 수를 줄여 계산합니다.</p>
+      <p>현재 레벨과 경험치 %, 시간당 경험치(또는 몬스터파크·에픽던전·일일퀘스트 경험치), 하루 사냥 시간을 넣으면 <b>다음 레벨까지 며칠</b>, <b>목표 레벨까지 며칠</b>이 나옵니다. 레벨별 필요 경험치는 KMS 200~300레벨 표(2026-12 기준)를 그대로 써서 계산합니다. 하이퍼 버닝 MAX(200~259레벨 1+4)와 버닝 비욘드(260~279레벨 1+1)는 레벨업 한 번에 레벨이 더 오르는 것으로 보고 필요한 경험치 막대 수를 줄여 계산합니다.</p>
       <p>몬스터파크·에픽던전·일일퀘스트 경험치는 레벨과 이벤트마다 달라서 자동으로 채우지 않고 직접 입력하게 했습니다. 게임에서 확인한 값을 억 단위로 넣으세요(예: 1조 = 10,000억). 경험치 쿠폰·경뿌 배율은 시간당 경험치에 이미 반영한 값으로 넣으면 됩니다.</p>
       <p><b>캐릭터 연동</b> — 닉네임은 한 번만 불러오면 됩니다. 불러온 캐릭터는 브라우저에 저장돼 새로고침해도 남고, 몬스터파크·에픽던전·딸기 농장·EXP 쿠폰·성장의 비약·잠수맵·사냥터 효율·경험치 최적화 탭 위에 <b>같은 캐릭터 배지(닉네임·서버·직업·Lv·경험치%)</b>가 떠서 그 탭의 캐릭터 레벨과 현재 경험치%도 같이 맞춰집니다. 그 탭에서 레벨을 직접 고치면 그 탭만 그 값으로 계산하고, 배지의 <b>[내 캐릭터 적용]</b>이나 <b>[↻]</b> 새로고침을 누르면 다시 캐릭터 값으로 돌아옵니다.</p>
 
@@ -6731,6 +6763,9 @@ function renderExp() {
   if ($("expSumNote")) {
     $("expSumNote").textContent = "표의 %는 Lv." + level + " 필요 경험치(" + fmtExp(r.need) + ") 기준입니다. 주간 콘텐츠를 오늘 같이 돌리면 오늘 합계에 더하고, 하루 평균(주간 ÷ 7)은 남은 일수 계산에만 씁니다.";
   }
+
+  /* 1~300레벨 전체 경험치 비중 */
+  expShareRender(level);
 }
 
 /* --- 닉네임 검색 --- */
@@ -7182,6 +7217,75 @@ function buildExpGroups() {
   }
   box.innerHTML = html;
   expGroupsBuilt = true;
+}
+
+/* ============================================================================
+   1~300레벨 전체 경험치 비중
+   - 1~200 누적은 KMS 공식 누적 경험치(11,462,335,230)를 그대로 씁니다.
+   - 200~300 구간은 위 EXP_TABLE(200~299 필요 경험치)을 합산합니다.
+   ========================================================================== */
+const EXP_CUM_TO_200 = 11462335230;
+let expShareTotal = null;
+let expSharePick = null; /* null이면 ‘내 레벨’ */
+function expCumToLevel(level) {
+  const L = clampNum(Math.round(Number(level) || EXP_FROM), EXP_FROM, 300);
+  let t = EXP_CUM_TO_200;
+  for (let lv = EXP_FROM; lv < L; lv++) t += expNeed(lv);
+  return t;
+}
+function expShareOf(level) {
+  if (expShareTotal == null) expShareTotal = expCumToLevel(300);
+  const total = expShareTotal;
+  const L = clampNum(Math.round(Number(level) || 295), EXP_FROM, 299);
+  const left = expCumToLevel(L);
+  const right = total - left;
+  const leftPct = Math.round(left / total * 10000) / 100;
+  const rightPct = Math.round((100 - leftPct) * 100) / 100;
+  return {
+    level: L, total: total, left: left, right: right,
+    leftPct: leftPct, rightPct: rightPct,
+    times: left > 0 ? right / left : 0
+  };
+}
+function expShareTimesText(n) {
+  const v = Math.round((Number(n) || 0) * 100) / 100;
+  const s = v.toFixed(2).split(".");
+  return Number(s[0]).toLocaleString("ko-KR") + "." + s[1];
+}
+function expShareRender(level) {
+  if (!$("expShareLeftSeg")) return;
+  const cur = clampNum(Math.round(Number(level) || 295), EXP_FROM, 299);
+  const L = expSharePick == null ? cur : clampNum(expSharePick, EXP_FROM, 299);
+  const s = expShareOf(L);
+  const leftSeg = $("expShareLeftSeg"), rightSeg = $("expShareRightSeg");
+  if (leftSeg) {
+    leftSeg.style.width = s.leftPct + "%";
+    leftSeg.classList.toggle("narrow", s.leftPct < 12);
+  }
+  if (rightSeg) rightSeg.style.width = s.rightPct + "%";
+  if ($("expShareLeftPct")) $("expShareLeftPct").textContent = s.leftPct.toFixed(2) + "%";
+  if ($("expShareRightPct")) $("expShareRightPct").textContent = s.rightPct.toFixed(2) + "%";
+  if ($("expShareLegendLeft")) $("expShareLegendLeft").textContent = "1~" + L + "레벨" + (s.leftPct < 12 ? " " + s.leftPct.toFixed(2) + "%" : "");
+  if ($("expShareLegendRight")) $("expShareLegendRight").textContent = L + "~300레벨";
+  if ($("expShareHint")) $("expShareHint").textContent = "기준 Lv." + L;
+  if ($("expShareNote")) {
+    $("expShareNote").textContent = "즉, " + L + "에서 300까지 올리는 경험치로 1레벨부터 " + L + "레벨까지 캐릭터를 " +
+      expShareTimesText(s.times) + "개 키울 수 있습니다.";
+  }
+  if ($("expShareCum")) {
+    $("expShareCum").textContent = "KMS 경험치 표 기준 · 1~" + L + " 누적 " + fmtExp(s.left) + " / " + L + "~300 누적 " + fmtExp(s.right);
+  }
+  if ($("expShareBar")) {
+    $("expShareBar").setAttribute("aria-label", "1~" + L + "레벨 " + s.leftPct.toFixed(2) + "%, " + L + "~300레벨 " + s.rightPct.toFixed(2) + "%");
+  }
+  const row = $("expSharePresets");
+  if (row && row.querySelectorAll) {
+    Array.prototype.slice.call(row.querySelectorAll("[data-exp-share]")).forEach(function (btn) {
+      const v = btn.getAttribute("data-exp-share");
+      const on = v === "my" ? expSharePick == null : Number(v) === expSharePick;
+      btn.classList.toggle("active", on);
+    });
+  }
 }
 
 /* ============================================================================
@@ -9873,6 +9977,16 @@ function bindToolEvents() {
       const cur = expReadLevel();
       const tgt = want === "1" ? cur + 1 : want === "10" ? cur + 10 : Number(want);
       if ($("expTarget")) $("expTarget").value = String(Math.min(300, Math.max(cur + 1, tgt)));
+      renderExp();
+    });
+  }
+  const expSharePresets = $("expSharePresets");
+  if (expSharePresets) {
+    expSharePresets.addEventListener("click", function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest("[data-exp-share]") : null;
+      if (!btn) return;
+      const v = btn.getAttribute("data-exp-share");
+      expSharePick = v === "my" ? null : clampNum(Math.round(Number(v) || 295), EXP_FROM, 299);
       renderExp();
     });
   }

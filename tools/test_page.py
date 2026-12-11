@@ -311,6 +311,16 @@ var g1 = sfRun(200, 15, 17, "none", 0);
 var g2 = sfRun(200, 15, 17, "none", 0, 0, { 15: true, 16: true });
 ok(g2.baseCost > g1.baseCost, "기대값: 파괴방지 켜면 비용 증가");
 ok(g2.booms === 0, "기대값: 15·16성 파괴방지 시 파괴 0", g2.booms);
+
+/* 21성 목표 프리셋 검증 */
+var s1721 = sfRun(160, 17, 21, "none", 0);
+var s1722 = sfRun(160, 17, 22, "none", 0);
+ok(s1721.baseCost > 0 && isFinite(s1721.baseCost), "기대값: 160제 17→21성 계산", (s1721.baseCost / 1e8).toFixed(2));
+ok(s1721.baseCost < s1722.baseCost && s1721.booms < s1722.booms, "기대값: 17→21성은 17→22성보다 저렴·파괴 적음", (s1721.baseCost / 1e8).toFixed(2) + " < " + (s1722.baseCost / 1e8).toFixed(2));
+var s1521 = sfRun(160, 15, 21, "none", 0);
+var s1522 = sfRun(160, 15, 22, "none", 0);
+ok(s1521.baseCost > 0 && s1521.baseCost < s1522.baseCost, "기대값: 15→21성은 15→22성보다 저렴", (s1521.baseCost / 1e8).toFixed(2) + " < " + (s1522.baseCost / 1e8).toFixed(2));
+ok(s1521.costMeso > 0 && s1521.costMeso <= s1521.baseCost, "기대값: 15→21성 흔적 복구 최적화", (s1521.costMeso / 1e8).toFixed(2));
 var d1 = sfRun(200, 15, 17, "none", 0);
 var d2 = sfRun(200, 15, 17, "disc30", 0);
 ok(near(d2.baseCost, d1.baseCost * 0.7, d1.baseCost * 0.06), "기대값: 비용 30% 할인 ≈ 0.7배", (d2.baseCost / 1e8).toFixed(2));
@@ -552,6 +562,32 @@ ok(expNeed(299) === 1737759854037637, "경험치표: 299→300", expNeed(299));
 ok(expNeed(300) === 0 && expNeed(199) === 0, "경험치표: 범위 밖은 0");
 ok(fmtExp(1731919984062) === "1.73조", "경험치 표기: 조", fmtExp(1731919984062));
 ok(fmtExp(2207026470) === "22.07억", "경험치 표기: 억", fmtExp(2207026470));
+
+/* 1~300레벨 전체 경험치 비중 */
+ok(EXP_CUM_TO_200 === 11462335230, "비중: 1~200 누적 경험치", EXP_CUM_TO_200);
+var sh295 = expShareOf(295);
+ok(sh295.total === 8509498537428808, "비중: 1~300 누적 경험치", sh295.total);
+ok(sh295.leftPct === 32.11 && sh295.rightPct === 67.89, "비중: 295 기준 32.11% / 67.89%", sh295.leftPct + " / " + sh295.rightPct);
+ok(sh295.leftPct + sh295.rightPct === 100, "비중: 두 비중의 합 100.00%", sh295.leftPct + sh295.rightPct);
+ok(near(sh295.times, 2.1145, 1e-4), "비중: 295 기준 2.11개", sh295.times.toFixed(4));
+ok(sh295.left === 2732197745455444 && sh295.right === 5777300791973364, "비중: 누적 경험치 값 일치", sh295.left + "/" + sh295.right);
+var sh260 = expShareOf(260);
+ok(sh260.leftPct === 0.05 && sh260.rightPct === 99.95, "비중: 260 기준 0.05% / 99.95%", sh260.leftPct + " / " + sh260.rightPct);
+var sh290 = expShareOf(290);
+ok(sh290.leftPct === 10.99 && sh290.rightPct === 89.01, "비중: 290 기준 10.99% / 89.01%", sh290.leftPct + " / " + sh290.rightPct);
+var sh299 = expShareOf(299);
+ok(sh299.leftPct === 79.58 && sh299.rightPct === 20.42, "비중: 299 기준 79.58% / 20.42%", sh299.leftPct + " / " + sh299.rightPct);
+ok(expShareOf(150).level === 200 && expShareOf(310).level === 299, "비중: 범위 밖은 200/299로 보정");
+ok(expCumToLevel(200) === EXP_CUM_TO_200 && expCumToLevel(300) === sh295.total, "비중: 200·300 누적 경계");
+expSharePick = 295;
+expShareRender(260);
+ok(document.getElementById("expShareNote").textContent.indexOf("2.11개") >= 0, "비중: 고른 기준 레벨로 문장 렌더", document.getElementById("expShareNote").textContent);
+ok(document.getElementById("expShareLeftPct").textContent === "32.11%" && document.getElementById("expShareRightPct").textContent === "67.89%", "비중: 막대 안 % 렌더");
+ok(document.getElementById("expShareHint").textContent === "기준 Lv.295", "비중: 기준 레벨 표시", document.getElementById("expShareHint").textContent);
+expSharePick = null;
+expShareRender(295);
+ok(document.getElementById("expShareNote").textContent.indexOf("295") >= 0, "비중: 내 레벨 모드로 복귀");
+expSharePick = null;
 
 /* 몬스터파크 — 레벨에 맞는 최고 지역 자동 선택 */
 ok(expMpRegionFor(260).key === "cernium", "몬파: 260 → 세르니움", expMpRegionFor(260).key);
@@ -849,12 +885,24 @@ def main() -> int:
         ('id="mvpAddRoyal"', "페이지: ③ 캐시템 빠른 추가 — 로얄스타일"),
         ('id="mvpAddBerry"', "페이지: ③ 캐시템 빠른 추가 — 원더베리"),
         ('id="mvpAddBoutique"', "페이지: ③ 캐시템 빠른 추가 — 부티크"),
+        ('data-sf-preset="15-21"', "페이지: 스타포스 15 → 21성 프리셋 버튼"),
+        ('data-sf-preset="17-21"', "페이지: 스타포스 17 → 21성 프리셋 버튼"),
+        ('data-sf-preset="22-23"', "페이지: 스타포스 기존 프리셋 유지(22 → 23성)"),
+        ('id="expShareBar"', "페이지: 1~300레벨 전체 경험치 비중 막대"),
+        ('id="expSharePresets"', "페이지: 비중 카드 기준 레벨 버튼"),
+        ('data-exp-share="295"', "페이지: 비중 카드 295 버튼"),
+        ('id="expShareNote"', "페이지: 비중 카드 요약 문장"),
         ("+ 원더베리 (5,400 C)", "페이지: 원더베리 버튼 문구"),
         ("+ 부티크 (3,300 C)", "페이지: 부티크 버튼 문구"),
         (".mvp-table { table-layout: fixed; }", "페이지: ③ 캐시템 표 열 폭 고정"),
         (".mvp-table th:nth-child(2), .mvp-table td:nth-child(2) { width: 59px; }", "페이지: 캐시 칸 폭 59px"),
     ):
         check(needle in html, name)
+
+    # 0-1) 레벨별 필요 경험치 표 카드는 화면에서 제거, 데이터·함수는 유지
+    check('id="expGroups"' not in html, "페이지: 레벨별 필요 경험치 카드 제거")
+    check("레벨별 필요 경험치 <span" not in html, "페이지: 레벨별 필요 경험치 카드 제목 제거")
+    check("const EXP_TABLE = [" in html and "function expNeed(" in html, "페이지: 경험치 테이블·계산 함수는 유지")
 
     # 0-2) 넥슨 프록시
     check(API.exists(), "프록시: api/nexon.js 존재")
