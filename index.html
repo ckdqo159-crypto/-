@@ -9240,7 +9240,9 @@ function init() {
 
   window.addEventListener("hashchange", function () {
     const h = String(location.hash || "").replace("#", "");
+    /* 없어진 탭(#huntlive·#bosstimer 등)으로 들어온 옛 링크는 홈으로 보냅니다 */
     if (TABS.indexOf(h) >= 0) setTab(h, { scroll: false });
+    else if (h) setTab("calc", { scroll: false, hash: true });
   });
 
   const hash = String(location.hash || "").replace("#", "");
