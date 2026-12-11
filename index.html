@@ -8163,7 +8163,7 @@ function spendPotPlan(items, mainStat, kind) {
     const prio = spendPotPriority(grade, addGrade, valid);
     if (prio <= 0) return;
     let reason;
-    if (grade === 0) reason = kind === "memento" ? "잠재 없음 · 잠재능력 부여부터" : "잠재 없음";
+    if (grade === 0) reason = kind === "memento" ? "잠재 없음 · 잠재능력 부여부터" : "잠재 없음 · 잠재능력 부여서부터";
     else reason = "잠재 " + spendGradeLabel(grade) + " · 유효옵 " + valid + "줄";
     if (addGrade === 0 && grade >= 3) reason += " · 에디 없음";
     rows.push({
