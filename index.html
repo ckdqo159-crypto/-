@@ -2828,30 +2828,30 @@
           <p class="note note-block" id="expSumNote">표의 %는 현재 레벨 필요 경험치 기준입니다.</p>
         </div>
 
-        <div class="card">
-          <div class="card-title">1~300레벨 전체 경험치 비중 <span class="hint" id="expShareHint">기준 Lv.295</span></div>
-          <div class="preset-row" id="expSharePresets" role="group" aria-label="기준 레벨 선택">
-            <button class="chip active" type="button" data-exp-share="my">내 레벨</button>
-            <button class="chip" type="button" data-exp-share="260">260</button>
-            <button class="chip" type="button" data-exp-share="275">275</button>
-            <button class="chip" type="button" data-exp-share="280">280</button>
-            <button class="chip" type="button" data-exp-share="285">285</button>
-            <button class="chip" type="button" data-exp-share="290">290</button>
-            <button class="chip" type="button" data-exp-share="295">295</button>
-          </div>
-          <div class="exp-share-bar" id="expShareBar" role="img" aria-label="레벨 구간별 경험치 비중">
-            <span class="exp-share-seg left" id="expShareLeftSeg" style="width:32.11%"><b id="expShareLeftPct">32.11%</b></span>
-            <span class="exp-share-seg right" id="expShareRightSeg" style="width:67.89%"><b id="expShareRightPct">67.89%</b></span>
-          </div>
-          <div class="exp-share-legend">
-            <span class="left"><i aria-hidden="true"></i><span id="expShareLegendLeft">1~295레벨</span></span>
-            <span class="right"><i aria-hidden="true"></i><span id="expShareLegendRight">295~300레벨</span></span>
-          </div>
-          <p class="note note-block" id="expShareNote">즉, 295에서 300까지 올리는 경험치로 1레벨부터 295레벨까지 캐릭터를 2.11개 키울 수 있습니다.</p>
-          <p class="note" id="expShareCum">KMS 경험치 표 기준입니다.</p>
-        </div>
-
       </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">1~300레벨 전체 경험치 비중 <span class="hint" id="expShareHint">기준 Lv.295</span></div>
+      <div class="preset-row" id="expSharePresets" role="group" aria-label="기준 레벨 선택">
+        <button class="chip active" type="button" data-exp-share="my">내 레벨</button>
+        <button class="chip" type="button" data-exp-share="260">260</button>
+        <button class="chip" type="button" data-exp-share="275">275</button>
+        <button class="chip" type="button" data-exp-share="280">280</button>
+        <button class="chip" type="button" data-exp-share="285">285</button>
+        <button class="chip" type="button" data-exp-share="290">290</button>
+        <button class="chip" type="button" data-exp-share="295">295</button>
+      </div>
+      <div class="exp-share-bar" id="expShareBar" role="img" aria-label="레벨 구간별 경험치 비중">
+        <span class="exp-share-seg left" id="expShareLeftSeg" style="width:32.11%"><b id="expShareLeftPct">32.11%</b></span>
+        <span class="exp-share-seg right" id="expShareRightSeg" style="width:67.89%"><b id="expShareRightPct">67.89%</b></span>
+      </div>
+      <div class="exp-share-legend">
+        <span class="left"><i aria-hidden="true"></i><span id="expShareLegendLeft">1~295레벨</span></span>
+        <span class="right"><i aria-hidden="true"></i><span id="expShareLegendRight">295~300레벨</span></span>
+      </div>
+      <p class="note note-block" id="expShareNote">즉, 295에서 300까지 올리는 경험치로 1레벨부터 295레벨까지 캐릭터를 2.11개 키울 수 있습니다.</p>
+      <p class="note" id="expShareCum">KMS 경험치 표 기준입니다.</p>
     </div>
 
     <div class="ad-slot" aria-hidden="true"><!-- AdSense Slot --></div>
@@ -7259,15 +7259,22 @@ function expShareRender(level) {
   const L = expSharePick == null ? cur : clampNum(expSharePick, EXP_FROM, 299);
   const s = expShareOf(L);
   const leftSeg = $("expShareLeftSeg"), rightSeg = $("expShareRightSeg");
+  /* 막대 실제 폭에서 숫자가 들어갈 자리(56px)가 안 나오면 막대 안 숫자를 ⁖고 범례에 표시 */
+  const barW = ($("expShareBar") && $("expShareBar").clientWidth) || 400;
+  const leftTight = barW * s.leftPct / 100 < 56;
+  const rightTight = barW * s.rightPct / 100 < 56;
   if (leftSeg) {
     leftSeg.style.width = s.leftPct + "%";
-    leftSeg.classList.toggle("narrow", s.leftPct < 12);
+    leftSeg.classList.toggle("narrow", leftTight);
   }
-  if (rightSeg) rightSeg.style.width = s.rightPct + "%";
+  if (rightSeg) {
+    rightSeg.style.width = s.rightPct + "%";
+    rightSeg.classList.toggle("narrow", rightTight);
+  }
   if ($("expShareLeftPct")) $("expShareLeftPct").textContent = s.leftPct.toFixed(2) + "%";
   if ($("expShareRightPct")) $("expShareRightPct").textContent = s.rightPct.toFixed(2) + "%";
-  if ($("expShareLegendLeft")) $("expShareLegendLeft").textContent = "1~" + L + "레벨" + (s.leftPct < 12 ? " " + s.leftPct.toFixed(2) + "%" : "");
-  if ($("expShareLegendRight")) $("expShareLegendRight").textContent = L + "~300레벨";
+  if ($("expShareLegendLeft")) $("expShareLegendLeft").textContent = "1~" + L + "레벨" + (leftTight ? " " + s.leftPct.toFixed(2) + "%" : "");
+  if ($("expShareLegendRight")) $("expShareLegendRight").textContent = L + "~300레벨" + (rightTight ? " " + s.rightPct.toFixed(2) + "%" : "");
   if ($("expShareHint")) $("expShareHint").textContent = "기준 Lv." + L;
   if ($("expShareNote")) {
     $("expShareNote").textContent = "즉, " + L + "에서 300까지 올리는 경험치로 1레벨부터 " + L + "레벨까지 캐릭터를 " +
