@@ -1,9 +1,7 @@
 # 메이플 보스 수익 — 공개 웹 배포본
 
 `mini-apps/maple-boss/index.html`(피클 미니앱)을 공개 정적 사이트용으로 다시 만든 파일입니다.
-빌드 도구 없이 `index.html` 하나로 동작합니다. 외부 CDN·폰트·라이브러리를 쓰지 않는 것이 원칙이고,
-예외는 ‘실시간 사냥 측정(베타)’의 숫자 인식 라이브러리(tesseract.js, jsDelivr) 하나뿐입니다.
-그것도 사용자가 그 기능을 처음 켰을 때만 내려받습니다.
+빌드 도구 없이 `index.html` 하나로 동작합니다. 외부 CDN·폰트·라이브러리를 쓰지 않습니다. 아이템 아이콘만 넥슨 Open API가 주는 주소를 그대로 불러옵니다.
 
 ## 화면(탭) 구성
 
@@ -30,8 +28,7 @@
 | | 🎟 EXP 쿠폰 (`#coupon`) | 일반/상급/퍼스널 |
 | | ⚗ 성장의 비약 (`#elixir`) | 200~249/259/269/279 + 달성의 비약 |
 | | 🛌 잠수맵 (`#afk`) | VIP 사우나/MVP 리조트 |
-| 유틸 | 📺 실시간 측정 (`#huntlive`) | 화면 공유 + OCR |
-| | ⏱ 자동 패링 (`#bosstimer`) | 대적자 패링 자동 감지·타이머 |
+| 유틸 | 🔥 재화 쓸 곳 찾기 (`#spend`) | 닉네임 하나로 장비·프리셋·성향을 읽어 불꽃·큐브·성향 비약·주흔을 쓸 부위 추천 (유니온 챔피언 전체 / 이 캐릭터만) |
 | | 🎁 이벤트 추첨기 (`#picker`) | 랜덤 뽑기 |
 | | 🔮 메이플 운세 (`#fortune`) | 날짜+닉네임 고정 운세 |
 | 가이드 | 📖 가이드 & FAQ (`#guide`) | 사용법·데이터 출처·개인정보 처리방침 |
@@ -52,8 +49,10 @@
 | 경험치 비중 카드의 1~200 누적 | KMS 공식 누적 경험치 11,462,335,230 (200레벨 도달 누적) |
 | 익스트림 몬스터파커·에픽던전·심볼 일퀘 경험치 | EveryMaple(2026-12) 레벨별 표. 경험치 표와 교차 검증(몬스터파크 100개 레벨 오차 0.0005%p 이내) |
 | 캐릭터 정보(레벨·경험치%·직업·서버·초상화) | 넥슨 Open API (`NEXON_API_KEY`, 서버리스 프록시 경유) |
+| 장비·프리셋·성향·유니온 챔피언 | 넥슨 Open API `character/item-equipment`(프리셋 1~3 포함)·`character/propensity`·`user/union-champion` |
+| 재화 추천 기준 | 추옵 = 주스탯 + 공마×4 + 올스탯%×10, 레벨대별 참고선(100제 45 ~ 200제 160). 성향 효과는 만렙 100 기준 공개 자료 |
 
-값을 바꾼 뒤에는 `python3 tools/test_page.py`로 검증하세요(2026-12-11 기준 448개 통과 · 페이지·프록시 포함).
+값을 바꾼 뒤에는 `python3 tools/test_page.py`로 검증하세요(2026-12-11 기준 435개 통과 · 페이지·프록시 포함).
 
 ## 파일
 
@@ -76,4 +75,6 @@
 
 키가 없으면 프록시는 `503 {"error":"NEXON_API_KEY_NOT_CONFIGURED"}` 를 돌려주고, 화면에는 “아직 넥슨 API 키 연결 전입니다 — 레벨과 경험치%를 직접 입력해도 똑같이 계산됩니다.”가 뜹니다. 키 없이도 계산기는 그대로 동작합니다.
 
-허용 경로(화이트리스트): `/id`, `/character/basic`, `/character/stat`, `/character/symbol`, `/character/item-equipment`, `/character/popularity`, `/character/ability`, `/character/hyper-stat`, `/user/union`, `/user/guild`. 그 밖의 경로·action은 400으로 거절합니다.
+허용 경로(화이트리스트): `/id`, `/character/basic`, `/character/stat`, `/character/symbol`, `/character/item-equipment`, `/character/popularity`, `/character/ability`, `/character/hyper-stat`, `/character/propensity`, `/user/union`, `/user/union-champion`, `/user/guild`.
+
+`action=propensity`(성향)와 `action=unionChampion`(유니온 챔피언)은 재화 쓸 곳 찾기 탭이 씁니다. 유니온 챔피언 목록이 비어 오는 계정은 화면에서 닉네임을 직접 넣어 함께 분석할 수 있습니다(`mb_spend_champs`). 그 밖의 경로·action은 400으로 거절합니다.

@@ -5,6 +5,8 @@
  *   GET /api/nexon?action=basic&ocid=...
  *   GET /api/nexon?action=stat&ocid=...
  *   GET /api/nexon?action=union&ocid=...
+ *   GET /api/nexon?action=propensity&ocid=...
+ *   GET /api/nexon?action=unionChampion&ocid=...
  *   GET /api/nexon?path=/character/symbol&ocid=...   (허용된 경로만)
  *
  * 키가 없으면 503 { error: "NEXON_API_KEY_NOT_CONFIGURED" }를 돌려줍니다.
@@ -24,6 +26,8 @@ const ACTIONS = {
   equipment: { path: "/character/item-equipment", label: "장비" },
   popularity: { path: "/character/popularity", label: "인기도" },
   ability: { path: "/character/ability", label: "어빌리티" },
+  propensity: { path: "/character/propensity", label: "성향" },
+  unionChampion: { path: "/user/union-champion", label: "유니온 챔피언" },
   hyper: { path: "/character/hyper-stat", label: "하이퍼 스탯" },
   guild: { path: "/user/guild", label: "길드" },
   character: { path: "/id", label: "캐릭터(닉네임)" },

@@ -41,7 +41,7 @@ function __mk(id) {
     getContext: function () { return { drawImage: function () {}, getImageData: function () { return { data: [] }; }, putImageData: function () {}, imageSmoothingEnabled: true }; },
     play: function () { return { then: function (f) { f && f(); } }; }
   };
-  if (id === "btSound" || id === "btVoice" || id === "hlBeep" || id === "sfStarCatch") el.checked = true;
+  if (id === "sfStarCatch") el.checked = true;
   else el.checked = false;
   return el;
 }
@@ -123,7 +123,7 @@ function eok(meso) { return meso / 1e8; }
 /* ---- 1. 탭 ---- */
 var TABS_EXPECT = ["calc", "price", "weekly", "hunt", "mvp", "dist", "starforce", "cube", "craft",
   "exp", "field", "expopt", "mp", "epic", "berry", "coupon", "elixir", "afk",
-  "huntlive", "bosstimer", "picker", "fortune", "guide"];
+  "spend", "picker", "fortune", "guide"];
 ok(TABS.length === TABS_EXPECT.length && TABS_EXPECT.every(function (t, i) { return TABS[i] === t; }), "TABS " + TABS_EXPECT.length + "개 순서", TABS.join(","));
 ok(TAB_GROUPS.length === 5, "카테고리 5개", TAB_GROUPS.map(function (g) { return g.label; }).join(">"));
 TABS.forEach(function (t) {
@@ -401,122 +401,137 @@ ok(craftSf.costMeso > 0 && isFinite(craftSf.costMeso), "직작: 스타포스 기
 
 ok(hashStr("abc") === hashStr("abc") && hashStr("abc") !== hashStr("abd"), "운세: 해시 결정론");
 
+/* ---- 4-2. 재화 쓸 곳 찾기 (장비·성향 분석) ---- */
+ok(spendMainStat([{ stat_name: "STR", stat_value: "14574" }, { stat_name: "DEX", stat_value: "1750" },
+  { stat_name: "INT", stat_value: "846" }, { stat_name: "LUK", stat_value: "824" }], "렌") === "STR", "재화: 주스탯 판정 STR");
+ok(spendMainStat([{ stat_name: "STR", stat_value: "100" }, { stat_name: "DEX", stat_value: "3000" }], "나이트로드") === "DEX", "재화: 주스탯 판정 DEX");
+ok(spendMainStat([], "데몬어벤져") === "HP", "재화: 데몬어벤져는 HP 기준");
+
+var addHat = { str: "64", dex: "0", int: "0", luk: "0", max_hp: "0", attack_power: "5", magic_power: "0", all_stat: "0" };
+ok(spendFlameScore(addHat, "STR") === 84, "재화: 불꽃 환산 = 주스탯 + 공마×4", spendFlameScore(addHat, "STR"));
+ok(spendFlameScore({ all_stat: "6" }, "STR") === 60, "재화: 올스탯 6% = 60점");
+ok(spendFlameScore(null, "STR") === 0, "재화: 추옵 없으면 0점");
+ok(spendFlameTarget(150) === 100 && spendFlameTarget(200) === 160 && spendFlameTarget(90) === 0, "재화: 레벨대별 추옵 기준");
+
+var itemHat = {
+  item_equipment_slot: "모자", item_name: "하이네스 워리어헬름",
+  item_base_option: { base_equipment_level: 150 }, item_add_option: addHat,
+  potential_option_grade: null, additional_potential_option_grade: null,
+  potential_option_1: null, potential_option_2: null, potential_option_3: null,
+  cuttable_count: "10", scroll_upgradeable_count: "12", golden_hammer_flag: "미적용",
+  item_total_option: { str: "166", dex: "122", int: "24", luk: "20", max_hp: "615", attack_power: "26" }
+};
+var itemRing = {
+  item_equipment_slot: "반지1", item_name: "이터널 플레임 링",
+  item_base_option: { base_equipment_level: 120 }, item_add_option: { all_stat: "0" },
+  potential_option_grade: "유니크", potential_option_1: "DEX +9%", potential_option_2: "최대 MP +6%", potential_option_3: "최대 HP +6%",
+  additional_potential_option_grade: null, cuttable_count: "255", scroll_upgradeable_count: "0", golden_hammer_flag: "미적용",
+  item_total_option: { str: "0" }
+};
+var itemEmblem = {
+  item_equipment_slot: "엠블렘", item_name: "금빛 검수 엠블렘",
+  item_base_option: { base_equipment_level: 100 }, item_add_option: { all_stat: "0" },
+  potential_option_grade: "유니크", potential_option_1: "LUK +9%", potential_option_2: "공격 시 3% 확률로 47의 HP 회복", potential_option_3: "데미지 +6%",
+  additional_potential_option_grade: "에픽", cuttable_count: "255", scroll_upgradeable_count: "0", golden_hammer_flag: "미적용",
+  item_total_option: { str: "0" }
+};
+var farmRing = {
+  item_equipment_slot: "반지2", item_name: "이벤트 링",
+  item_base_option: { base_equipment_level: 120 }, item_add_option: { all_stat: "0" },
+  potential_option_grade: "에픽", potential_option_1: "아이템 드롭률 +20%", potential_option_2: "메소 획득량 +20%", potential_option_3: "STR +6%",
+  additional_potential_option_grade: null, cuttable_count: "255", scroll_upgradeable_count: "0", golden_hammer_flag: "미적용",
+  item_total_option: { str: "0", dex: "0", int: "0", luk: "0", max_hp: "0", attack_power: "0" }
+};
+
+ok(spendOptionValid("STR +6%", "STR") && !spendOptionValid("DEX +9%", "STR"), "재화: 주스탯% 유효옵 판정");
+ok(spendOptionValid("보스 몬스터 공격 시 데미지 +30%", "STR") && spendOptionValid("몬스터 방어율 무시 +30%", "STR"), "재화: 보공·방무 유효옵");
+ok(spendOptionValid("올스탯 +9%", "STR") && spendOptionValid("공격력 +12%", "STR") && !spendOptionValid("최대 MP +6%", "STR"), "재화: 올스탯·공마% 유효옵");
+ok(!spendOptionValid("공격 시 3% 확률로 47의 HP 회복", "STR"), "재화: 회복 옵션은 유효옵 아님");
+ok(spendOptionCount(itemEmblem, "STR") === 1, "재화: 유효옵 줄 수", spendOptionCount(itemEmblem, "STR"));
+
+var eqWorn = {
+  preset_no: 2,
+  item_equipment: [itemHat, itemRing, itemEmblem, farmRing],
+  item_equipment_preset_1: [itemHat, itemRing, itemEmblem],
+  item_equipment_preset_2: [itemHat, itemRing, itemEmblem, farmRing],
+  item_equipment_preset_3: [itemHat, itemRing, itemEmblem]
+};
+var pickBoss = spendPickBossPreset(spendPresetSets(eqWorn));
+ok(pickBoss.set.no === 1 && pickBoss.lines === 0, "재화: 드롭률·메획 잠재가 가장 적은 프리셋 선택", pickBoss.set.no + "/" + pickBoss.lines);
+ok(pickBoss.reason.indexOf("프리셋 1") >= 0, "재화: 보스 세팅 선택 이유 안내", pickBoss.reason);
+var sameAll = spendPickBossPreset(spendPresetSets({
+  item_equipment: [itemHat], item_equipment_preset_1: [itemHat], item_equipment_preset_2: [itemHat], item_equipment_preset_3: []
+}));
+ok(sameAll.set.no === 0 && sameAll.reason.indexOf("착용") >= 0, "재화: 프리셋이 비어 있으면 착용 세팅", sameAll.reason);
+var allFarm = spendPickBossPreset(spendPresetSets({ item_equipment: [farmRing], item_equipment_preset_1: [itemRing], item_equipment_preset_2: [farmRing] }));
+ok(allFarm.set.no === 1, "재화: 사냥 세팅을 착용 중이면 다른 프리셋을 보스 세팅으로", allFarm.set.no);
+
+var flameRows = spendFlamePlan([itemHat, itemRing, itemEmblem], "STR");
+ok(flameRows.length === 1 && flameRows[0].slot === "모자", "재화: 불꽃은 방어구·장신구만(반지·엠블렘 제외)", flameRows.length);
+ok(near(flameRows[0].gap, 16, 0.01) && flameRows[0].target === 100, "재화: 추옵 부족분 계산", flameRows[0].gap);
+
+var karmaRows = spendPotPlan([itemHat, itemRing, itemEmblem], "STR", "karma");
+ok(karmaRows.length === 2 && karmaRows[0].slot === "반지1" && karmaRows[1].slot === "엠블렘", "재화: 카르마 큐브 우선순위(유효옵 적은 순)", karmaRows.map(function (r) { return r.slot; }).join(","));
+ok(karmaRows[0].valid === 0 && karmaRows[1].valid === 1, "재화: 큐브 유효옵 줄 수", karmaRows[0].valid + "/" + karmaRows[1].valid);
+var mementoRows = spendPotPlan([itemHat, itemRing, itemEmblem], "STR", "memento");
+ok(mementoRows.length === 1 && mementoRows[0].slot === "모자" && mementoRows[0].grade === 0, "재화: 가위 가능한 장비 = 메멘토 큐브", mementoRows.length);
+ok(mementoRows[0].reason.indexOf("잠재능력 부여") >= 0, "재화: 잠재 없으면 부여부터 안내", mementoRows[0].reason);
+
+var scrollRows = spendScrollPlan([itemHat, itemRing, itemEmblem], "STR");
+ok(scrollRows.length === 1 && scrollRows[0].slot === "모자" && scrollRows[0].remain === 12, "재화: 주흔 남은 업글 부위", scrollRows.length);
+ok(scrollRows[0].reason.indexOf("황금망치") >= 0, "재화: 황금망치 미적용 안내", scrollRows[0].reason);
+
+var propRows = spendPropensityPlan({ charisma_level: 5, sensibility_level: 0, insight_level: 0, willingness_level: 7, handicraft_level: 7, charm_level: 32 });
+ok(propRows.length === 6 && propRows[0].label === "통찰력" && propRows[0].remain === 100, "재화: 성향 부족 개수와 우선순위", propRows.length);
+ok(propRows[5].label === "매력" && propRows[5].remain === 68, "재화: 성향 남은 레벨 계산", propRows[5].remain);
+ok(spendPropensityPlan({ charm_level: 100, insight_level: 100 }).length === 0, "재화: 만렙 성향은 제외");
+ok(spendPropensityPlan(null).length === 0, "재화: 성향 정보 없으면 빈 목록");
+
+var analyzed = spendAnalyzeChar({
+  name: "쿠오재우모야", world: "엘리시움", job: "렌", level: 267,
+  finalStat: [{ stat_name: "STR", stat_value: "14574" }, { stat_name: "DEX", stat_value: "1750" }],
+  equipment: eqWorn,
+  propensity: { charisma_level: 5, sensibility_level: 0, insight_level: 0, willingness_level: 7, handicraft_level: 7, charm_level: 32 }
+});
+ok(analyzed.mainStat === "STR" && analyzed.presetNo === 1 && analyzed.presetLabel === "프리셋 1", "재화: 분석 결과 주스탯·프리셋", analyzed.presetLabel);
+ok(analyzed.flame.length === 1 && analyzed.karma.length === 2 && analyzed.prop.length === 6 && analyzed.scroll.length === 1, "재화: 다섯 재화 묶음 계산");
+var mergedTwo = spendMergeChars([analyzed, analyzed]);
+ok(mergedTwo.flame.length === 2 && mergedTwo.flame[0].char === "쿠오재우모야", "재화: 여러 캐릭터 합치기");
+ok(mergedTwo.karma.length === 4, "재화: 카르마 목록 합산", mergedTwo.karma.length);
+
+spendState.chars = [analyzed];
+spendState.open = "flame";
+spendState.note = "쿠오재우모야 한 캐릭터를 분석했어요.";
+renderSpend();
+var cardHtml = document.getElementById("spendCards").innerHTML;
+ok(document.getElementById("spendCards").hidden === false, "재화: 카드 그리드 표시");
+ok(cardHtml.indexOf("환생의 불꽃") >= 0 && cardHtml.indexOf("메멘토 큐브") >= 0 && cardHtml.indexOf("카르마 큐브") >= 0 &&
+   cardHtml.indexOf("성향 비약") >= 0 && cardHtml.indexOf("주문의 흔적") >= 0, "재화: 재화 5장 카드 렌더");
+ok(cardHtml.indexOf("모자") >= 0 && cardHtml.indexOf("추옵 환산") >= 0, "재화: 펼친 카드에 부위·이유 표시");
+ok(document.getElementById("spendSummary").innerHTML.indexOf("쿠오재우모야") >= 0, "재화: 요약 카드에 캐릭터 표시");
+ok(document.getElementById("spendNote").hidden === false && document.getElementById("spendNote").textContent.indexOf("쿠오재우모야") >= 0, "재화: 안내 문구 표시");
+spendState.open = "";
+renderSpend();
+ok(document.getElementById("spendCards").innerHTML.indexOf("추옵 환산") < 0, "재화: 접힌 카드는 상세 숨김");
+
 /* ---- 5. 공통 ---- */
 ok(fmtDuration(2) === "2시간", "표기: 2시간");
 ok(fmtDuration(0.5) === "30분", "표기: 30분");
 ok(fmtDuration(3.5) === "3시간 30분", "표기: 3시간 30분");
-ok(btFormat(138) === "2:18", "표기: 138초 → 2:18", btFormat(138));
-ok(btFormat(9.4) === "9.4", "표기: 10초 미만 소수", btFormat(9.4));
-ok(btFormat(12.3) === "13", "표기: 10초 이상 정수 반올림", btFormat(12.3));
-ok(hlParseNumber("1,234,567") === 1234567, "OCR: 콤마 숫자 파싱");
-ok(hlParseNumber("12 34") === 1234, "OCR: 공백 숫자 파싱");
-ok(hlParseNumber("abc") === null, "OCR: 숫자 없으면 null");
-ok(hlParseNumber("") === null, "OCR: 빈 문자열 null");
 
-hlLive.last = { meso: null, sol: null }; hlLive.total = { meso: 0, sol: 0 }; hlLive.base = { meso: null, sol: null };
-hlAccumulate("meso", 1000); hlAccumulate("meso", 2500); hlAccumulate("meso", 4000);
-ok(hlLive.total.meso === 3000, "OCR: 증가분 누적", hlLive.total.meso);
-hlAccumulate("meso", 100);
-hlAccumulate("meso", 600);
-ok(hlLive.total.meso === 3500, "OCR: 값이 줄면 새 기준으로 재설정", hlLive.total.meso);
-
-ok(hlSupported() === false, "화면 공유 미지원 감지");
-ok(BT_PRESETS.length >= 12, "타이머 프리셋 12개 이상", BT_PRESETS.length);
-var p1 = BT_PRESETS.filter(function (p) { return p.group.indexOf("1페이즈") >= 0; });
-var p3 = BT_PRESETS.filter(function (p) { return p.group.indexOf("3페이즈") >= 0; });
-var p2 = BT_PRESETS.filter(function (p) { return p.group.indexOf("2페이즈") >= 0; });
-ok(p1.length >= 5, "타이머: 1페이즈 프리셋", p1.length);
-ok(p3.length >= 3, "타이머: 3페이즈 프리셋", p3.length);
-ok(p2.length === 0, "타이머: 2페이즈는 없음", p2.length);
-ok(BT_PRESETS.some(function (p) { return p.id === "common-cycle" && p.sec === 138; }), "타이머: 힘의 순환 138초");
-ok(BT_PRESETS.every(function (p) { return p.sec > 0 && p.name; }), "타이머: 모든 프리셋에 초·이름");
-var sona = BT_PRESETS.find(function (p) { return p.id === "p1-sona"; });
-ok(near(sona.sec, 5.04, 0.1), "타이머: 성률의 소나기 3.06+1.98", sona.sec);
-var two = BT_PRESETS.find(function (p) { return p.id === "p1-2sword"; });
-ok(near(two.sec, 2.4, 0.05), "타이머: 2검 2타 0.84+0.54+1.02", two.sec);
-var three = BT_PRESETS.find(function (p) { return p.id === "p1-3sword"; });
-ok(near(three.sec, 3.6, 0.05), "타이머: 3검 3타 0.90+0.42+0.48+1.80", three.sec);
-
-btState.custom = []; btState.overrides = {}; btState.id = null; btState.total = 0; btState.remain = 0;
-btBuildList();
-ok(document.getElementById("btPresetList").innerHTML.indexOf("힘의 순환") >= 0, "타이머: 목록 렌더");
-btSelect(BT_PRESETS[0]);
-ok(btState.total === BT_PRESETS[0].sec && btState.running === false, "타이머: 프리셋 선택 시 총 시간 세팅");
-btStart();
-ok(btState.running === true && btState.remain > 0, "타이머: 시작");
-btPause();
-ok(btState.running === false && btState.remain > 0, "타이머: 일시정지 후 남은 시간 유지");
-btReset();
-ok(btState.remain === btState.total, "타이머: 리셋");
-btState.total = 2; btState.remain = 2; btState.running = true; btState.spoken = {}; btState.done = false;
-btState.endAt = performance.now() + 5000;
-btLoop();
-ok(btState.running === true && btState.remain > 2.0, "타이머: 재시작 시 남은 시간 증가");
-btState.endAt = performance.now() + 5000; btState.total = 2.0;
-btState.repeat = true;
-btState.endAt = performance.now() - 10;
-btLoop();
-ok(btState.running === true && btState.done === false, "타이머: 반복 켜면 자동 재시작");
-btState.repeat = false; btState.done = false;
-btState.endAt = performance.now() - 10;
-btLoop();
-ok(btState.running === false && btState.remain === 0, "타이머: 반복 끄면 0초에 정지");
-ok(typeof btOpenPopup === "function" && typeof bossTimerBlur === "function", "타이머: 팝업·블러 함수 존재");
-ok(typeof hlStartShare === "function" && typeof hlBind === "function", "OCR: 화면 공유 함수 존재");
-
-/* ---- 6. 화면 공유 자동 패링 (대적자 돌진 · 1검 · 2검) ---- */
-ok(AB_DETECTORS.length === 3 && AB_DETECTORS.map(function (d) { return d.id; }).join(",") === "charge,sword1,sword2", "자동 패링: 감지기 3종", AB_DETECTORS.map(function (d) { return d.id; }).join(","));
-ok(AB_DETECTORS[0].name.indexOf("돌진") >= 0 && AB_DETECTORS[1].name === "1검" && AB_DETECTORS[2].name === "2검", "자동 패링: 돌진·1검·2검 이름");
-ok(AB_MODES.length === 5 && AB_MODES.some(function (m) { return m.id === "motion"; }) && AB_MODES.some(function (m) { return m.id === "red"; }) && AB_MODES.some(function (m) { return m.id === "gold"; }), "자동 패링: 감지 방식 5종");
-ok(abThreshold(1) > abThreshold(50) && abThreshold(50) > abThreshold(100), "자동 패링: 민감도 ↑ → 기준선 ↓", abThreshold(1) + "/" + abThreshold(100));
-ok(abThreshold(100) >= 5 && abThreshold(1) <= 100, "자동 패링: 기준선 범위 5~100");
-ok(abSupported() === false, "자동 패링: 화면 공유 미지원 감지");
-
-var pxWhite = [], pxRed = [], pxBlue = [], pxGold = [], i;
-for (i = 0; i < 400; i++) {
-  pxWhite.push(240, 240, 240, 255);
-  pxRed.push(220, 40, 30, 255);
-  pxBlue.push(40, 90, 230, 255);
-  pxGold.push(230, 180, 60, 255);
-}
-var stW = abAnalyzePixels(pxWhite, null), stR = abAnalyzePixels(pxRed, null);
-var stB = abAnalyzePixels(pxBlue, null), stG = abAnalyzePixels(pxGold, null);
-ok(stW.n === 400 && stW.bright > 0.99 && stW.luma > 200, "픽셀: 흰 화면 밝기", stW.bright);
-ok(stR.red > 0.99 && stR.bright === 0 && stR.luma < 120, "픽셀: 붉은 화면 red 100%", stR.red);
-ok(stB.cyan > 0.99 && stB.red === 0, "픽셀: 파란·하얀 판정", stB.cyan);
-ok(stG.gold > 0.99, "픽셀: 금색 판정", stG.gold);
-ok(abScore("red", stR, null) > 90 && abScore("red", stW, null) === 0, "점수: 붉은 화면은 red 방식이 높음", abScore("red", stR, null));
-ok(abScore("cyan", stB, null) > 90 && abScore("gold", stG, null) > 90, "점수: 색상별 점수 계산");
-ok(abAnalyzePixels([], null).n === 0 && abScore("motion", abAnalyzePixels([], null), null) === 0, "점수: 빈 데이터는 0점");
-var stM = abAnalyzePixels(pxWhite, stR.lumaArr);
-ok(stM.motion > 0.5 && abScore("motion", stM, null) === 100, "점수: 프레임이 크게 바뀌면 모션 100", stM.motion.toFixed(2));
-ok(abScore("flash", stM, 20) === 100 && abScore("flash", stW, 240) === 0, "점수: 밝기 급변 판정");
-ok(abScore("red", stR, null) <= 100 && abScore("gold", stW, null) === 0, "점수: 0~100으로 제한");
-
-var detC = abState.det.charge;
-ok(!!detC && detC.cooldown === 1.5 && detC.parry === 1.4 && detC.mode === "motion", "감지기: 돌진 기본 쿨 1.5초·패링 1.4초");
-ok(abState.det.sword1.parry === 0.8 && abState.det.sword2.parry === 2.4, "감지기: 1검 0.8초·2검 2.4초 기본값");
-ok(abShouldFire(detC, 100, 0) === false, "감지기: 영역이 없으면 트리거 안 함");
-detC.roi = { x: 0, y: 0, w: 0.2, h: 0.2 }; detC.sens = 50; detC.on = true; detC.cdUntil = 0; detC.delay = 0; detC.cooldown = 1.5;
-ok(abShouldFire(detC, 100, 1000) === true, "감지기: 기준선을 넘으면 트리거");
-ok(abShouldFire(detC, 10, 1000) === false, "감지기: 기준선 아래면 무시");
-abFire(detC, 1000);
-ok(near(detC.cdUntil, 2500, 1), "감지기: 발동 후 쿨다운 설정", detC.cdUntil);
-ok(abShouldFire(detC, 100, 2000) === false, "감지기: 쿨다운 중 재감지 차단");
-ok(abShouldFire(detC, 100, 2600) === true, "감지기: 쿨다운이 지나면 다시 감지");
-detC.on = false;
-ok(abShouldFire(detC, 100, 9000) === false, "감지기: 꺼 두면 트리거 안 함");
-detC.on = true;
-ok(detC.fired >= 1 && abState.banner != null, "감지기: 발동하면 배너·음성 알림");
-
-var r1 = abRoiRect({ x: 0.1, y: 0.2, w: 0.25, h: 0.1 }, 1920, 1080);
-ok(r1.x === 192 && r1.y === 216 && r1.w === 480 && r1.h === 108, "ROI: 정규화 좌표 → 픽셀", JSON.stringify(r1));
-var r2 = abRoiRect({ x: 0.99, y: 0.99, w: 0.5, h: 0.5 }, 100, 100);
-ok(r2.x + r2.w <= 100 && r2.y + r2.h <= 100 && r2.w >= 1 && r2.h >= 1, "ROI: 화면 밖으로 넘어가지 않음", JSON.stringify(r2));
-ok(typeof abOpenPopup === "function" && typeof abStartShare === "function" && typeof abStopAll === "function" && typeof abPick === "function", "자동 패링: 공유·영역·팝업 함수 존재");
-var abHtml = document.getElementById("abDetCards").innerHTML;
-ok(abHtml.indexOf("abCard-charge") >= 0 && abHtml.indexOf("abCard-sword2") >= 0 && abHtml.indexOf("돌진 패링") >= 0, "자동 패링: 카드 3장 렌더");
-ok(abHtml.indexOf("data-ab-sens") >= 0 && abHtml.indexOf("data-ab-cd") >= 0 && abHtml.indexOf("data-ab-parry") >= 0, "자동 패링: 민감도·쿨다운·패링 입력 렌더");
+/* ---- 5-1. 경험치 결과: 시작% → 결과% (+증가분) ---- */
+var chg1 = expApply(200, 29.03, expNeed(200) * 0.0113);
+var chgTxt1 = expChangeText(chg1, 1);
+ok(chg1.startPct === 29.03 && chg1.ups === 0, "경험치: 시작 %를 함께 돌려줌", chg1.startPct);
+ok(chgTxt1 === "29.03% → 30.16% (+1.13%)", "경험치: 레벨업 없음 → 29.03% → 30.16% (+1.13%)", chgTxt1);
+var chg2 = expApply(267, 23.93, expNeed(267));
+var chgTxt2 = expChangeText(chg2, 1);
+ok(chg2.ups === 1 && chgTxt2.indexOf("Lv.267 23.93% → Lv.268") === 0, "경험치: 레벨업 시 전후 레벨·% 표시", chgTxt2);
+ok(chgTxt2.indexOf("(+1레벨)") > 0, "경험치: 레벨업 표시에 오른 레벨 수", chgTxt2);
+var chg3 = expApply(296, 0, expNeed(296) * 0.5);
+ok(expChangeText(chg3, 1) === "0.00% → 50.00% (+50.00%)", "경험치: 시작 0%도 그대로 표시", expChangeText(chg3, 1));
+ok(expChangeText(expApply(200, 10, 0), 0) === "-", "경험치: 획득 0이면 -");
+ok(expReachText(chg1, 1) === expChangeText(chg1, 1), "경험치: 도달 레벨 문구가 같은 형식");
 
 /* ---- 4-1. 스타포스 직접 시뮬레이터 ---- */
 var simCfg = { level: 200, start: 15, target: 22, starCatch: true, guard: {}, mvp: 0, pc: false,
@@ -916,7 +931,7 @@ def main() -> int:
         check("process.env.NEXON_API_KEY" in api_src, "프록시: 환경변수에서 키를 읽음")
         check("x-nxopen-api-key" in api_src, "프록시: x-nxopen-api-key 헤더 사용")
         check('"NEXON_API_KEY_NOT_CONFIGURED"' in api_src, "프록시: 키 미설정 503 코드")
-        for path in ("/id", "/character/basic", "/character/stat", "/user/union", "/character/symbol"):
+        for path in ("/id", "/character/basic", "/character/stat", "/user/union", "/character/symbol", "/character/propensity", "/user/union-champion", "/character/item-equipment"):
             check('"' + path + '"' in api_src, "프록시: 화이트리스트 " + path)
 
         HARNESS = r"""
